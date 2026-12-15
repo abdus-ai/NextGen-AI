@@ -465,3 +465,32 @@
 .tool-item.customize{height:40px}
 .tool-toast{position:fixed;z-index:40;left:270px;bottom:24px;padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--fg);font-size:12px;box-shadow:0 4px 18px #0003}
 @media(max-width:700px){.tools-menu{left:14px;top:120px;width:min(240px,calc(100vw - 28px))}.tool-toast{left:14px;right:14px;bottom:20px}}
+
+
+/* Android navigation drawer styled after the supplied ChatGPT mobile reference. */
+@media(max-width:700px){
+ .android-top{justify-content:space-between}
+ .android-top .android-brand{display:none}
+ #androidSearch{width:48px;height:48px;background:#f7f7f7}
+ #androidSearch svg{width:25px;height:25px}
+ .android-drawer-scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:40}
+ .android-drawer-scrim.visible{display:block}
+ .android-drawer{position:fixed;z-index:41;inset:0 auto 0 0;width:min(80vw,360px);height:100dvh;background:#fff;color:#111;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);transform:translateX(-102%);transition:transform .22s ease;box-shadow:4px 0 24px #00000018}
+ .android-drawer.open{transform:translateX(0)}
+ .android-drawer-head{height:112px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:18px 22px 10px 30px}
+ .android-drawer-head strong{font-size:27px;font-weight:650;letter-spacing:-.7px}
+ .android-drawer-head button{width:48px;height:48px;border-radius:50%;background:#f7f7f7;display:grid;place-items:center}
+ .android-drawer-head svg,.android-drawer-nav svg,.android-chat-action svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .android-drawer-nav{display:grid;gap:0;padding:8px 0 20px}
+ .android-drawer-nav button{height:88px;display:flex;align-items:center;gap:26px;padding:0 30px;background:transparent;color:#111;text-align:left;font-size:23px;font-weight:400}
+ .android-drawer-nav button:active,.android-drawer-recents button:active{background:#e9e9e9}
+ .android-drawer-nav svg{width:27px;height:27px;flex:none}
+ .android-drawer-divider{height:1px;background:#dedede;margin:0 30px 24px}
+ .android-drawer-recents{flex:1;min-height:0;overflow:auto;padding:0 0 12px}
+ .android-drawer-label{padding:10px 30px 14px;color:#777;font-size:14px}
+ .android-drawer-recents button{display:block;width:100%;min-height:76px;padding:12px 30px;text-align:left;background:transparent;color:#171717;font-size:20px;line-height:1.35}
+ .android-drawer-bottom{flex:none;display:flex;align-items:center;justify-content:space-between;padding:18px 30px 22px;border-top:1px solid #eee;background:#fff}
+ .android-chat-action{height:68px;padding:0 28px;border-radius:40px;background:#315fe8;color:white;display:flex;align-items:center;gap:14px;font-size:21px}
+ .android-chat-action svg{width:28px;height:28px;stroke-width:2.5}
+ .android-avatar{width:60px;height:60px;border-radius:50%;background:#20b49a;color:white;font-size:19px}
+}
