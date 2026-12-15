@@ -355,3 +355,50 @@
  .brand-name .brand-a,.model-a{background-image:linear-gradient(155deg,#16EAF3 0%,#00BDF4 36%,#245FF4 70%,#7D36EF 100%)!important}
  .brand-name .brand-i,.model-i{background-image:linear-gradient(155deg,#287CF3 0%,#5745EF 48%,#A52BEA 78%,#E51BD9 100%)!important}
 }
+
+
+/* NextGen default desktop theme: Dark Navy with Cyan / Blue / Purple accents. */
+:root{
+ color-scheme:dark;
+ --bg:#07152B;
+ --side:#091B35;
+ --panel:#0D2342;
+ --hover:#142F52;
+ --line:#1D3B61;
+ --fg:#F4F8FF;
+ --muted:#9CB2CF;
+ --accent:#08D8FF;
+}
+[data-theme="dark"]{
+ color-scheme:dark;
+ --bg:#07152B;
+ --side:#091B35;
+ --panel:#0D2342;
+ --hover:#142F52;
+ --line:#1D3B61;
+ --fg:#F4F8FF;
+ --muted:#9CB2CF;
+ --accent:#08D8FF;
+}
+[data-theme="light"]{
+ color-scheme:light;
+ --bg:#FFFFFF;
+ --side:#F7F9FC;
+ --panel:#FFFFFF;
+ --hover:#EAF1FA;
+ --line:#DCE5F0;
+ --fg:#17243A;
+ --muted:#687B96;
+ --accent:#087AF5;
+}
+@media screen and (min-width:701px){
+ .nav.active{background:#12345A!important}
+ .upgradeTop{border-color:#1D3B61!important;background:#0D2342!important;color:#EAF4FF!important}
+ .composer{background:#0D2342!important;border-color:#24476E!important}
+ .composer textarea{color:#F4F8FF!important}
+ .composer textarea::placeholder{color:#9CB2CF!important}
+ .composer .think-control,.composer .mic-control{color:#B6C9E1!important}
+ .suggest button{color:#B6C9E1!important}
+ .suggest button:hover{background:#142F52!important}
+ footer{color:#91A9C8!important}
+}
