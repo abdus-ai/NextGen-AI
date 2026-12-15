@@ -15,3 +15,20 @@ $("#androidDrawerSearch")?.addEventListener("click",()=>{toggleAndroidDrawer(fal
 $("#androidSearch")?.addEventListener("click",()=>{const q=prompt("Search your chats");if(q)alert("Chat search will be connected to your account history in a later update.")});
 $("#androidNewChat")?.addEventListener("click",()=>toggleAndroidDrawer(false));
 $("#androidProfile")?.addEventListener("click",()=>toggleAndroidDrawer(false));
+
+
+/* Chat title dropdown: rename is active; other actions remain safely staged. */
+const chatTitleMenu=$("#chatTitleMenu"),chatTitleButton=$("#chatTitleButton"),androidTitleButton=$("#androidChatTitleButton");
+let activeChatTitle="New chat";
+function setChatTitle(value){activeChatTitle=value||"New chat";$("#chatTitleText").textContent=activeChatTitle;$("#androidChatTitleText").textContent=activeChatTitle;}
+function toggleChatTitleMenu(button,open){if(!chatTitleMenu)return;const show=typeof open==="boolean"?open:chatTitleMenu.classList.contains("hidden");chatTitleMenu.classList.toggle("hidden",!show);chatTitleButton?.setAttribute("aria-expanded",String(show));androidTitleButton?.setAttribute("aria-expanded",String(show));if(show&&button){const r=button.getBoundingClientRect();chatTitleMenu.style.left=Math.max(8,Math.min(r.left,window.innerWidth-190))+"px";chatTitleMenu.style.top=(r.bottom+6)+"px";}}
+chatTitleButton?.addEventListener("click",()=>toggleChatTitleMenu(chatTitleButton));
+androidTitleButton?.addEventListener("click",()=>toggleChatTitleMenu(androidTitleButton));
+document.addEventListener("click",e=>{if(chatTitleMenu&&!chatTitleMenu.classList.contains("hidden")&&!chatTitleMenu.contains(e.target)&&e.target!==chatTitleButton&&e.target!==androidTitleButton)toggleChatTitleMenu(null,false);});
+chatTitleMenu?.querySelectorAll("[data-chat-action]").forEach(item=>item.addEventListener("click",()=>{
+ const action=item.dataset.chatAction;
+ if(action==="rename"){const next=prompt("Rename this chat",activeChatTitle);if(next?.trim())setChatTitle(next.trim());}
+ else if(action==="delete"){if(confirm("Delete this chat from the current view?")){setChatTitle("New chat");$("#messages")?.replaceChildren();$("#conversation")?.classList.add("hidden");$("#home")?.classList.remove("hidden");}}
+ else {const toast=$("#toolToast");if(toast){toast.textContent=action==="share"?"Chat sharing is not connected yet.":"Chat archiving is not connected yet.";toast.classList.remove("hidden");}}
+ toggleChatTitleMenu(null,false);
+}));
