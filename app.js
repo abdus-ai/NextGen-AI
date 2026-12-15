@@ -21,7 +21,7 @@ $("#androidProfile")?.addEventListener("click",()=>toggleAndroidDrawer(false));
 const chatTitleMenu=$("#chatTitleMenu"),chatTitleButton=$("#chatTitleButton"),androidTitleButton=$("#androidChatTitleButton");
 let activeChatTitle="New chat";
 function setChatTitle(value){activeChatTitle=value||"New chat";$("#chatTitleText").textContent=activeChatTitle;$("#androidChatTitleText").textContent=activeChatTitle;}
-function toggleChatTitleMenu(button,open){if(!chatTitleMenu)return;const show=typeof open==="boolean"?open:chatTitleMenu.classList.contains("hidden");chatTitleMenu.classList.toggle("hidden",!show);chatTitleButton?.setAttribute("aria-expanded",String(show));androidTitleButton?.setAttribute("aria-expanded",String(show));if(show&&button){const r=button.getBoundingClientRect();chatTitleMenu.style.left=Math.max(8,Math.min(r.left,window.innerWidth-190))+"px";chatTitleMenu.style.top=(r.bottom+6)+"px";}}
+function toggleChatTitleMenu(button,open){if(!chatTitleMenu)return;const show=typeof open==="boolean"?open:chatTitleMenu.classList.contains("hidden");chatTitleMenu.classList.toggle("hidden",!show);chatTitleButton?.setAttribute("aria-expanded",String(show));androidTitleButton?.setAttribute("aria-expanded",String(show));if(show&&button){const r=button.getBoundingClientRect();const w=chatTitleMenu.offsetWidth||242;const left=Math.max(8,Math.min(r.left,window.innerWidth-w-8));const top=Math.max(8,Math.min(r.bottom+4,window.innerHeight-chatTitleMenu.offsetHeight-8));chatTitleMenu.style.left=left+"px";chatTitleMenu.style.top=top+"px";}}
 chatTitleButton?.addEventListener("click",()=>toggleChatTitleMenu(chatTitleButton));
 androidTitleButton?.addEventListener("click",()=>toggleChatTitleMenu(androidTitleButton));
 document.addEventListener("click",e=>{if(chatTitleMenu&&!chatTitleMenu.classList.contains("hidden")&&!chatTitleMenu.contains(e.target)&&e.target!==chatTitleButton&&e.target!==androidTitleButton)toggleChatTitleMenu(null,false);});
@@ -29,6 +29,6 @@ chatTitleMenu?.querySelectorAll("[data-chat-action]").forEach(item=>item.addEven
  const action=item.dataset.chatAction;
  if(action==="rename"){const next=prompt("Rename this chat",activeChatTitle);if(next?.trim())setChatTitle(next.trim());}
  else if(action==="delete"){if(confirm("Delete this chat from the current view?")){setChatTitle("New chat");$("#messages")?.replaceChildren();$("#conversation")?.classList.add("hidden");$("#home")?.classList.remove("hidden");}}
- else {const toast=$("#toolToast");if(toast){toast.textContent=action==="share"?"Chat sharing is not connected yet.":"Chat archiving is not connected yet.";toast.classList.remove("hidden");}}
+ else {const toast=$("#toolToast");if(toast){const messages={share:"Chat sharing is not connected yet.",archive:"Chat archiving is not connected yet.",pin:"Pinning chats is not connected yet.",lock:"Chat lock is not connected yet.",move:"Project organization is not connected yet."};toast.textContent=messages[action]||"This action is not connected yet.";toast.classList.remove("hidden");}}
  toggleChatTitleMenu(null,false);
 }));
