@@ -64,3 +64,14 @@
  .composer .control-left{grid-column:1!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:flex-start!important}
  .composer .control-right{grid-column:3!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:flex-end!important}
 }
+
+/* ChatGPT-style desktop composer actions */
+@media(min-width:701px){
+ .composer .control-right{display:flex!important;align-items:center!important;gap:12px!important}
+ .composer .think-control{display:inline-flex;align-items:center;gap:7px;padding:7px 5px;background:transparent;color:#777;font-size:14px;white-space:nowrap}
+ .composer .think-icon{font-size:17px;line-height:1;color:#8b8b8b}
+ .composer .mic-control{width:30px;height:34px;display:grid;place-items:center;background:transparent;color:#555;border-radius:50%}
+ .composer .mic-control svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .composer .voice-mode{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#315fc8;color:#fff}
+ .composer .voice-mode svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+}
