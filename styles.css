@@ -181,3 +181,12 @@
     justify-items:start!important;
   }
 }
+
+
+/* Precise vertical alignment from Screenshot (67) vs ChatGPT reference:
+   horizontal sizing already matches; move the complete welcome group down 44px. */
+@media (min-width:701px){
+  .home > .center{
+    transform:translateY(44px)!important;
+  }
+}
