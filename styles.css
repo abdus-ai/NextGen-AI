@@ -653,3 +653,12 @@
   align-self:center!important;
  }
 }
+
+
+/* Raise the prompt and all composer controls together inside the desktop box. */
+@media screen and (min-width:701px){
+ #home .composer>textarea,
+ #home .composer>.controls{
+  transform:translateY(-5px)!important;
+ }
+}
