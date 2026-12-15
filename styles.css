@@ -598,10 +598,15 @@
 .chat-title-button:hover{background:var(--hover)}
 .chat-title-button span{overflow:hidden;text-overflow:ellipsis}
 .chat-title-button svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}
-.chat-title-menu{position:fixed;z-index:60;width:184px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px #0004}
-.chat-title-menu button{display:block;width:100%;height:36px;padding:0 10px;border-radius:7px;background:transparent;color:var(--fg);text-align:left;font-size:13px}
+.chat-title-menu{position:fixed;z-index:60;width:242px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px #0004}
+.chat-title-menu button{display:flex;align-items:center;gap:12px;width:100%;height:36px;padding:0 10px;border-radius:8px;background:transparent;color:var(--fg);text-align:left;font-size:13px}
 .chat-title-menu button:hover{background:var(--hover)}
 .chat-title-menu button.danger{color:#e05252}
+.chat-title-menu button kbd{margin-left:auto;color:var(--muted);font:11px inherit}
+.chat-menu-icon{width:16px;flex:none;text-align:center;font-size:16px;color:var(--fg)}
+.chat-title-menu button.danger .chat-menu-icon{color:#e05252}
+.chat-menu-divider{height:1px;background:var(--line);margin:7px 10px}
+.chat-title-menu .submenu-arrow{margin-left:auto;color:var(--muted);font-size:19px}
 .android-chat-title-wrap{display:none}
 @media(max-width:700px){
  .chat-title-wrap{display:none}
