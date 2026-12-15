@@ -237,3 +237,34 @@
  .model{gap:0!important}
  .model-gen{margin-right:4px!important}
 }
+
+
+/* Per-letter glossy logo palette sampled visually from the supplied master mark.
+   Next stays white; each colored glyph gets its own gradient. Desktop only. */
+@media screen and (min-width:701px){
+ .brand-name .brand-next,.model-next{
+  color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important;
+ }
+ .brand-gen,.model-gen,.brand-ai,.model-ai{display:inline-flex!important}
+ .brand-g,.model-g,.brand-e,.model-e,.brand-n,.model-n,.brand-a,.model-a,.brand-i,.model-i{
+  display:inline-block;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:transparent!important;
+ }
+ .brand-g,.model-g{
+  background:linear-gradient(165deg,#16F5F4 0%,#00C9F5 42%,#0068F8 76%,#1738E8 100%)!important;
+ }
+ .brand-e,.model-e{
+  background:linear-gradient(155deg,#13EAF4 0%,#00B9F4 38%,#2458F5 67%,#9A35F4 100%)!important;
+ }
+ .brand-n,.model-n{
+  background:linear-gradient(150deg,#167EF4 0%,#2456F4 35%,#8B24EE 68%,#E000E8 100%)!important;
+ }
+ .brand-a,.model-a{
+  background:linear-gradient(150deg,#10E9F3 0%,#00B8F4 38%,#3155F5 72%,#8530F0 100%)!important;
+ }
+ .brand-i,.model-i{
+  background:linear-gradient(150deg,#267AF4 0%,#6440F0 55%,#D000E8 100%)!important;
+ }
+ .model{gap:0!important}
+}
