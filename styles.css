@@ -608,3 +608,32 @@
  .android-chat-title-wrap{display:flex;justify-content:center;position:relative;z-index:22;padding:0 12px 6px}
  .android-chat-title-wrap .chat-title-button{max-width:80vw;height:34px;font-size:14px}
 }
+
+
+/* Desktop composer alignment: enlarge plus and vertically center every control. */
+@media screen and (min-width:701px){
+ #home .composer{
+  grid-template-columns:44px minmax(0,1fr) auto!important;
+  grid-template-rows:56px!important;
+  align-items:center!important;
+  height:56px!important;
+  min-height:56px!important;
+  padding:6px 14px 6px 13px!important;
+ }
+ #home .composer textarea{
+  align-self:center!important;
+  height:28px!important;min-height:28px!important;max-height:28px!important;
+  line-height:20px!important;margin:0!important;padding:4px 2px!important;
+ }
+ #home .composer .control-left,
+ #home .composer .control-right{align-self:center!important;align-items:center!important}
+ #home .composer .control-left .round{
+  width:42px!important;height:42px!important;
+  display:grid!important;place-items:center!important;
+  padding:0!important;font-size:30px!important;line-height:1!important;
+ }
+ #home .composer .control-right{gap:12px!important}
+ #home .composer .think-control,
+ #home .composer .mic-control,
+ #home .composer .voice-mode{align-self:center!important}
+}
