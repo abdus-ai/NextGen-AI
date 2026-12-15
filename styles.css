@@ -453,3 +453,15 @@
  .bottom{padding-top:8px}
  .profile{min-height:52px}
 }
+
+
+/* More menu modeled on the supplied ChatGPT sidebar reference. */
+.tools-menu{position:fixed;z-index:30;left:250px;top:280px;width:182px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px #0004}
+.tool-item{display:flex;align-items:center;gap:12px;width:100%;height:36px;padding:0 10px;border-radius:8px;background:transparent;color:var(--fg);text-align:left;font-size:13px}
+.tool-item:hover{background:var(--hover)}
+.tool-icon{width:18px;flex:none;text-align:center;color:var(--muted);font-size:17px;line-height:1}
+.tool-iq{font-size:14px;font-weight:800;letter-spacing:-1px}
+.tool-divider{height:1px;background:var(--line);margin:8px 0}
+.tool-item.customize{height:40px}
+.tool-toast{position:fixed;z-index:40;left:270px;bottom:24px;padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--fg);font-size:12px;box-shadow:0 4px 18px #0003}
+@media(max-width:700px){.tools-menu{left:14px;top:120px;width:min(240px,calc(100vw - 28px))}.tool-toast{left:14px;right:14px;bottom:20px}}
