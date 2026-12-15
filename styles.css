@@ -637,3 +637,19 @@
  #home .composer .mic-control,
  #home .composer .voice-mode{align-self:center!important}
 }
+
+
+/* Lower the desktop message composer slightly while keeping its controls centered. */
+@media screen and (min-width:701px){
+ #home .composerWrap{
+  transform:translateY(12px)!important;
+ }
+ #home .composer{
+  align-items:center!important;
+ }
+ #home .composer .control-left,
+ #home .composer .control-right,
+ #home .composer textarea{
+  align-self:center!important;
+ }
+}
