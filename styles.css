@@ -593,7 +593,7 @@
 
 
 /* ChatGPT-style current chat title and dropdown. */
-.chat-title-wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:22}
+.chat-title-wrap{position:absolute;left:16px;top:50%;transform:translateY(-50%);z-index:22}
 .chat-title-button{display:flex;align-items:center;gap:7px;max-width:min(48vw,360px);height:36px;padding:0 10px;border-radius:9px;background:transparent;color:var(--fg);font-size:14px;font-weight:600;white-space:nowrap}
 .chat-title-button:hover{background:var(--hover)}
 .chat-title-button span{overflow:hidden;text-overflow:ellipsis}
