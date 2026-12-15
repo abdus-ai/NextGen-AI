@@ -16,3 +16,14 @@
  .menu-round{display:none}
  .top-actions .new-chat-top{display:none}
 }
+
+/* Forced compact mobile header layout */
+@media screen and (max-width: 700px) {
+  header.topbar { display:flex !important; height:72px !important; min-height:72px !important; flex-basis:72px !important; padding:0 18px !important; gap:12px !important; }
+  header.topbar .menu-round { display:grid !important; position:relative !important; flex:0 0 52px !important; width:52px !important; height:52px !important; min-width:52px !important; border-radius:50% !important; background:#303030 !important; font-size:0 !important; place-items:center !important; }
+  header.topbar .model-switch { flex:0 1 auto !important; white-space:nowrap !important; }
+  header.topbar .top-actions { display:flex !important; flex:0 0 auto !important; margin-left:auto !important; align-items:center !important; justify-content:center !important; gap:0 !important; height:52px !important; padding:0 5px !important; border:1px solid #414141 !important; border-radius:28px !important; background:#303030 !important; }
+  header.topbar .top-actions .new-chat-top { display:grid !important; visibility:visible !important; width:48px !important; height:48px !important; flex:0 0 48px !important; padding:0 !important; place-items:center !important; }
+  header.topbar .top-actions .new-chat-top svg { display:block !important; width:23px !important; height:23px !important; fill:none !important; stroke:#f1f1f1 !important; stroke-width:2 !important; stroke-linecap:round !important; stroke-linejoin:round !important; }
+  header.topbar .top-actions .more-menu { display:grid !important; width:48px !important; height:48px !important; flex:0 0 48px !important; font-size:27px !important; line-height:1 !important; place-items:center !important; }
+}
