@@ -665,3 +665,7 @@
   transform:translateY(-7px)!important;
  }
 }
+
+
+/* Header share action uses a recognizable connected-nodes share icon. */
+.header-share-icon{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
