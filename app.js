@@ -14,7 +14,7 @@ androidDrawerScrim?.addEventListener("click",()=>toggleAndroidDrawer(false));
 $("#androidDrawerSearch")?.addEventListener("click",()=>{toggleAndroidDrawer(false);const q=prompt("Search your chats");if(q)alert("Chat search will be connected to your account history in a later update.")});
 $("#androidSearch")?.addEventListener("click",()=>{const q=prompt("Search your chats");if(q)alert("Chat search will be connected to your account history in a later update.")});
 $("#androidNewChat")?.addEventListener("click",()=>toggleAndroidDrawer(false));
-$("#androidProfile")?.addEventListener("click",()=>toggleAndroidDrawer(false));
+$("#androidProfile")?.addEventListener("click",()=>$("#androidAccountMenu")?.classList.toggle("open"));$("#androidAccountMenu")?.addEventListener("click",e=>{const b=e.target.closest("[data-android-account-action]");if(!b)return;const action=b.dataset.androidAccountAction;const messages={upgrade:"Upgrade plan page is not connected yet.",personalization:"Personalization settings are not connected yet.",profile:"Profile page is not connected yet.",settings:"Settings page is not connected yet.",help:"Help center is not connected yet.",signout:"Sign out is not connected to authentication yet."};const toast=$("#toolToast");if(toast){toast.textContent=messages[action]||"This option is not connected yet.";toast.classList.remove("hidden");}$("#androidAccountMenu")?.classList.remove("open");toggleAndroidDrawer(false);});
 
 
 /* Chat title dropdown: rename is active; other actions remain safely staged. */
