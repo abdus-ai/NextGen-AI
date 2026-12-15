@@ -435,3 +435,21 @@
  .android-brand{display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important}
  .android-brand .nextgen-combo-logo{width:min(170px,52vw)!important;max-width:100%!important;height:auto!important}
 }
+
+
+/* Sidebar refinements to follow the supplied ChatGPT desktop reference. */
+.sidehead-actions{display:flex;align-items:center;gap:3px}
+.sidehead-actions .icon{width:34px;height:34px;font-size:20px;color:var(--muted)}
+.projects{padding:12px 0 4px;flex:none}
+.projects .label{padding:9px 9px 7px}
+.empty-projects{padding:8px 9px 10px;color:var(--muted);font-size:13px}
+@media(min-width:701px){
+ .sidebar{padding-top:10px}
+ .sidehead{height:50px}
+ .sidehead-actions{margin-left:auto}
+ .primary-nav{margin-top:18px}
+ .chats{margin-top:22px}
+ .projects{margin-top:4px}
+ .bottom{padding-top:8px}
+ .profile{min-height:52px}
+}
