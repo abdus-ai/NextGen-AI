@@ -494,3 +494,51 @@
  .android-chat-action svg{width:28px;height:28px;stroke-width:2.5}
  .android-avatar{width:60px;height:60px;border-radius:50%;background:#20b49a;color:white;font-size:19px}
 }
+
+
+/* Android drawer: restore the original NextGen AI logo and tighten menu rhythm. */
+@media(max-width:700px){
+ .android-drawer-head{
+  height:92px!important;
+  padding:10px 20px 8px 24px!important;
+ }
+ .android-drawer-logo{
+  display:block!important;
+  width:min(165px,48vw)!important;
+  max-width:165px!important;
+  height:auto!important;
+  object-fit:contain!important;
+ }
+ .android-drawer-nav{
+  padding:2px 0 12px!important;
+ }
+ .android-drawer-nav button{
+  height:62px!important;
+  min-height:62px!important;
+  gap:22px!important;
+  padding:0 28px!important;
+  font-size:20px!important;
+ }
+ .android-drawer-nav svg{
+  width:25px!important;
+  height:25px!important;
+ }
+ .android-drawer-divider{
+  margin:0 24px 12px!important;
+ }
+ .android-drawer-recents{
+  padding-bottom:8px!important;
+ }
+ .android-drawer-label{
+  padding:8px 24px 8px!important;
+  font-size:13px!important;
+ }
+ .android-drawer-recents button{
+  min-height:54px!important;
+  padding:9px 24px!important;
+  font-size:17px!important;
+ }
+ .android-drawer-bottom{
+  padding:12px 24px 16px!important;
+ }
+}
