@@ -220,13 +220,20 @@
 }
 
 
-/* Exact requested desktop wordmark: Next white; Gen AI in brand gradient. */
+/* Match the uploaded logo: Next and AI use theme foreground; only Gen uses the brand gradient. */
 @media screen and (min-width:701px){
- .brand-name .brand-next,.model-next{color:var(--fg)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
- .brand-name .brand-gen,.brand-name .brand-ai,.model-gen,.model-ai{
-  background:linear-gradient(100deg,#08c8e8 0%,#168fe9 38%,#5365ef 66%,#a33be8 100%)!important;
-  -webkit-background-clip:text!important;background-clip:text!important;
-  -webkit-text-fill-color:transparent!important;color:transparent!important;
+ .brand-name .brand-next,.brand-name .brand-ai,.model-next,.model-ai{
+  background:none!important;
+  -webkit-text-fill-color:currentColor!important;
+  color:var(--fg)!important;
  }
- .model{gap:0!important}.model-gen{margin-right:0!important}.model-ai{margin-right:4px}
+ .brand-name .brand-gen,.model-gen{
+  background:linear-gradient(105deg,#00d7ef 0%,#078df4 34%,#2458f2 58%,#8b27ee 82%,#ed22d5 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  color:transparent!important;
+ }
+ .model{gap:0!important}
+ .model-gen{margin-right:4px!important}
 }
