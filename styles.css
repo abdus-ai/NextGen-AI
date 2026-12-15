@@ -660,6 +660,6 @@
  #home .composer>textarea,
  #home .composer .control-left,
  #home .composer .control-right{
-  transform:translateY(-10px)!important;
+  transform:translateY(-8px)!important;
  }
 }
