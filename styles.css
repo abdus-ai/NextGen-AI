@@ -542,3 +542,46 @@
   padding:12px 24px 16px!important;
  }
 }
+
+
+/* Android theme now follows the selected NextGen theme instead of fixed white. */
+@media(max-width:700px){
+ [data-theme="dark"] .android-home{
+  background:#07152B!important;color:#F4F8FF!important;
+ }
+ [data-theme="dark"] .android-circle{
+  background:#102746!important;color:#F4F8FF!important;
+ }
+ [data-theme="dark"] .android-circle svg,
+ [data-theme="dark"] .android-suggestions svg,
+ [data-theme="dark"] .android-composer svg{
+  stroke:#D7E6F8!important;
+ }
+ [data-theme="dark"] .android-suggestions button{color:#B6C9E1!important}
+ [data-theme="dark"] .android-composer{
+  background:#0D2342!important;border-color:#24476E!important;box-shadow:none!important;
+ }
+ [data-theme="dark"] .android-composer input{color:#F4F8FF!important}
+ [data-theme="dark"] .android-composer input::placeholder{color:#9CB2CF!important}
+ [data-theme="dark"] .android-drawer{
+  background:#091B35!important;color:#F4F8FF!important;
+ }
+ [data-theme="dark"] .android-drawer-head button{background:#142F52!important;color:#F4F8FF!important}
+ [data-theme="dark"] .android-drawer-head svg,
+ [data-theme="dark"] .android-drawer-nav svg{stroke:#D7E6F8!important}
+ [data-theme="dark"] .android-drawer-nav button,
+ [data-theme="dark"] .android-drawer-recents button{color:#F4F8FF!important}
+ [data-theme="dark"] .android-drawer-divider{background:#1D3B61!important}
+ [data-theme="dark"] .android-drawer-label{color:#9CB2CF!important}
+ [data-theme="dark"] .android-drawer-bottom{background:#091B35!important;border-color:#1D3B61!important}
+ [data-theme="dark"] .android-chat-action{background:#315fe8!important;color:#fff!important}
+ [data-theme="dark"] .android-avatar{background:#20b49a!important;color:#fff!important}
+ [data-theme="light"] .android-home{
+  background:#fff!important;color:#171717!important;
+ }
+ [data-theme="light"] .android-drawer{
+  background:#fff!important;color:#171717!important;
+ }
+ [data-theme="light"] .android-drawer-nav button,
+ [data-theme="light"] .android-drawer-recents button{color:#171717!important}
+}
