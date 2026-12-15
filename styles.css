@@ -585,3 +585,5 @@
  [data-theme="light"] .android-drawer-nav button,
  [data-theme="light"] .android-drawer-recents button{color:#171717!important}
 }
+
+.nav-svg-icon{width:18px;height:18px;display:block;fill:none;stroke:#35C8FF;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(53,200,255,.45))}
