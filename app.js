@@ -28,6 +28,7 @@ document.addEventListener("click",e=>{if(chatTitleMenu&&!chatTitleMenu.classList
 chatTitleMenu?.querySelectorAll("[data-chat-action]").forEach(item=>item.addEventListener("click",()=>{
  const action=item.dataset.chatAction;
  if(action==="rename"){const next=prompt("Rename this chat",activeChatTitle);if(next?.trim())setChatTitle(next.trim());}
+ else if(action==="copy-link"){const link=window.location.href;const toast=$("#toolToast");const showCopied=()=>{if(toast){toast.textContent="Link copied. This link opens NextGen AI; individual chat sharing is not connected yet.";toast.classList.remove("hidden");}};if(navigator.clipboard?.writeText){navigator.clipboard.writeText(link).then(showCopied).catch(()=>{prompt("Copy this link:",link);});}else{prompt("Copy this link:",link);}}
  else if(action==="delete"){if(confirm("Delete this chat from the current view?")){setChatTitle("New chat");$("#messages")?.replaceChildren();$("#conversation")?.classList.add("hidden");$("#home")?.classList.remove("hidden");}}
  else {const toast=$("#toolToast");if(toast){const messages={share:"Chat sharing is not connected yet.",archive:"Chat archiving is not connected yet.",pin:"Pinning chats is not connected yet.",lock:"Chat lock is not connected yet.",move:"Project organization is not connected yet."};toast.textContent=messages[action]||"This action is not connected yet.";toast.classList.remove("hidden");}}
  toggleChatTitleMenu(null,false);
