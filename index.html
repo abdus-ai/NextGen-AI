@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>NextGen AI Assistant</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><span class="mark">NG</span><strong>NextGen AI</strong></div>
+  <button class="new-chat" id="newChat">＋ New chat</button>
+  <nav class="nav"><button class="active">◫ Chats</button><button>⌕ Search chats</button><button>✧ Explore tools</button><button>▧ Library</button></nav>
+  <div class="history-title">Recent</div><div id="history" class="history"></div>
+  <div class="account"><div class="avatar">U</div><div><b>My account</b><small>Personal workspace</small></div><span>•••</span></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button><div class="model-wrap"><button id="modelBtn" class="model">NextGen AI <span>⌄</span></button><div id="modelMenu" class="menu hidden"><button>Auto</button><button>GPT-compatible provider</button><button>Claude-compatible provider</button><button>Gemini-compatible provider</button><button>Qwen</button><button>Sarvam</button></div></div><button class="share">Share</button></header>
+<section class="conversation" id="conversation"><div class="welcome"><div class="spark">✳</div><h1>What can I help with?</h1><p>Your AI workspace for thinking, creating and getting things done.</p></div></section>
+<div class="composer-area"><div class="composer"><textarea id="prompt" rows="1" placeholder="Message NextGen AI"></textarea><div class="composer-tools"><div><button title="Attach file">＋</button><button title="Tools">⌘ Tools</button><button title="Search">⌕ Search</button></div><button id="send" class="send" aria-label="Send">↑</button></div></div><p class="disclaimer">NextGen AI can make mistakes. Check important information.</p></div>
+</main></div><script src="app.js"></script>
+</body></html>
