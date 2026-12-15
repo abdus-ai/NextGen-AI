@@ -218,3 +218,15 @@
  .model{gap:0!important}
  .model-gen{margin-right:4px}
 }
+
+
+/* Exact requested desktop wordmark: Next white; Gen AI in brand gradient. */
+@media screen and (min-width:701px){
+ .brand-name .brand-next,.model-next{color:var(--fg)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+ .brand-name .brand-gen,.brand-name .brand-ai,.model-gen,.model-ai{
+  background:linear-gradient(100deg,#08c8e8 0%,#168fe9 38%,#5365ef 66%,#a33be8 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:transparent!important;
+ }
+ .model{gap:0!important}.model-gen{margin-right:0!important}.model-ai{margin-right:4px}
+}
