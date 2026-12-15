@@ -87,14 +87,14 @@
   }
   #home > .center{
     display:block!important;
-    flex:0 1 768px!important;
-    width:min(100%,768px)!important;
-    max-width:768px!important;
+    flex:0 1 860px!important;
+    width:min(100%,860px)!important;
+    max-width:860px!important;
     margin:0 auto!important;
     position:relative!important;
     left:auto!important;
     right:auto!important;
-    transform:translate3d(0,44px,0)!important;
+    transform:translate3d(0,20px,0)!important;
   }
   #home .welcome-mark,
   #home .subtitle{
@@ -103,10 +103,10 @@
   #home .center h1{
     display:block!important;
     width:100%!important;
-    margin:0 0 27px!important;
+    margin:0 0 30px!important;
     text-align:center!important;
-    font-size:26px!important;
-    line-height:31px!important;
+    font-size:30px!important;
+    line-height:36px!important;
     font-weight:500!important;
     letter-spacing:-.45px!important;
   }
@@ -119,12 +119,12 @@
   #home .composer{
     display:grid!important;
     grid-template-columns:36px minmax(0,1fr) auto!important;
-    grid-template-rows:52px!important;
+    grid-template-rows:58px!important;
     align-items:center!important;
     column-gap:8px!important;
     width:100%!important;
-    height:52px!important;
-    min-height:52px!important;
+    height:58px!important;
+    min-height:58px!important;
     margin:0 auto!important;
     padding:6px 12px 6px 16px!important;
     border-radius:28px!important;
@@ -134,13 +134,13 @@
     grid-row:1!important;
     width:100%!important;
     min-width:0!important;
-    height:28px!important;
-    min-height:28px!important;
-    max-height:28px!important;
+    height:32px!important;
+    min-height:32px!important;
+    max-height:32px!important;
     margin:0!important;
     padding:4px 2px!important;
-    line-height:20px!important;
-    font-size:15px!important;
+    line-height:22px!important;
+    font-size:16px!important;
   }
   #home .composer .controls{display:contents!important}
   #home .composer .control-left{
