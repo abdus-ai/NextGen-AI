@@ -55,3 +55,12 @@
  .composer textarea{order:1}
  .composer .control-right{order:2;flex:0 0 auto}
 }
+
+/* Composer control placement: plus on the far left, input in the middle, actions on the right */
+@media(min-width:701px){
+ .composer{display:grid!important;grid-template-columns:36px minmax(0,1fr) auto!important;grid-template-rows:54px!important;align-items:center!important;column-gap:8px!important}
+ .composer textarea{grid-column:2!important;grid-row:1!important;width:100%!important;min-width:0!important}
+ .composer .controls{display:contents!important}
+ .composer .control-left{grid-column:1!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:flex-start!important}
+ .composer .control-right{grid-column:3!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:flex-end!important}
+}
