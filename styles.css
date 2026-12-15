@@ -402,3 +402,19 @@
  .suggest button:hover{background:#142F52!important}
  footer{color:#91A9C8!important}
 }
+
+
+/* Use the exact cropped NG emblem from the supplied master logo. */
+@media screen and (min-width:701px){
+ .brand-mark{
+  width:42px!important;height:42px!important;flex:0 0 42px!important;
+  background:transparent!important;border-radius:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+ }
+ .brand-mark img{display:block;width:100%;height:100%;object-fit:contain}
+ .brand{gap:9px!important}
+}
+@media screen and (max-width:700px){
+ .android-brand{display:flex;align-items:center;justify-content:center;gap:9px}
+ .android-brand img{width:38px;height:38px;object-fit:contain;display:block}
+}
