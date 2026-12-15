@@ -658,7 +658,9 @@
 /* Raise the prompt, plus, Think, microphone and voice controls together. */
 @media screen and (min-width:701px){
  #home .composer>textarea,
- #home .composer .control-left,
+ #home .composer .control-left{
+  transform:translate(-6px,-8px)!important;
+ }
  #home .composer .control-right{
   transform:translateY(-8px)!important;
  }
