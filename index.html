@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#212121">
+  <title>ChatGPT</title>
+  <link rel="stylesheet" href="./styles.css?v=1">
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-top">
+        <a class="brand" href="#" aria-label="ChatGPT home"><span class="brand-mark">✳</span></a>
+        <button class="icon-btn collapse" id="closeSidebar" aria-label="Close sidebar">☰</button>
+      </div>
+      <nav class="main-nav">
+        <button class="nav-item active" id="newChat"><span class="nav-icon">＋</span><span>New chat</span></button>
+        <button class="nav-item" id="searchChats"><span class="nav-icon">⌕</span><span>Search chats</span></button>
+        <button class="nav-item"><span class="nav-icon">▧</span><span>Library</span></button>
+      </nav>
+      <div class="side-label">Your chats</div>
+      <div class="chat-list" id="chatList">
+        <button class="history-item">Welcome to ChatGPT</button>
+      </div>
+      <div class="side-bottom">
+        <button class="upgrade"><span class="upgrade-icon">✧</span><span><b>Upgrade plan</b><small>More access to the best models</small></span></button>
+        <button class="profile" id="profile"><span class="avatar">A</span><span class="profile-name">User</span><span class="dots">•••</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="icon-btn mobile-menu" id="openSidebar" aria-label="Open sidebar">☰</button>
+          <button class="brand-mobile" id="brandHome">ChatGPT <span>⌄</span></button>
+        </div>
+        <div class="top-actions">
+          <button class="top-upgrade">✧ <span>Upgrade</span></button>
+          <button class="icon-btn share-btn" id="shareBtn" aria-label="Share">↗</button>
+          <button class="icon-btn more-btn" id="moreBtn" aria-label="More options">⋯</button>
+        </div>
+      </header>
+
+      <section class="welcome" id="welcome">
+        <div class="welcome-inner">
+          <h1>What can I help with?</h1>
+          <div class="composer-wrap">
+            <form class="composer" id="composer">
+              <textarea id="prompt" rows="1" placeholder="Ask anything" aria-label="Message ChatGPT"></textarea>
+              <div class="composer-bottom">
+                <div class="composer-tools">
+                  <button type="button" class="round-tool" id="attachBtn" aria-label="Attach files">＋</button>
+                  <button type="button" class="tool-pill" id="toolsBtn">Tools <span>⌄</span></button>
+                </div>
+                <div class="composer-tools right-tools">
+                  <button type="button" class="tool-pill search-tool" id="searchTool">⌕ <span>Search</span></button>
+                  <button type="button" class="icon-btn voice-btn" id="voiceBtn" aria-label="Voice">♩</button>
+                  <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message">↑</button>
+                </div>
+              </div>
+            </form>
+            <div class="tool-menu hidden" id="toolMenu">
+              <button>Search the web</button><button>Deep research</button><button>Create an image</button><button>Study and learn</button><button>More tools</button>
+            </div>
+          </div>
+          <div class="suggestions">
+            <button data-prompt="Help me write something">✎ <span>Create an image</span></button>
+            <button data-prompt="Help me learn a new topic">▤ <span>Help me learn</span></button>
+            <button data-prompt="Give me ideas">♧ <span>Make a plan</span></button>
+            <button data-prompt="Write code for me">⌘ <span>Code</span></button>
+          </div>
+        </div>
+        <p class="disclaimer">ChatGPT can make mistakes. Check important info.</p>
+      </section>
+
+      <section class="conversation hidden" id="conversation">
+        <div class="messages" id="messages"></div>
+        <div class="conversation-composer">
+          <form class="composer" id="composerBottom">
+            <textarea id="promptBottom" rows="1" placeholder="Message ChatGPT" aria-label="Message ChatGPT"></textarea>
+            <div class="composer-bottom">
+              <div class="composer-tools"><button type="button" class="round-tool" id="attachBottom">＋</button><button type="button" class="tool-pill">Tools <span>⌄</span></button></div>
+              <div class="composer-tools"><button type="button" class="tool-pill">⌕ <span>Search</span></button><button type="button" class="icon-btn">♩</button><button type="submit" class="send-btn">↑</button></div>
+            </div>
+          </form>
+          <p class="disclaimer">ChatGPT can make mistakes. Check important info.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="overlay hidden" id="overlay"></div>
+  <input type="file" id="fileInput" hidden multiple>
+  <script src="./app.js?v=1"></script>
+</body>
+</html>
