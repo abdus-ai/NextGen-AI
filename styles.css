@@ -655,10 +655,11 @@
 }
 
 
-/* Raise the prompt and all composer controls together inside the desktop box. */
+/* Raise the prompt, plus, Think, microphone and voice controls together. */
 @media screen and (min-width:701px){
  #home .composer>textarea,
- #home .composer>.controls{
+ #home .composer .control-left,
+ #home .composer .control-right{
   transform:translateY(-10px)!important;
  }
 }
