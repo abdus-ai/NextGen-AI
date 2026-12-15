@@ -5,3 +5,13 @@ moreNav?.addEventListener("click",()=>toggleToolsMenu(moreNav));
 moreTop?.addEventListener("click",()=>toggleToolsMenu(moreTop));
 document.addEventListener("click",e=>{if(toolsMenu&&!toolsMenu.classList.contains("hidden")&&!toolsMenu.contains(e.target)&&e.target!==moreNav&&e.target!==moreTop){toolsMenu.classList.add("hidden");moreNav?.setAttribute("aria-expanded","false")}});
 document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>{const t=$("#toolToast");if(t){t.textContent=b.dataset.tool+" is listed here; its page/action is not connected yet.";t.classList.remove("hidden");}toolsMenu?.classList.add("hidden");moreNav?.setAttribute("aria-expanded","false");}));
+
+/* Android drawer interactions */
+const androidDrawer=$("#androidDrawer"),androidDrawerScrim=$("#androidDrawerScrim");
+function toggleAndroidDrawer(open){androidDrawer?.classList.toggle("open",open);androidDrawerScrim?.classList.toggle("visible",open)}
+$("#androidMenu")?.addEventListener("click",()=>toggleAndroidDrawer(true));
+androidDrawerScrim?.addEventListener("click",()=>toggleAndroidDrawer(false));
+$("#androidDrawerSearch")?.addEventListener("click",()=>{toggleAndroidDrawer(false);const q=prompt("Search your chats");if(q)alert("Chat search will be connected to your account history in a later update.")});
+$("#androidSearch")?.addEventListener("click",()=>{const q=prompt("Search your chats");if(q)alert("Chat search will be connected to your account history in a later update.")});
+$("#androidNewChat")?.addEventListener("click",()=>toggleAndroidDrawer(false));
+$("#androidProfile")?.addEventListener("click",()=>toggleAndroidDrawer(false));
