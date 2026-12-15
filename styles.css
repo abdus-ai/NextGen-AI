@@ -268,3 +268,35 @@
  }
  .model{gap:0!important}
 }
+
+
+/* FINAL desktop wordmark: Next white; Gen AI colored like the supplied master logo. */
+@media screen and (min-width:701px){
+ .brand-name .brand-next,.model-next{
+  background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  text-shadow:0 0 2px #fff,0 1px 3px #172554;
+ }
+ .brand-name .brand-ai .brand-a,.brand-name .brand-ai .brand-i,
+ .model-ai .model-a,.model-ai .model-i{
+  display:inline-block!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:transparent!important;
+ }
+ .brand-name .brand-g,.model-g{
+  background:linear-gradient(155deg,#18F5F2 0%,#00C9F5 38%,#087AF5 70%,#1748EF 100%)!important;
+ }
+ .brand-name .brand-e,.model-e{
+  background:linear-gradient(155deg,#14EAF4 0%,#00BDF4 36%,#2766F5 67%,#9635F2 100%)!important;
+ }
+ .brand-name .brand-n,.model-n{
+  background:linear-gradient(155deg,#1789F4 0%,#3158F4 35%,#8D2BEF 68%,#E51BE0 100%)!important;
+ }
+ .brand-name .brand-ai .brand-a,.model-ai .model-a{
+  background:linear-gradient(155deg,#16EAF3 0%,#00BDF4 36%,#245FF4 70%,#7D36EF 100%)!important;
+ }
+ .brand-name .brand-ai .brand-i,.model-ai .model-i{
+  background:linear-gradient(155deg,#287CF3 0%,#5745EF 48%,#A52BEA 78%,#E51BD9 100%)!important;
+ }
+ .brand-name .brand-gen,.brand-name .brand-ai,.model-gen,.model-ai{display:inline-flex!important}
+ .model{gap:0!important}.model-gen{margin-right:0!important}.model-ai{margin-right:4px!important}
+}
