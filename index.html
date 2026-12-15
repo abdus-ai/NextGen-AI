@@ -2,21 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827"><title>NextGen AI Assistant</title>
-<link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#212121"><title>NextGen AI</title><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="app">
+<div class="shell">
 <aside class="sidebar" id="sidebar">
-  <div class="brand"><span class="mark">NG</span><strong>NextGen AI</strong></div>
-  <button class="new-chat" id="newChat">＋ New chat</button>
-  <nav class="nav"><button class="active">◫ Chats</button><button>⌕ Search chats</button><button>✧ Explore tools</button><button>▧ Library</button></nav>
-  <div class="history-title">Recent</div><div id="history" class="history"></div>
-  <div class="account"><div class="avatar">U</div><div><b>My account</b><small>Personal workspace</small></div><span>•••</span></div>
+ <div class="side-head"><a class="brand" href="#"><span class="brand-mark">N</span><span>NextGen</span></a><button class="icon-btn" id="collapse" title="Close sidebar">‹</button></div>
+ <button class="side-action selected" id="newChat"><span>＋</span> New chat</button>
+ <button class="side-action" id="searchChat"><span>⌕</span> Search chats</button>
+ <button class="side-action" id="library"><span>▤</span> Library</button>
+ <div class="section-label">Your chats</div><div class="chat-list" id="chatList"></div>
+ <div class="sidebar-bottom"><button class="side-action" id="toolsBtn"><span>✧</span> Explore tools</button><button class="profile" id="profileBtn"><span class="avatar">U</span><span class="profile-copy"><b>Account</b><small>Personal workspace</small></span><span class="dots">•••</span></button></div>
 </aside>
 <main class="main">
-<header class="topbar"><button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button><div class="model-wrap"><button id="modelBtn" class="model">NextGen AI <span>⌄</span></button><div id="modelMenu" class="menu hidden"><button>Auto</button><button>GPT-compatible provider</button><button>Claude-compatible provider</button><button>Gemini-compatible provider</button><button>Qwen</button><button>Sarvam</button></div></div><button class="share">Share</button></header>
-<section class="conversation" id="conversation"><div class="welcome"><div class="spark">✳</div><h1>What can I help with?</h1><p>Your AI workspace for thinking, creating and getting things done.</p></div></section>
-<div class="composer-area"><div class="composer"><textarea id="prompt" rows="1" placeholder="Message NextGen AI"></textarea><div class="composer-tools"><div><button title="Attach file">＋</button><button title="Tools">⌘ Tools</button><button title="Search">⌕ Search</button></div><button id="send" class="send" aria-label="Send">↑</button></div></div><p class="disclaimer">NextGen AI can make mistakes. Check important information.</p></div>
-</main></div><script src="app.js"></script>
+ <header class="topbar"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><button class="model-switch" id="modelBtn">NextGen AI <span class="chevron">⌄</span></button><div class="model-popover hidden" id="modelMenu"><b>Choose a model</b><button class="model-choice active">Auto <small>Choose the best available model</small></button><button class="model-choice">GPT-compatible <small>Connect a provider in settings</small></button><button class="model-choice">Claude-compatible <small>Connect a provider in settings</small></button><button class="model-choice">Gemini <small>Connect a provider in settings</small></button><button class="model-choice">Qwen <small>Open model integration</small></button><button class="model-choice">Sarvam <small>Indian-language support</small></button></div><div class="top-actions"><button class="top-link" id="shareBtn">↗ <span>Share</span></button><button class="icon-btn" id="moreBtn">•••</button></div></header>
+ <section class="workspace" id="workspace"><div class="welcome" id="welcome"><div class="welcome-symbol">✳</div><h1>What can I help with?</h1><p>Ask anything, explore ideas, or get something done.</p><div class="suggestions"><button data-prompt="Help me write something">✎ <span>Write</span></button><button data-prompt="Explain this topic simply">◉ <span>Learn</span></button><button data-prompt="Help me create an image concept">▧ <span>Create</span></button><button data-prompt="Help me plan a project">⌁ <span>Plan</span></button></div></div><div class="messages" id="messages"></div></section>
+ <footer class="composer-wrap"><div class="composer" id="composer"><textarea id="prompt" rows="1" placeholder="Message NextGen AI" aria-label="Message NextGen AI"></textarea><div class="composer-bottom"><div class="composer-left"><button id="attachBtn" title="Attach files">＋</button><input id="fileInput" type="file" hidden multiple><button id="toolsMenuBtn">☷ <span>Tools</span></button><button id="webBtn">◎ <span>Web search</span></button></div><div class="composer-right"><button class="voice-btn" id="voiceBtn" title="Voice mode">♩</button><button class="send-btn" id="sendBtn" title="Send message">↑</button></div></div></div><div class="fine-print">NextGen AI can make mistakes. Check important information.</div></footer>
+</main>
+</div>
+<div class="overlay hidden" id="overlay"><div class="dialog"><button class="dialog-close" id="dialogClose">×</button><h2 id="dialogTitle">NextGen AI</h2><div id="dialogBody">Choose an action.</div></div></div>
+<script src="app.js"></script>
 </body></html>
