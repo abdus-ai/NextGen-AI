@@ -201,12 +201,14 @@
 }
 
 
-/* Apply the complete existing NextGen cyan-blue-purple gradient to the full wordmark. */
+/* Match the supplied NextGen reference: white "Next", cyan-to-purple "Gen". Desktop only. */
 @media screen and (min-width:701px){
- .brand-name .brand-next,
- .brand-name .brand-gen,
- .model-next,
- .model-gen{
+ .brand-name .brand-next,.model-next{
+  color:var(--fg)!important;
+  background:none!important;
+  -webkit-text-fill-color:currentColor!important;
+ }
+ .brand-name .brand-gen,.model-gen{
   background:linear-gradient(100deg,#08c8e8 0%,#168fe9 38%,#5365ef 66%,#a33be8 100%)!important;
   -webkit-background-clip:text!important;
   background-clip:text!important;
