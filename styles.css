@@ -839,3 +839,12 @@
   display:flex!important;align-items:center!important;
  }
 }
+
+
+@media(max-width:700px){
+ .android-home .android-desktop-nav-icon{
+  display:inline-flex!important;align-items:center;justify-content:center;
+  width:27px;height:27px;flex:none;font-size:27px;line-height:1;
+  color:#D7E6F8;
+ }
+}
