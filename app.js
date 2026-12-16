@@ -37,16 +37,3 @@ chatTitleMenu?.querySelectorAll("[data-chat-action]").forEach(item=>item.addEven
 }));
 
 
-/* Android Explore submenu toggle and item selection */
-const androidExploreToggle=$("#androidExploreToggle"),androidExploreSubmenu=$("#androidExploreSubmenu");
-androidExploreToggle?.addEventListener("click",()=>{
- const opening=androidExploreSubmenu?.hasAttribute("hidden");
- if(!androidExploreSubmenu)return;
- androidExploreSubmenu.toggleAttribute("hidden",!opening);
- androidExploreToggle.setAttribute("aria-expanded",String(!!opening));
-});
-androidExploreSubmenu?.addEventListener("click",e=>{
- const b=e.target.closest("[data-explore-item]");if(!b)return;
- const toast=$("#toolToast");
- if(toast){toast.textContent=b.dataset.exploreItem==="plugins"?"Plugins page is not connected yet.":"Schedule page is not connected yet.";toast.classList.remove("hidden");}
-});
