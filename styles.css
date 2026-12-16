@@ -693,8 +693,8 @@
 
 /* Guaranteed visual shift for Android header controls; transforms move the controls themselves. */
 @media screen and (max-width:700px){
- .android-home .android-top #androidMenu{transform:translateX(3px)!important;}
- .android-home .android-top .android-top-actions{transform:translateX(-3px)!important;}
+ .android-home .android-top #androidMenu{transform:translateX(-2px)!important;}
+ .android-home .android-top .android-top-actions{transform:translateX(2px)!important;}
 }
 
 
@@ -723,24 +723,4 @@
 @media screen and (max-width:700px){
  .android-home .android-brand-text{display:block!important;flex:1;min-width:0;text-align:center;font-size:24px!important;font-weight:800!important;letter-spacing:-1px!important;line-height:1!important;background:linear-gradient(90deg,#25d7ff 0%,#3988ff 48%,#d34bff 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;}
  .android-home .android-brand-text img{display:none!important;}
-}
-
-
-/* Stop the Android page itself from scrolling; keep the app shell and header anchored. */
-@media screen and (max-width:700px){
- html,body{width:100%!important;height:100%!important;min-height:100%!important;overflow:hidden!important;overscroll-behavior:none!important;}
- body{position:fixed!important;inset:0!important;}
- .android-home{position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;min-height:0!important;overflow:hidden!important;overscroll-behavior:none!important;}
- .android-home .android-top{position:absolute!important;top:env(safe-area-inset-top,0px)!important;left:13px!important;right:13px!important;width:auto!important;z-index:100!important;}
- .android-home .android-bottom{position:absolute!important;left:13px!important;right:13px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 8px)!important;width:auto!important;margin:0!important;}
-}
-
-
-/* Restore Chrome pull-to-refresh while keeping Android header and composer fixed. */
-@media screen and (max-width:700px){
- html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;}
- body{position:static!important;inset:auto!important;}
- .android-home{position:relative!important;inset:auto!important;width:100%!important;height:100vh!important;height:100dvh!important;min-height:100vh!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;}
- .android-home .android-top{position:fixed!important;top:env(safe-area-inset-top,0px)!important;left:13px!important;right:13px!important;width:auto!important;z-index:100!important;}
- .android-home .android-bottom{position:fixed!important;left:13px!important;right:13px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 8px)!important;width:auto!important;margin:0!important;z-index:90!important;}
 }
