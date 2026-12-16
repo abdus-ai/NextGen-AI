@@ -771,3 +771,16 @@
  .android-home .android-account-menu .account-menu-head strong{font-size:14px!important;}
  .android-home .android-account-menu .account-menu-head small{font-size:11px!important;}
 }
+
+
+/* Final compact Android drawer sizing requested: smaller text and bottom action circles. */
+@media screen and (max-width:700px){
+ .android-home .android-drawer-nav button{font-size:14px!important;}
+ .android-home .android-drawer-recents button{font-size:12px!important;}
+ .android-home .android-drawer-label{font-size:11px!important;}
+ .android-home .android-chat-action{
+  height:54px!important;padding:0 20px!important;font-size:15px!important;gap:10px!important;
+ }
+ .android-home .android-chat-action svg{width:22px!important;height:22px!important;}
+ .android-home .android-avatar{width:46px!important;height:46px!important;font-size:15px!important;}
+}
