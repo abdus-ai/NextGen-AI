@@ -759,3 +759,15 @@
   object-fit:contain!important;object-position:left center!important;
  }
 }
+
+
+/* Reduce Android hamburger drawer typography without changing logo or layout. */
+@media screen and (max-width:700px){
+ .android-home .android-drawer-nav button{font-size:17px!important;}
+ .android-home .android-drawer-recents button{font-size:15px!important;}
+ .android-home .android-drawer-label{font-size:12px!important;}
+ .android-home .android-chat-action{font-size:18px!important;}
+ .android-home .android-account-menu button{font-size:14px!important;}
+ .android-home .android-account-menu .account-menu-head strong{font-size:14px!important;}
+ .android-home .android-account-menu .account-menu-head small{font-size:11px!important;}
+}
