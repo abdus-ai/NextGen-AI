@@ -733,3 +733,10 @@
  .android-home .android-top .android-top-actions{margin-left:auto!important;}
  .android-home .android-top .android-brand-text{display:none!important;}
 }
+
+
+/* Desktop brand visibility: keep the supplied logo visible without shrinking. */
+@media screen and (min-width:701px){
+ .sidehead .brand{display:flex!important;flex:0 0 auto!important;min-width:120px!important;max-width:140px!important;overflow:visible!important;}
+ .sidehead .brand .nextgen-combo-logo{display:block!important;width:120px!important;max-width:120px!important;height:auto!important;visibility:visible!important;opacity:1!important;}
+}
