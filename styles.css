@@ -734,3 +734,13 @@
  .android-home .android-top{position:absolute!important;top:env(safe-area-inset-top,0px)!important;left:13px!important;right:13px!important;width:auto!important;z-index:100!important;}
  .android-home .android-bottom{position:absolute!important;left:13px!important;right:13px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 8px)!important;width:auto!important;margin:0!important;}
 }
+
+
+/* Restore Chrome pull-to-refresh while keeping Android header and composer fixed. */
+@media screen and (max-width:700px){
+ html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;}
+ body{position:static!important;inset:auto!important;}
+ .android-home{position:relative!important;inset:auto!important;width:100%!important;height:100vh!important;height:100dvh!important;min-height:100vh!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;}
+ .android-home .android-top{position:fixed!important;top:env(safe-area-inset-top,0px)!important;left:13px!important;right:13px!important;width:auto!important;z-index:100!important;}
+ .android-home .android-bottom{position:fixed!important;left:13px!important;right:13px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 8px)!important;width:auto!important;margin:0!important;z-index:90!important;}
+}
