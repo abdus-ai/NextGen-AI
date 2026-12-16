@@ -693,8 +693,8 @@
 
 /* Guaranteed visual shift for Android header controls; transforms move the controls themselves. */
 @media screen and (max-width:700px){
- .android-home .android-top #androidMenu{transform:translateX(-7px)!important;}
- .android-home .android-top .android-top-actions{transform:translateX(7px)!important;}
+ .android-home .android-top #androidMenu{transform:translateX(-2px)!important;}
+ .android-home .android-top .android-top-actions{transform:translateX(2px)!important;}
 }
 
 
