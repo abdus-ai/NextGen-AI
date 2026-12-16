@@ -821,3 +821,13 @@
   font-size:13px!important;
  }
 }
+
+
+/* Android Explore submenu: Plugins and Schedule */
+@media(max-width:700px){
+ .android-explore-submenu{display:flex;flex-direction:column;padding:0 0 6px 74px;gap:0}
+ .android-explore-submenu[hidden]{display:none!important}
+ .android-explore-submenu button{height:36px;min-height:36px;padding:0 12px;text-align:left;background:transparent;color:#F4F8FF;font-size:14px;line-height:1.1}
+ .android-explore-submenu button:active{background:#173456}
+ .android-explore-submenu .drawer-chevron{margin-left:auto}
+}
