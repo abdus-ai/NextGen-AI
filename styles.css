@@ -746,3 +746,16 @@
 }
 
 
+
+
+/* Android drawer overlay: place the desktop brand logo above the app header when the menu opens. */
+@media screen and (max-width:700px){
+ .android-home .android-drawer-scrim{z-index:110!important;}
+ .android-home .android-drawer{z-index:120!important;top:0!important;}
+ .android-home .android-drawer-head{position:relative!important;z-index:121!important;}
+ .android-home .android-drawer-head .android-drawer-logo{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  width:min(165px,48vw)!important;max-width:165px!important;height:auto!important;
+  object-fit:contain!important;object-position:left center!important;
+ }
+}
