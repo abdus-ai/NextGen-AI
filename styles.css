@@ -683,3 +683,7 @@
 
 /* Android composer Think mode control, matching desktop. */
 @media(max-width:700px){.android-think{height:34px;padding:0 4px;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;background:transparent!important;color:var(--muted);font-size:13px;font-weight:500;white-space:nowrap}.android-think-icon{font-size:16px;line-height:1;color:var(--muted)}.android-composer{gap:5px!important}.android-composer input{flex:1;min-width:0}}
+
+
+/* Fix Android Think icon/text: override composer button's grid layout. */
+@media(max-width:700px){.android-composer .android-think{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;height:36px!important;line-height:1!important}.android-composer .android-think-icon{display:inline-block!important;position:static!important;line-height:1!important;vertical-align:middle!important;transform:none!important}}
