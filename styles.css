@@ -795,3 +795,15 @@
  .android-home .android-drawer-recents button{min-height:42px!important;padding:6px 24px!important;line-height:1.2!important;}
  .android-home .android-drawer-bottom{padding-top:8px!important;padding-bottom:10px!important;}
 }
+
+
+/* Tighten only the marked Android drawer menu and recent-chat row spacing. */
+@media screen and (max-width:700px){
+ .android-home .android-drawer-nav{padding:0 0 3px!important;}
+ .android-home .android-drawer-nav button{
+  height:40px!important;min-height:40px!important;line-height:1.05!important;
+ }
+ .android-home .android-drawer-recents button{
+  min-height:34px!important;padding:4px 24px!important;line-height:1.1!important;
+ }
+}
