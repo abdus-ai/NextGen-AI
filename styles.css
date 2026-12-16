@@ -746,23 +746,3 @@
 }
 
 
-/* Original supplied logos have a black matte; screen blending removes the matte
-   without altering the logo artwork on either desktop or Android backgrounds. */
-.sidehead .brand .nextgen-combo-logo,
-.android-home .android-top .android-brand-image{
-  background:transparent!important;
-  mix-blend-mode:screen!important;
-}
-
-
-/* Remove the black matte from the desktop wordmark using its own luminance as alpha. */
-@media screen and (min-width:701px){
- .sidehead .brand .nextgen-combo-logo{
-  -webkit-mask-image:url("assets/nextgen-desktop-logo.webp?v=20261216");
-  mask-image:url("assets/nextgen-desktop-logo.webp?v=20261216");
-  -webkit-mask-mode:luminance;
-  mask-mode:luminance;
-  mask-size:100% 100%;
-  mask-repeat:no-repeat;
- }
-}
