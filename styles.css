@@ -744,3 +744,12 @@
  /* Remove the transformed containing block so the fixed dropdown uses viewport coordinates. */
  .chat-title-wrap{left:16px!important;top:12px!important;transform:none!important;}
 }
+
+
+/* Original supplied logos have a black matte; screen blending removes the matte
+   without altering the logo artwork on either desktop or Android backgrounds. */
+.sidehead .brand .nextgen-combo-logo,
+.android-home .android-top .android-brand-image{
+  background:transparent!important;
+  mix-blend-mode:screen!important;
+}
