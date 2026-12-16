@@ -831,3 +831,11 @@
  .android-explore-submenu button:active{background:#173456}
  .android-explore-submenu .drawer-chevron{margin-left:auto}
 }
+
+
+/* Direct Scheduled and Plugins navigation rows in Android drawer. */
+@media(max-width:700px){
+ .android-home .android-drawer-nav button[data-explore-item]{
+  display:flex!important;align-items:center!important;
+ }
+}
