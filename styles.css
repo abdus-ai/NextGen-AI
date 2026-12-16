@@ -687,3 +687,6 @@
 
 /* Fix Android Think icon/text: override composer button's grid layout. */
 @media(max-width:700px){.android-composer .android-think{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;height:36px!important;line-height:1!important}.android-composer .android-think-icon{display:inline-block!important;position:static!important;line-height:1!important;vertical-align:middle!important;transform:none!important}}
+
+/* Strong override: keep Think symbol and label on one row in Android WebView. */
+@media screen and (max-width:700px){#androidForm button#androidThink{display:inline-flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:center!important;gap:5px!important;grid-template-columns:none!important;grid-auto-flow:column!important;white-space:nowrap!important;min-width:max-content!important}#androidForm button#androidThink>span{display:inline!important;position:static!important;float:none!important;inset:auto!important;transform:none!important;line-height:1!important;margin:0!important;padding:0!important}#androidForm button#androidThink>.android-think-icon{font-size:16px!important}}
