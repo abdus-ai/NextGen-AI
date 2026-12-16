@@ -784,3 +784,14 @@
  .android-home .android-chat-action svg{width:22px!important;height:22px!important;}
  .android-home .android-avatar{width:46px!important;height:46px!important;font-size:15px!important;}
 }
+
+
+/* Tighten vertical spacing in Android hamburger drawer rows and recent chats. */
+@media screen and (max-width:700px){
+ .android-home .android-drawer-nav{padding:0 0 6px!important;}
+ .android-home .android-drawer-nav button{height:50px!important;min-height:50px!important;line-height:1.15!important;}
+ .android-home .android-drawer-divider{margin:0 24px 8px!important;}
+ .android-home .android-drawer-label{padding:5px 24px 5px!important;line-height:1.15!important;}
+ .android-home .android-drawer-recents button{min-height:42px!important;padding:6px 24px!important;line-height:1.2!important;}
+ .android-home .android-drawer-bottom{padding-top:8px!important;padding-bottom:10px!important;}
+}
