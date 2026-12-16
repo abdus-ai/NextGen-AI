@@ -22,7 +22,7 @@ $("#androidProfile")?.addEventListener("click",()=>$("#androidAccountMenu")?.cla
 /* Chat title dropdown: rename is active; other actions remain safely staged. */
 const chatTitleMenu=$("#chatTitleMenu"),chatTitleButton=$("#chatTitleButton"),androidTitleButton=$("#androidChatTitleButton");
 let activeChatTitle="New chat";
-function setChatTitle(value){activeChatTitle=value||"New chat";$("#chatTitleText").textContent=activeChatTitle;$("#androidChatTitleText").textContent=activeChatTitle;}
+function setChatTitle(value){activeChatTitle=value||"New chat";$("#chatTitleText").textContent=activeChatTitle;$("#androidChatTitleText")?.textContent=activeChatTitle;}
 function toggleChatTitleMenu(button,open){if(!chatTitleMenu)return;const show=typeof open==="boolean"?open:chatTitleMenu.classList.contains("hidden");chatTitleMenu.classList.toggle("hidden",!show);chatTitleButton?.setAttribute("aria-expanded",String(show));androidTitleButton?.setAttribute("aria-expanded",String(show));if(show&&button){const r=button.getBoundingClientRect();const w=chatTitleMenu.offsetWidth||242;const left=Math.max(8,Math.min(r.left,window.innerWidth-w-8));const top=Math.max(8,Math.min(r.bottom+1,window.innerHeight-chatTitleMenu.offsetHeight-8));chatTitleMenu.style.left=left+"px";chatTitleMenu.style.top=top+"px";}}
 chatTitleButton?.addEventListener("click",()=>toggleChatTitleMenu(chatTitleButton));
 androidTitleButton?.addEventListener("click",()=>toggleChatTitleMenu(androidTitleButton));
