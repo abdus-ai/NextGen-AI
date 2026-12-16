@@ -735,8 +735,12 @@
 }
 
 
-/* Desktop brand visibility: keep the supplied logo visible without shrinking. */
+/* Desktop sidebar logo: reserve a fixed visible slot beside the sidebar controls. */
 @media screen and (min-width:701px){
- .sidehead .brand{display:flex!important;flex:0 0 auto!important;min-width:120px!important;max-width:140px!important;overflow:visible!important;}
- .sidehead .brand .nextgen-combo-logo{display:block!important;width:120px!important;max-width:120px!important;height:auto!important;visibility:visible!important;opacity:1!important;}
+ .sidehead{position:relative!important;justify-content:flex-start!important;overflow:visible!important;}
+ .sidehead .brand{display:flex!important;position:absolute!important;left:5px!important;top:50%!important;transform:translateY(-50%)!important;flex:0 0 120px!important;width:120px!important;min-width:120px!important;max-width:120px!important;height:44px!important;align-items:center!important;justify-content:flex-start!important;overflow:visible!important;visibility:visible!important;opacity:1!important;z-index:2!important;}
+ .sidehead .brand .nextgen-combo-logo{display:block!important;visibility:visible!important;opacity:1!important;width:120px!important;min-width:120px!important;max-width:120px!important;height:auto!important;max-height:44px!important;object-fit:contain!important;}
+ .sidehead-actions{position:absolute!important;right:0!important;top:50%!important;transform:translateY(-50%)!important;z-index:3!important;}
+ /* Remove the transformed containing block so the fixed dropdown uses viewport coordinates. */
+ .chat-title-wrap{left:16px!important;top:12px!important;transform:none!important;}
 }
