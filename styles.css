@@ -689,3 +689,10 @@
 @media screen and (max-width:700px){#androidForm button#androidThink{display:inline-flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:center!important;gap:5px!important;grid-template-columns:none!important;grid-auto-flow:column!important;white-space:nowrap!important;min-width:max-content!important}#androidForm button#androidThink>span{display:inline!important;position:static!important;float:none!important;inset:auto!important;transform:none!important;line-height:1!important;margin:0!important;padding:0!important}#androidForm button#androidThink>.android-think-icon{font-size:16px!important}}
 
 @media(max-width:700px){#androidForm #androidThink .android-think-content{display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;white-space:nowrap!important;line-height:1!important}#androidForm #androidThink{width:auto!important;min-width:65px!important;padding:0 3px!important}}
+
+
+/* Guaranteed visual shift for Android header controls; transforms move the controls themselves. */
+@media screen and (max-width:700px){
+ .android-home .android-top #androidMenu{transform:translateX(-12px)!important;}
+ .android-home .android-top .android-top-actions{transform:translateX(12px)!important;}
+}
