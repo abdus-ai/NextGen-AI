@@ -724,3 +724,12 @@
  .android-home .android-brand-text{display:block!important;flex:1;min-width:0;text-align:center;font-size:24px!important;font-weight:800!important;letter-spacing:-1px!important;line-height:1!important;background:linear-gradient(90deg,#25d7ff 0%,#3988ff 48%,#d34bff 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;}
  .android-home .android-brand-text img{display:none!important;}
 }
+
+
+/* Android header: use the NextGen logo image beside the hamburger. */
+@media screen and (max-width:700px){
+ .android-home .android-top{display:flex!important;align-items:center!important;gap:10px!important;}
+ .android-home .android-top .android-brand-image{display:block!important;flex:0 1 auto!important;width:clamp(150px,48vw,205px)!important;height:46px!important;max-width:calc(100% - 64px)!important;object-fit:contain!important;object-position:left center!important;margin:0!important;padding:0!important;}
+ .android-home .android-top .android-top-actions{margin-left:auto!important;}
+ .android-home .android-top .android-brand-text{display:none!important;}
+}
