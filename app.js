@@ -12,6 +12,7 @@ function toggleAndroidDrawer(open){
  androidDrawer?.classList.toggle("open",open);
  androidDrawerScrim?.classList.toggle("visible",open);
  androidHome?.classList.toggle("drawer-open",open);
+  document.body.classList.toggle("android-drawer-open",open);
  try{if(open)sessionStorage.setItem("nextgenAndroidDrawerOpen","1");else sessionStorage.removeItem("nextgenAndroidDrawerOpen");}catch(e){}
 }
 try{if(sessionStorage.getItem("nextgenAndroidDrawerOpen")==="1")toggleAndroidDrawer(true);}catch(e){}
