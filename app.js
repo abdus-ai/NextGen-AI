@@ -7,16 +7,32 @@ document.addEventListener("click",e=>{const target=e.target;const insideAndroidM
 document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>{const t=$("#toolToast");if(t){t.textContent=b.dataset.tool+" is listed here; its page/action is not connected yet.";t.classList.remove("hidden");}toolsMenu?.classList.add("hidden");moreNav?.setAttribute("aria-expanded","false");}));
 
 /* Android drawer interactions */
-const androidDrawer=$("#androidDrawer"),androidDrawerScrim=$("#androidDrawerScrim");
-function toggleAndroidDrawer(open){androidDrawer?.classList.toggle("open",open);androidDrawerScrim?.classList.toggle("visible",open);try{if(open)sessionStorage.setItem("nextgenAndroidDrawerOpen","1");else sessionStorage.removeItem("nextgenAndroidDrawerOpen")}catch(e){}}try{if(sessionStorage.getItem("nextgenAndroidDrawerOpen")==="1")toggleAndroidDrawer(true)}catch(e){}
+const androidHome=$(".android-home"),androidDrawer=$("#androidDrawer"),androidDrawerScrim=$("#androidDrawerScrim");
+function toggleAndroidDrawer(open){
+ androidDrawer?.classList.toggle("open",open);
+ androidDrawerScrim?.classList.toggle("visible",open);
+ androidHome?.classList.toggle("drawer-open",open);
+}
 $("#androidMenu")?.addEventListener("click",()=>toggleAndroidDrawer(true));
 androidDrawerScrim?.addEventListener("click",()=>toggleAndroidDrawer(false));
 $("#androidDrawerSearch")?.addEventListener("click",()=>{toggleAndroidDrawer(false);const q=prompt("Search your chats");if(q)alert("Chat search will be connected to your account history in a later update.")});
 $("#androidSearch")?.addEventListener("click",()=>{const q=prompt("Search your chats");if(q)alert("Chat search will be connected to your account history in a later update.")});
 $("#androidCompose")?.addEventListener("click",()=>{toggleAndroidDrawer(false);$("#home").classList.remove("hidden");$("#conversation").classList.add("hidden");$("#androidPrompt")?.focus();});
-$("#androidMore")?.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(!toolsMenu)return;const opening=toolsMenu.classList.contains("hidden");toolsMenu.classList.toggle("hidden",!opening);const btn=$("#androidMore");btn?.setAttribute("aria-expanded",String(opening));if(opening){toolsMenu.style.position="fixed";toolsMenu.style.left="auto";toolsMenu.style.right="14px";toolsMenu.style.top="calc(env(safe-area-inset-top, 0px) + 78px)";toolsMenu.style.bottom="auto";toolsMenu.style.zIndex="9999";}});
+$("#androidMore")?.addEventListener("click",e=>{
+ e.preventDefault();e.stopPropagation();
+ if(!toolsMenu)return;
+ const opening=toolsMenu.classList.contains("hidden");
+ toolsMenu.classList.toggle("hidden",!opening);
+ const btn=$("#androidMore");btn?.setAttribute("aria-expanded",String(opening));
+ if(opening){
+  toolsMenu.style.position="fixed";toolsMenu.style.left="auto";toolsMenu.style.right="14px";
+  toolsMenu.style.top="calc(env(safe-area-inset-top, 0px) + 78px)";
+  toolsMenu.style.bottom="auto";toolsMenu.style.zIndex="99999";
+ }
+});
 $("#androidNewChat")?.addEventListener("click",()=>toggleAndroidDrawer(false));
-$("#androidProfile")?.addEventListener("click",()=>$("#androidAccountMenu")?.classList.toggle("open"));$("#androidAccountMenu")?.addEventListener("click",e=>{const b=e.target.closest("[data-android-account-action]");if(!b)return;const action=b.dataset.androidAccountAction;const messages={upgrade:"Upgrade plan page is not connected yet.",personalization:"Personalization settings are not connected yet.",profile:"Profile page is not connected yet.",settings:"Settings page is not connected yet.",help:"Help center is not connected yet.",signout:"Sign out is not connected to authentication yet."};const toast=$("#toolToast");if(toast){toast.textContent=messages[action]||"This option is not connected yet.";toast.classList.remove("hidden");}$("#androidAccountMenu")?.classList.remove("open");toggleAndroidDrawer(false);});
+$("#androidProfile")?.addEventListener("click",()=>$("#androidAccountMenu")?.classList.toggle("open"));
+$("#androidAccountMenu")?.addEventListener("click",e=>{const b=e.target.closest("[data-android-account-action]");if(!b)return;const action=b.dataset.androidAccountAction;const messages={upgrade:"Upgrade plan page is not connected yet.",personalization:"Personalization settings are not connected yet.",profile:"Profile page is not connected yet.",settings:"Settings page is not connected yet.",help:"Help center is not connected yet.",signout:"Sign out is not connected to authentication yet."};const toast=$("#toolToast");if(toast){toast.textContent=messages[action]||"This option is not connected yet.";toast.classList.remove("hidden");}$("#androidAccountMenu")?.classList.remove("open");toggleAndroidDrawer(false);});
 
 
 /* Chat title dropdown: rename is active; other actions remain safely staged. */
