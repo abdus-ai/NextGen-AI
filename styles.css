@@ -1097,3 +1097,47 @@
   max-height:calc(100dvh - 100px)!important;overflow-y:auto!important;
  }
 }
+
+
+/* Android Home: sticky header stays visible while the page scrolls or keyboard opens. */
+@media screen and (max-width:700px){
+ .android-home{
+  position:fixed!important;
+  inset:0!important;
+  height:100dvh!important;
+  min-height:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-y:contain!important;
+  padding:0 13px env(safe-area-inset-bottom,0px)!important;
+ }
+ .android-home>.android-top{
+  position:sticky!important;
+  inset:auto!important;
+  top:0!important;
+  left:auto!important;
+  right:auto!important;
+  width:100%!important;
+  height:68px!important;
+  min-height:68px!important;
+  flex:0 0 68px!important;
+  align-self:stretch!important;
+  margin:0!important;
+  z-index:500!important;
+  background:#07152B!important;
+  transform:none!important;
+ }
+ .android-home>.android-bottom{
+  flex:1 0 auto!important;
+  min-height:0!important;
+  margin-top:auto!important;
+  padding-top:0!important;
+ }
+ .android-home.drawer-open>.android-top{
+  visibility:hidden!important;
+  pointer-events:none!important;
+ }
+}
