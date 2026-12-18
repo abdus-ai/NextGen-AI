@@ -90,21 +90,33 @@ chatTitleMenu?.querySelectorAll("[data-chat-action]").forEach(item=>item.addEven
 })();
 
 
-/* Keep the Android top bar pinned to the visible viewport when Chrome pans for the keyboard. */
+/* Synchronize Android Home and fixed header with Chrome's visible viewport. */
 (()=>{
- const bar=document.querySelector("body > .android-top");
- if(!bar)return;
- const pin=()=>{
-  if(window.innerWidth>700)return;
+ const root=document.documentElement;
+ let scheduled=false;
+ const sync=()=>{
+  scheduled=false;
+  if(window.innerWidth>700){
+   root.style.removeProperty("--android-vv-top");
+   root.style.removeProperty("--android-vv-height");
+   return;
+  }
   const vv=window.visualViewport;
-  const offset=vv?vv.offsetTop:0;
-  bar.style.setProperty("transform",`translate3d(0,${Math.max(0,offset)}px,0)`,"important");
+  const top=vv?Math.max(0,vv.offsetTop):0;
+  const height=vv?vv.height:window.innerHeight;
+  root.style.setProperty("--android-vv-top",top+"px");
+  root.style.setProperty("--android-vv-height",Math.max(1,height)+"px");
  };
- pin();
- window.addEventListener("scroll",pin,{passive:true});
- window.addEventListener("resize",pin,{passive:true});
+ const queueSync=()=>{
+  if(scheduled)return;
+  scheduled=true;
+  requestAnimationFrame(sync);
+ };
+ sync();
+ window.addEventListener("resize",queueSync,{passive:true});
+ window.addEventListener("orientationchange",queueSync,{passive:true});
  if(window.visualViewport){
-  window.visualViewport.addEventListener("scroll",pin,{passive:true});
-  window.visualViewport.addEventListener("resize",pin,{passive:true});
+  window.visualViewport.addEventListener("resize",queueSync,{passive:true});
+  window.visualViewport.addEventListener("scroll",queueSync,{passive:true});
  }
 })();
