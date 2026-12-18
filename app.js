@@ -3,7 +3,7 @@ const toolsMenu=$("#toolsMenu"),moreNav=$("#moreNav"),moreTop=$("#more");
 function toggleToolsMenu(anchor){if(!toolsMenu)return;const opening=toolsMenu.classList.contains("hidden");toolsMenu.classList.toggle("hidden",!opening);moreNav?.setAttribute("aria-expanded",String(opening));if(opening&&anchor){const r=anchor.getBoundingClientRect();const w=toolsMenu.offsetWidth||220;const left=anchor===moreTop?Math.max(8,r.left-w-3):Math.max(8,Math.min(r.right+3,window.innerWidth-w-8));const top=Math.max(8,Math.min(r.top,window.innerHeight-toolsMenu.offsetHeight-8));toolsMenu.style.left=left+"px";toolsMenu.style.top=top+"px";}}
 moreNav?.addEventListener("click",()=>toggleToolsMenu(moreNav));
 moreTop?.addEventListener("click",()=>toggleToolsMenu(moreTop));
-document.addEventListener("click",e=>{if(toolsMenu&&!toolsMenu.classList.contains("hidden")&&!toolsMenu.contains(e.target)&&e.target!==moreNav&&e.target!==moreTop){toolsMenu.classList.add("hidden");moreNav?.setAttribute("aria-expanded","false")}});
+document.addEventListener("click",e=>{if(toolsMenu&&!toolsMenu.classList.contains("hidden")&&!toolsMenu.contains(e.target)&&e.target!==moreNav&&e.target!==moreTop&&e.target!==$("#androidMore")){toolsMenu.classList.add("hidden");moreNav?.setAttribute("aria-expanded","false")}});
 document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>{const t=$("#toolToast");if(t){t.textContent=b.dataset.tool+" is listed here; its page/action is not connected yet.";t.classList.remove("hidden");}toolsMenu?.classList.add("hidden");moreNav?.setAttribute("aria-expanded","false");}));
 
 /* Android drawer interactions */
