@@ -1214,3 +1214,18 @@
   pointer-events:none!important;
  }
 }
+
+
+/* Restore vertical pull gesture globally; fixed app header/composer remain layered above content. */
+@media screen and (max-width:700px){
+ html,body{
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:auto!important;
+  touch-action:pan-y!important;
+ }
+ .android-home{
+  overscroll-behavior-y:auto!important;
+  touch-action:pan-y!important;
+ }
+}
