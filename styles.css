@@ -901,7 +901,7 @@
  }
  body> .android-top .android-top-actions{
   display:flex!important;flex:none!important;margin-left:auto!important;margin-right:-4px!important;
-  height:40px!important;align-items:center!important;margin-right:-12px!important;
+  height:40px!important;align-items:center!important;margin-right:0!important;
  }
  body.android-drawer-open> .android-top{
   visibility:hidden!important;pointer-events:none!important;
