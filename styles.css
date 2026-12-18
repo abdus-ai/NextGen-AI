@@ -1216,7 +1216,7 @@
 }
 
 
-/* Restore vertical pull gesture globally; fixed app header/composer remain layered above content. */
+/* Android final header lock: hamburger, wordmark, compose and more stay at the same viewport coordinates. */
 @media screen and (max-width:700px){
  html,body{
   overflow-x:hidden!important;
@@ -1227,5 +1227,33 @@
  .android-home{
   overscroll-behavior-y:auto!important;
   touch-action:pan-y!important;
+ }
+ .android-home>.android-top{
+  position:fixed!important;
+  top:env(safe-area-inset-top,0px)!important;
+  left:13px!important;
+  right:13px!important;
+  width:auto!important;
+  height:68px!important;
+  min-height:68px!important;
+  max-height:68px!important;
+  flex:none!important;
+  margin:0!important;
+  z-index:10000!important;
+  transform:none!important;
+  background:#07152B!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+ }
+ .android-home>.android-top #androidMenu,
+ .android-home>.android-top .android-brand-image,
+ .android-home>.android-top .android-top-actions,
+ .android-home>.android-top .android-top-action{
+  flex-shrink:0!important;
+ }
+ .android-home.drawer-open>.android-top{
+  visibility:hidden!important;
+  pointer-events:none!important;
  }
 }
