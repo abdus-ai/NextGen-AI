@@ -880,7 +880,7 @@
   display:flex!important;
   position:fixed!important;
   top:env(safe-area-inset-top,24px)!important;
-  left:18px!important;right:18px!important;width:auto!important;
+  left:10px!important;right:10px!important;width:auto!important;
   height:68px!important;min-height:68px!important;
   margin:0!important;padding:0!important;
   align-items:center!important;justify-content:space-between!important;
