@@ -897,3 +897,26 @@
  .android-home .android-drawer-scrim{z-index:140!important;}
  .android-home .android-drawer{z-index:150!important;}
 }
+
+
+/* Android fixed header and three-dot popup layering/scroll behavior fix. */
+@media screen and (max-width:700px){
+ .android-home{
+  position:fixed!important;inset:0!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-y:contain!important;
+ }
+ .android-home .android-top{
+  position:fixed!important;top:env(safe-area-inset-top,0px)!important;
+  left:13px!important;right:13px!important;width:auto!important;
+  height:68px!important;min-height:68px!important;flex:none!important;
+  z-index:180!important;background:#07152B!important;
+ }
+ .android-home .android-bottom{padding-top:68px!important;}
+ .tools-menu{
+  position:fixed!important;z-index:220!important;
+  max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;
+ }
+ .tool-toast{z-index:230!important;}
+}
