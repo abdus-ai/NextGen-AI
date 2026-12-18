@@ -920,3 +920,46 @@
  }
  .tool-toast{z-index:230!important;}
 }
+
+
+/* Final Android layout: the app shell is the scroll viewport; header sticks inside it. */
+@media screen and (max-width:700px){
+ .android-home{
+  position:fixed!important;
+  inset:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-y:contain!important;
+  padding-top:env(safe-area-inset-top,0px)!important;
+  padding-bottom:env(safe-area-inset-bottom,0px)!important;
+ }
+ .android-home>.android-top{
+  position:sticky!important;
+  top:0!important;
+  left:auto!important;
+  right:auto!important;
+  width:100%!important;
+  flex:0 0 68px!important;
+  height:68px!important;
+  min-height:68px!important;
+  z-index:180!important;
+  background:#07152B!important;
+  transform:none!important;
+ }
+ .android-home>.android-bottom{
+  margin-top:auto!important;
+  padding-top:0!important;
+ }
+ .tools-menu{
+  position:fixed!important;
+  z-index:300!important;
+  left:14px;
+  top:120px;
+  width:min(240px,calc(100vw - 28px))!important;
+  max-height:calc(100dvh - 24px)!important;
+  overflow-y:auto!important;
+ }
+}
