@@ -850,10 +850,10 @@
 }
 
 
-/* NG monogram is reserved for the desktop and Android hamburger menus. */
+/* Desktop sidebar uses the complete NG + NextGen AI logo. */
 @media screen and (min-width:701px){
- .sidehead .brand{width:42px!important;min-width:42px!important;max-width:42px!important;flex-basis:42px!important;height:42px!important;}
- .sidehead .brand .nextgen-combo-logo{width:38px!important;min-width:38px!important;max-width:38px!important;height:38px!important;max-height:38px!important;object-fit:contain!important;}
+ .sidehead .brand{width:120px!important;min-width:120px!important;max-width:120px!important;flex-basis:120px!important;height:44px!important;}
+ .sidehead .brand .nextgen-combo-logo{width:120px!important;min-width:120px!important;max-width:120px!important;height:auto!important;max-height:44px!important;object-fit:contain!important;}
 }
 @media screen and (max-width:700px){
  .android-home .android-drawer-head{height:76px!important;min-height:76px!important;padding:10px 20px 8px 24px!important;}
