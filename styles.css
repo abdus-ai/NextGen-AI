@@ -848,3 +848,14 @@
   color:#D7E6F8;
  }
 }
+
+
+/* NG monogram is reserved for the desktop and Android hamburger menus. */
+@media screen and (min-width:701px){
+ .sidehead .brand{width:42px!important;min-width:42px!important;max-width:42px!important;flex-basis:42px!important;height:42px!important;}
+ .sidehead .brand .nextgen-combo-logo{width:38px!important;min-width:38px!important;max-width:38px!important;height:38px!important;max-height:38px!important;object-fit:contain!important;}
+}
+@media screen and (max-width:700px){
+ .android-home .android-drawer-head{height:76px!important;min-height:76px!important;padding:10px 20px 8px 24px!important;}
+ .android-home .android-drawer-head .android-drawer-logo{width:48px!important;max-width:48px!important;height:48px!important;max-height:48px!important;object-fit:contain!important;object-position:left center!important;}
+}
