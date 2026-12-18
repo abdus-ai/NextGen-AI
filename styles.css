@@ -912,3 +912,38 @@
  }
 }
 @media screen and (min-width:701px){body>.android-top{display:none!important;}}
+
+
+/* Android keyboard/viewport stabilization: one viewport source of truth. */
+@media screen and (max-width:700px){
+ html,body{height:100%;min-height:0;overflow:hidden;}
+ [data-theme="dark"] body{background:#07152B!important;}
+ [data-theme="light"] body{background:#fff!important;}
+ body>.android-top{
+  position:fixed!important;
+  top:calc(env(safe-area-inset-top,0px) + var(--android-vv-top,0px))!important;
+  left:10px!important;right:10px!important;width:auto!important;
+  height:68px!important;min-height:68px!important;
+  transform:none!important;
+  transition:none!important;
+ }
+ .android-home{
+  position:fixed!important;
+  top:var(--android-vv-top,0px)!important;
+  bottom:auto!important;
+  left:0!important;right:0!important;
+  height:var(--android-vv-height,100dvh)!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  padding-top:calc(env(safe-area-inset-top,0px) + 68px)!important;
+  padding-bottom:env(safe-area-inset-bottom,0px)!important;
+  transition:none!important;
+  overscroll-behavior:none!important;
+ }
+ .android-home>.android-bottom{
+  flex:0 0 auto!important;
+  margin-top:auto!important;
+  padding-bottom:max(8px,env(safe-area-inset-bottom,0px))!important;
+ }
+ .android-home .android-composer{flex:0 0 54px!important;}
+}
