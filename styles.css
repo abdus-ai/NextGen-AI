@@ -859,3 +859,13 @@
  .android-home .android-drawer-head{height:76px!important;min-height:76px!important;padding:10px 20px 8px 24px!important;}
  .android-home .android-drawer-head .android-drawer-logo{width:48px!important;max-width:48px!important;height:48px!important;max-height:48px!important;object-fit:contain!important;object-position:left center!important;}
 }
+
+
+/* Android hamburger menu uses the same full NG + NextGen AI logo as desktop. */
+@media screen and (max-width:700px){
+ .android-home .android-drawer-head .android-drawer-logo{
+  width:min(145px,48vw)!important;max-width:145px!important;
+  height:auto!important;max-height:48px!important;
+  object-fit:contain!important;object-position:left center!important;
+ }
+}
