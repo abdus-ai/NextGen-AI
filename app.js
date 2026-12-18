@@ -88,3 +88,23 @@ chatTitleMenu?.querySelectorAll("[data-chat-action]").forEach(item=>item.addEven
  document.addEventListener("touchend",()=>{tracking=false;},{passive:true});
  document.addEventListener("touchcancel",()=>{tracking=false;},{passive:true});
 })();
+
+
+/* Keep the Android top bar pinned to the visible viewport when Chrome pans for the keyboard. */
+(()=>{
+ const bar=document.querySelector("body > .android-top");
+ if(!bar)return;
+ const pin=()=>{
+  if(window.innerWidth>700)return;
+  const vv=window.visualViewport;
+  const offset=vv?vv.offsetTop:0;
+  bar.style.setProperty("transform",`translate3d(0,${Math.max(0,offset)}px,0)`,"important");
+ };
+ pin();
+ window.addEventListener("scroll",pin,{passive:true});
+ window.addEventListener("resize",pin,{passive:true});
+ if(window.visualViewport){
+  window.visualViewport.addEventListener("scroll",pin,{passive:true});
+  window.visualViewport.addEventListener("resize",pin,{passive:true});
+ }
+})();
