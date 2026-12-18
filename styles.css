@@ -871,299 +871,18 @@
 }
 
 
-/* Android app header: keep the top bar fixed to the viewport during page scrolling. */
-@media screen and (max-width:700px){
- .android-home{
-  overflow-y:auto!important;
-  overflow-x:hidden!important;
-  overscroll-behavior-y:contain!important;
- }
- .android-home .android-top{
-  position:fixed!important;
-  top:env(safe-area-inset-top,0px)!important;
-  left:13px!important;
-  right:13px!important;
-  width:calc(100% - 26px)!important;
-  height:68px!important;
-  min-height:68px!important;
-  flex:0 0 68px!important;
-  z-index:130!important;
-  background:#07152B!important;
-  transform:none!important;
- }
- .android-home .android-bottom{
-  padding-top:68px!important;
- }
- .android-home .android-drawer-scrim{z-index:140!important;}
- .android-home .android-drawer{z-index:150!important;}
-}
 
 
-/* Android fixed header and three-dot popup layering/scroll behavior fix. */
-@media screen and (max-width:700px){
- .android-home{
-  position:fixed!important;inset:0!important;
-  overflow-y:auto!important;overflow-x:hidden!important;
-  -webkit-overflow-scrolling:touch!important;
-  overscroll-behavior-y:contain!important;
- }
- .android-home .android-top{
-  position:fixed!important;top:env(safe-area-inset-top,0px)!important;
-  left:13px!important;right:13px!important;width:auto!important;
-  height:68px!important;min-height:68px!important;flex:none!important;
-  z-index:180!important;background:#07152B!important;
- }
- .android-home .android-bottom{padding-top:68px!important;}
- .tools-menu{
-  position:fixed!important;z-index:220!important;
-  max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;
- }
- .tool-toast{z-index:230!important;}
-}
-
-
-/* Final Android layout: the app shell is the scroll viewport; header sticks inside it. */
-@media screen and (max-width:700px){
- .android-home{
-  position:fixed!important;
-  inset:0!important;
-  display:flex!important;
-  flex-direction:column!important;
-  overflow-x:hidden!important;
-  overflow-y:auto!important;
-  -webkit-overflow-scrolling:touch!important;
-  overscroll-behavior-y:contain!important;
-  padding-top:env(safe-area-inset-top,0px)!important;
-  padding-bottom:env(safe-area-inset-bottom,0px)!important;
- }
- .android-home>.android-top{
-  position:sticky!important;
-  top:0!important;
-  left:auto!important;
-  right:auto!important;
-  width:100%!important;
-  flex:0 0 68px!important;
-  height:68px!important;
-  min-height:68px!important;
-  z-index:180!important;
-  background:#07152B!important;
-  transform:none!important;
- }
- .android-home>.android-bottom{
-  margin-top:auto!important;
-  padding-top:0!important;
- }
- .tools-menu{
-  position:fixed!important;
-  z-index:300!important;
-  left:14px;
-  top:120px;
-  width:min(240px,calc(100vw - 28px))!important;
-  max-height:calc(100dvh - 24px)!important;
-  overflow-y:auto!important;
- }
-}
-
-
-/* Keep the Android app header visible; drawer and scrim start directly below it. */
-@media screen and (max-width:700px){
- .android-home>.android-top{
-  position:sticky!important;
-  top:0!important;
-  z-index:190!important;
- }
- .android-home>.android-drawer-scrim{
-  position:fixed!important;
-  top:68px!important;
-  left:0!important;
-  right:0!important;
-  bottom:0!important;
-  z-index:160!important;
- }
- .android-home>.android-drawer{
-  position:fixed!important;
-  top:68px!important;
-  left:0!important;
-  right:auto!important;
-  bottom:0!important;
-  width:min(80vw,360px)!important;
-  height:auto!important;
-  padding-top:0!important;
-  z-index:170!important;
-  overflow:hidden!important;
- }
- .android-home>.android-drawer.open{
-  transform:translateX(0)!important;
- }
- .android-home .android-drawer-head{
-  flex:0 0 76px!important;
-  height:76px!important;
-  min-height:76px!important;
-  padding:8px 18px 8px 24px!important;
- }
- .android-home .android-drawer-head .android-drawer-logo{
-  width:min(165px,48vw)!important;
-  max-width:165px!important;
-  max-height:48px!important;
-  height:auto!important;
-  object-fit:contain!important;
- }
-}
-
-
-/* Stable Android header: pin it to the viewport independently of page scrolling. */
-@media screen and (max-width:700px){
- .android-home{
-  position:fixed!important;inset:0!important;
-  overflow-y:auto!important;overflow-x:hidden!important;
-  -webkit-overflow-scrolling:touch!important;
-  padding-top:0!important;
- }
- .android-home>.android-top{
-  position:fixed!important;
-  top:env(safe-area-inset-top,0px)!important;
-  left:13px!important;right:13px!important;
-  width:auto!important;height:68px!important;min-height:68px!important;
-  z-index:500!important;flex:none!important;
-  background:#07152B!important;
- }
- .android-home>.android-bottom{
-  padding-top:calc(68px + env(safe-area-inset-top,0px))!important;
- }
- .android-home>.android-drawer-scrim{
-  top:calc(68px + env(safe-area-inset-top,0px))!important;
-  z-index:600!important;
- }
- .android-home>.android-drawer{
-  top:calc(68px + env(safe-area-inset-top,0px))!important;
-  bottom:0!important;height:auto!important;
-  padding-top:0!important;z-index:610!important;
- }
- .android-home>.android-drawer.open{transform:translateX(0)!important;}
- .tools-menu{
-  position:fixed!important;
-  left:auto!important;right:14px!important;
-  top:calc(68px + env(safe-area-inset-top,0px) + 8px)!important;
-  bottom:auto!important;
-  z-index:9999!important;
-  width:min(260px,calc(100vw - 28px))!important;
-  max-height:calc(100dvh - 100px)!important;
-  overflow-y:auto!important;
- }
-}
-
-
-/* Final Android behavior: fixed header on home only; drawer has its own content area. */
-@media screen and (max-width:700px){
- .android-home{
-  position:fixed!important;inset:0!important;
-  overflow-x:hidden!important;overflow-y:auto!important;
-  -webkit-overflow-scrolling:touch!important;
-  padding-top:0!important;
- }
- .android-home>.android-top{
-  position:fixed!important;
-  top:env(safe-area-inset-top,0px)!important;
-  left:13px!important;right:13px!important;width:auto!important;
-  height:68px!important;min-height:68px!important;flex:none!important;
-  z-index:500!important;background:#07152B!important;
- }
- .android-home>.android-bottom{
-  padding-top:calc(68px + env(safe-area-inset-top,0px))!important;
- }
- /* When navigation opens, hide the home header completely. */
- .android-home.drawer-open>.android-top{
-  visibility:hidden!important;pointer-events:none!important;
- }
- .android-home>.android-drawer-scrim{
-  position:fixed!important;inset:0!important;
-  z-index:600!important;
- }
- .android-home>.android-drawer{
-  position:fixed!important;top:0!important;left:0!important;bottom:0!important;
-  height:100dvh!important;width:min(80vw,360px)!important;
-  padding-top:env(safe-area-inset-top,0px)!important;
-  z-index:610!important;overflow:hidden!important;
- }
- .android-home>.android-drawer.open{transform:translateX(0)!important;}
- .android-home .android-drawer-head{
-  flex:0 0 76px!important;height:76px!important;min-height:76px!important;
- }
- .tools-menu{
-  position:fixed!important;left:auto!important;right:14px!important;
-  top:calc(env(safe-area-inset-top,0px) + 78px)!important;
-  bottom:auto!important;z-index:99999!important;
-  width:min(260px,calc(100vw - 28px))!important;
-  max-height:calc(100dvh - 100px)!important;overflow-y:auto!important;
- }
-}
-
-
-/* Android Home: sticky header stays visible while the page scrolls or keyboard opens. */
-@media screen and (max-width:700px){
- .android-home{
-  position:fixed!important;
-  inset:0!important;
-  height:100dvh!important;
-  min-height:0!important;
-  display:flex!important;
-  flex-direction:column!important;
-  overflow-x:hidden!important;
-  overflow-y:auto!important;
-  -webkit-overflow-scrolling:touch!important;
-  overscroll-behavior-y:contain!important;
-  padding:0 13px env(safe-area-inset-bottom,0px)!important;
- }
- .android-home>.android-top{
-  position:sticky!important;
-  inset:auto!important;
-  top:0!important;
-  left:auto!important;
-  right:auto!important;
-  width:100%!important;
-  height:68px!important;
-  min-height:68px!important;
-  flex:0 0 68px!important;
-  align-self:stretch!important;
-  margin:0!important;
-  z-index:500!important;
-  background:#07152B!important;
-  transform:none!important;
- }
- .android-home>.android-bottom{
-  flex:1 0 auto!important;
-  min-height:0!important;
-  margin-top:auto!important;
-  padding-top:0!important;
- }
- .android-home.drawer-open>.android-top{
-  visibility:hidden!important;
-  pointer-events:none!important;
- }
-}
-
-
-/* Restore Android home content to the bottom; do not let the composer block stretch upward. */
-@media screen and (max-width:700px){
- .android-home>.android-bottom{
-  flex:0 0 auto!important;
-  min-height:max-content!important;
-  margin-top:auto!important;
-  padding-top:0!important;
-  padding-bottom:8px!important;
- }
- .android-home>.android-suggestions{
-  margin-top:0!important;
-  margin-bottom:27px!important;
- }
-}
-
-
-/* Android home shell: pin header and composer to the viewport; scroll only the center. */
+/* Single source of truth: Android Home header is viewport-fixed.
+   The four header controls stay together; only the home content may move. */
 @media screen and (max-width:700px){
  html,body{
-  height:100%!important;
-  overflow:hidden!important;
+  width:100%!important;
+  min-height:100%!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:auto!important;
+  touch-action:pan-y!important;
  }
  .android-home{
   position:fixed!important;
@@ -1171,10 +890,12 @@
   width:100%!important;
   height:100dvh!important;
   min-height:0!important;
-  overflow:hidden!important;
   display:block!important;
+  overflow:hidden!important;
   padding:0 13px env(safe-area-inset-bottom,0px)!important;
-  overscroll-behavior:none!important;
+  overscroll-behavior-y:auto!important;
+  touch-action:pan-y!important;
+  transform:none!important;
  }
  .android-home>.android-top{
   position:fixed!important;
@@ -1184,10 +905,27 @@
   width:auto!important;
   height:68px!important;
   min-height:68px!important;
-  z-index:500!important;
   margin:0!important;
+  padding:0 10px!important;
   flex:none!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  z-index:500!important;
   background:#07152B!important;
+  transform:none!important;
+  visibility:visible!important;
+ }
+ .android-home>.android-top #androidMenu,
+ .android-home>.android-top .android-brand-image,
+ .android-home>.android-top .android-top-actions,
+ .android-home>.android-top #androidCompose,
+ .android-home>.android-top #androidMore{
+  flex-shrink:0!important;
+ }
+ .android-home.drawer-open>.android-top{
+  visibility:hidden!important;
+  pointer-events:none!important;
  }
  .android-home>.android-bottom{
   position:fixed!important;
@@ -1209,51 +947,47 @@
   flex:none!important;
   width:100%!important;
  }
- .android-home.drawer-open>.android-top{
-  visibility:hidden!important;
-  pointer-events:none!important;
- }
-}
-
-
-/* Android final header lock: hamburger, wordmark, compose and more stay at the same viewport coordinates. */
-@media screen and (max-width:700px){
- html,body{
-  overflow-x:hidden!important;
-  overflow-y:auto!important;
-  overscroll-behavior-y:auto!important;
-  touch-action:pan-y!important;
- }
- .android-home{
-  overscroll-behavior-y:auto!important;
-  touch-action:pan-y!important;
- }
- .android-home>.android-top{
+ .android-home>.android-drawer-scrim{
   position:fixed!important;
-  top:env(safe-area-inset-top,0px)!important;
-  left:13px!important;
-  right:13px!important;
-  width:auto!important;
-  height:68px!important;
-  min-height:68px!important;
-  max-height:68px!important;
-  flex:none!important;
-  margin:0!important;
-  z-index:10000!important;
-  transform:none!important;
-  background:#07152B!important;
-  visibility:visible!important;
-  opacity:1!important;
-  pointer-events:auto!important;
+  inset:0!important;
+  z-index:600!important;
  }
- .android-home>.android-top #androidMenu,
- .android-home>.android-top .android-brand-image,
- .android-home>.android-top .android-top-actions,
- .android-home>.android-top .android-top-action{
-  flex-shrink:0!important;
+ .android-home>.android-drawer{
+  position:fixed!important;
+  top:0!important;
+  left:0!important;
+  right:auto!important;
+  bottom:0!important;
+  width:min(80vw,360px)!important;
+  height:100dvh!important;
+  padding-top:env(safe-area-inset-top,0px)!important;
+  z-index:610!important;
+  overflow:hidden!important;
  }
- .android-home.drawer-open>.android-top{
-  visibility:hidden!important;
-  pointer-events:none!important;
+ .android-home>.android-drawer.open{transform:translateX(0)!important;}
+ .android-home .android-drawer-head{
+  flex:0 0 76px!important;
+  height:76px!important;
+  min-height:76px!important;
  }
+ .android-home .android-drawer-head .android-drawer-logo{
+  width:min(165px,48vw)!important;
+  max-width:165px!important;
+  max-height:48px!important;
+  height:auto!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+ }
+ .tools-menu{
+  position:fixed!important;
+  left:auto!important;
+  right:14px!important;
+  top:calc(env(safe-area-inset-top,0px) + 78px)!important;
+  bottom:auto!important;
+  z-index:99999!important;
+  width:min(260px,calc(100vw - 28px))!important;
+  max-height:calc(100dvh - 100px)!important;
+  overflow-y:auto!important;
+ }
+ .tool-toast{z-index:99999!important;}
 }
