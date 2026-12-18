@@ -1141,3 +1141,19 @@
   pointer-events:none!important;
  }
 }
+
+
+/* Restore Android home content to the bottom; do not let the composer block stretch upward. */
+@media screen and (max-width:700px){
+ .android-home>.android-bottom{
+  flex:0 0 auto!important;
+  min-height:max-content!important;
+  margin-top:auto!important;
+  padding-top:0!important;
+  padding-bottom:8px!important;
+ }
+ .android-home>.android-suggestions{
+  margin-top:0!important;
+  margin-bottom:27px!important;
+ }
+}
