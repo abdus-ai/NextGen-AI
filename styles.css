@@ -947,3 +947,21 @@
  }
  .android-home .android-composer{flex:0 0 54px!important;}
 }
+
+
+/* Phase 2 / Step 1: Android chat conversation content (header untouched). */
+@media(max-width:700px){
+ .android-conversation{
+  display:flex;flex:1 1 auto;min-height:0;flex-direction:column;gap:18px;
+  overflow-y:auto;overscroll-behavior:contain;padding:18px 7px 22px;
+  scrollbar-width:none;
+ }
+ .android-conversation::-webkit-scrollbar{display:none}
+ .android-user-message{
+  align-self:flex-end;max-width:min(86%,520px);white-space:pre-wrap;
+  overflow-wrap:anywhere;background:#f1f1f1;color:#171717;
+  border-radius:22px;padding:12px 16px;font-size:16px;line-height:1.5;
+ }
+ .android-conversation-active .android-suggestions{display:none}
+ .android-conversation-active .android-bottom{margin-top:auto}
+}
