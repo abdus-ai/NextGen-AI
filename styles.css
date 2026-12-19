@@ -938,7 +938,7 @@
   padding-top:calc(env(safe-area-inset-top,0px) + 68px)!important;
   padding-bottom:env(safe-area-inset-bottom,0px)!important;
   transition:none!important;
-  overscroll-behavior:none!important;
+
  }
  .android-home>.android-bottom{
   flex:0 0 auto!important;
