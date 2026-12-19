@@ -13,9 +13,7 @@ function toggleAndroidDrawer(open){
  androidDrawerScrim?.classList.toggle("visible",open);
  androidHome?.classList.toggle("drawer-open",open);
   document.body.classList.toggle("android-drawer-open",open);
- try{if(open)sessionStorage.setItem("nextgenAndroidDrawerOpen","1");else sessionStorage.removeItem("nextgenAndroidDrawerOpen");}catch(e){}
 }
-try{if(sessionStorage.getItem("nextgenAndroidDrawerOpen")==="1")toggleAndroidDrawer(true);}catch(e){}
 $("#androidMenu")?.addEventListener("click",()=>toggleAndroidDrawer(true));
 androidDrawerScrim?.addEventListener("click",()=>toggleAndroidDrawer(false));
 $("#androidDrawerSearch")?.addEventListener("click",()=>{toggleAndroidDrawer(false);const q=prompt("Search your chats");if(q)alert("Chat search will be connected to your account history in a later update.")});
