@@ -37,7 +37,7 @@ $("#androidNewChat")?.addEventListener("click",()=>{
  panel?.replaceChildren();
  panel?.classList.add("hidden");
  $(".android-home")?.classList.remove("android-conversation-active");
- $("#androidPrompt")?.value="";
+ const promptInput=$("#androidPrompt"); if(promptInput) promptInput.value="";
  toggleAndroidDrawer(false);
 });
 const toolsMenu=$("#toolsMenu"),moreNav=$("#moreNav"),moreTop=$("#more");
