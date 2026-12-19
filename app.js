@@ -58,36 +58,7 @@ chatTitleMenu?.querySelectorAll("[data-chat-action]").forEach(item=>item.addEven
 
 
 
-/* Android pull-to-refresh: available across the app screens without changing the active view. */
-(()=>{
- let startY=0,startX=0,tracking=false,refreshing=false;
- const threshold=92;
- const ignored=el=>!!el?.closest("input,textarea,select,button,.android-drawer,.tools-menu,.android-account-menu");
- document.addEventListener("touchstart",e=>{
-  if(e.touches.length!==1||ignored(e.target))return;
-  const t=e.touches[0];
-  startY=t.clientY;startX=t.clientX;
-  const root=document.scrollingElement;
-  const home=document.querySelector(".android-home");
-  tracking=(root?.scrollTop||0)<=0&&(!home||home.scrollTop<=0);
- },{passive:true});
- document.addEventListener("touchmove",e=>{
-  if(!tracking||refreshing||e.touches.length!==1)return;
-  const t=e.touches[0],dy=t.clientY-startY,dx=t.clientX-startX;
-  if(Math.abs(dx)>Math.abs(dy)||dy<0){tracking=false;return;}
-  if(dy>threshold){
-   tracking=false;refreshing=true;
-   try{
-    const home=document.querySelector(".android-home");
-    sessionStorage.setItem("nextgenLastScreen",document.querySelector("#conversation:not(.hidden)")?"conversation":"home");
-    if(home?.classList.contains("drawer-open"))sessionStorage.setItem("nextgenAndroidDrawerOpen","1");
-   }catch(err){}
-   window.location.reload();
-  }
- },{passive:true});
- document.addEventListener("touchend",()=>{tracking=false;},{passive:true});
- document.addEventListener("touchcancel",()=>{tracking=false;},{passive:true});
-})();
+;
 
 
 /* Synchronize Android Home and fixed header with Chrome's visible viewport. */
