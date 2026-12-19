@@ -99,37 +99,80 @@ chatTitleMenu?.querySelectorAll("[data-chat-action]").forEach(item=>item.addEven
 
 
 
-/* Android pull-to-refresh: available across the app screens without changing the active view. */
+/* Android pull-to-refresh: refresh on a deliberate downward pull and restore the active chat view. */
 (()=>{
- let startY=0,startX=0,tracking=false,refreshing=false;
- const threshold=92;
+ let startY=0,startX=0,tracking=false,ready=false;
+ const threshold=88;
  const ignored=el=>!!el?.closest("input,textarea,select,button,.android-drawer,.tools-menu,.android-account-menu");
- document.addEventListener("touchstart",e=>{
-  if(e.touches.length!==1||ignored(e.target))return;
+ const home=()=>document.querySelector(".android-home");
+ const conversation=()=>document.querySelector("#androidConversation");
+ const atTop=()=>{
+  const panel=conversation();
+  return !panel||panel.classList.contains("hidden")||panel.scrollTop<=0;
+ };
+ const saveView=()=>{
+  try{
+   const panel=conversation();
+   const active=!!panel&&!panel.classList.contains("hidden");
+   const messages=active?[...panel.querySelectorAll(".android-user-message")].map(node=>node.textContent||""):[];
+   sessionStorage.setItem("nextgenLastScreen",active?"conversation":"home");
+   sessionStorage.setItem("nextgenLastMessages",JSON.stringify(messages));
+  }catch(err){}
+ };
+ const restoreView=()=>{
+  try{
+   const screen=sessionStorage.getItem("nextgenLastScreen");
+   if(screen!=="conversation")return;
+   const raw=sessionStorage.getItem("nextgenLastMessages");
+   const messages=raw?JSON.parse(raw):[];
+   if(!Array.isArray(messages))return;
+   const panel=conversation();
+   if(!panel)return;
+   panel.replaceChildren();
+   messages.forEach(value=>{
+    const bubble=document.createElement("div");
+    bubble.className="android-user-message";
+    bubble.textContent=String(value);
+    panel.append(bubble);
+   });
+   if(messages.length){
+    panel.classList.remove("hidden");
+    home()?.classList.add("android-conversation-active");
+   }
+  }catch(err){}
+  try{
+   sessionStorage.removeItem("nextgenLastScreen");
+   sessionStorage.removeItem("nextgenLastMessages");
+  }catch(err){}
+ };
+ restoreView();
+ const target=home();
+ if(!target)return;
+ target.addEventListener("touchstart",e=>{
+  if(e.touches.length!==1||ignored(e.target)||target.classList.contains("drawer-open")||!atTop())return;
   const t=e.touches[0];
-  startY=t.clientY;startX=t.clientX;
-  const root=document.scrollingElement;
-  const home=document.querySelector(".android-home");
-  tracking=(root?.scrollTop||0)<=0&&(!home||home.scrollTop<=0);
- },{passive:true});
- document.addEventListener("touchmove",e=>{
-  if(!tracking||refreshing||e.touches.length!==1)return;
+  startY=t.clientY;startX=t.clientX;tracking=true;ready=false;
+ },{passive:true,capture:true});
+ target.addEventListener("touchmove",e=>{
+  if(!tracking||e.touches.length!==1)return;
   const t=e.touches[0],dy=t.clientY-startY,dx=t.clientX-startX;
-  if(Math.abs(dx)>Math.abs(dy)||dy<0){tracking=false;return;}
-  if(dy>threshold){
-   tracking=false;refreshing=true;
-   try{
-    const home=document.querySelector(".android-home");
-    sessionStorage.setItem("nextgenLastScreen",document.querySelector("#conversation:not(.hidden)")?"conversation":"home");
-    if(home?.classList.contains("drawer-open"))sessionStorage.setItem("nextgenAndroidDrawerOpen","1");
-   }catch(err){}
-   window.location.reload();
+  if(Math.abs(dx)>Math.abs(dy)||dy<0||!atTop()){
+   tracking=false;ready=false;return;
   }
- },{passive:true});
- document.addEventListener("touchend",()=>{tracking=false;},{passive:true});
- document.addEventListener("touchcancel",()=>{tracking=false;},{passive:true});
+  if(dy>=threshold)ready=true;
+ },{passive:true,capture:true});
+ const finish=()=>{
+  if(tracking&&ready){
+   tracking=false;ready=false;
+   saveView();
+   window.location.reload();
+   return;
+  }
+  tracking=false;ready=false;
+ };
+ target.addEventListener("touchend",finish,{passive:true,capture:true});
+ target.addEventListener("touchcancel",()=>{tracking=false;ready=false;},{passive:true,capture:true});
 })();
-
 
 /* Synchronize Android Home and fixed header with Chrome's visible viewport. */
 (()=>{
