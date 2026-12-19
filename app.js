@@ -99,13 +99,13 @@ chatTitleMenu?.querySelectorAll("[data-chat-action]").forEach(item=>item.addEven
 
 
 
-/* Android pull-to-refresh: refresh on a deliberate downward pull and restore the active chat view. */
+/* Android pull-to-refresh: capture the full downward gesture reliably on mobile. */
 (()=>{
- let startY=0,startX=0,tracking=false,ready=false;
- const threshold=88;
- const ignored=el=>!!el?.closest("input,textarea,select,button,.android-drawer,.tools-menu,.android-account-menu");
+ let startY=0,startX=0,tracking=false;
+ const threshold=72;
  const home=()=>document.querySelector(".android-home");
  const conversation=()=>document.querySelector("#androidConversation");
+ const ignored=el=>!!el?.closest("input,textarea,select,button,.android-drawer,.android-drawer-scrim,.tools-menu,.android-account-menu");
  const atTop=()=>{
   const panel=conversation();
   return !panel||panel.classList.contains("hidden")||panel.scrollTop<=0;
@@ -122,57 +122,72 @@ chatTitleMenu?.querySelectorAll("[data-chat-action]").forEach(item=>item.addEven
  const restoreView=()=>{
   try{
    const screen=sessionStorage.getItem("nextgenLastScreen");
-   if(screen!=="conversation")return;
-   const raw=sessionStorage.getItem("nextgenLastMessages");
-   const messages=raw?JSON.parse(raw):[];
-   if(!Array.isArray(messages))return;
-   const panel=conversation();
-   if(!panel)return;
-   panel.replaceChildren();
-   messages.forEach(value=>{
-    const bubble=document.createElement("div");
-    bubble.className="android-user-message";
-    bubble.textContent=String(value);
-    panel.append(bubble);
-   });
-   if(messages.length){
-    panel.classList.remove("hidden");
-    home()?.classList.add("android-conversation-active");
+   if(!screen)return;
+   if(screen==="conversation"){
+    const raw=sessionStorage.getItem("nextgenLastMessages");
+    const messages=raw?JSON.parse(raw):[];
+    if(!Array.isArray(messages))return;
+    const panel=androidConversation();
+    if(!panel)return;
+    panel.replaceChildren();
+    messages.forEach(value=>{
+     const bubble=document.createElement("div");
+     bubble.className="android-user-message";
+     bubble.textContent=String(value);
+     panel.append(bubble);
+    });
+    if(messages.length){
+     panel.classList.remove("hidden");
+     home()?.classList.add("android-conversation-active");
+    }
    }
-  }catch(err){}
-  try{
    sessionStorage.removeItem("nextgenLastScreen");
    sessionStorage.removeItem("nextgenLastMessages");
   }catch(err){}
  };
  restoreView();
- const target=home();
- if(!target)return;
- target.addEventListener("touchstart",e=>{
-  if(e.touches.length!==1||ignored(e.target)||target.classList.contains("drawer-open")||!atTop())return;
-  const t=e.touches[0];
-  startY=t.clientY;startX=t.clientX;tracking=true;ready=false;
+ document.addEventListener("touchstart",e=>{
+  if(window.innerWidth>700||e.touches.length!==1||ignored(e.target)||home()?.classList.contains("drawer-open")||!atTop())return;
+  startY=e.touches[0].clientY;
+  startX=e.touches[0].clientX;
+  tracking=true;
  },{passive:true,capture:true});
- target.addEventListener("touchmove",e=>{
+ document.addEventListener("touchmove",e=>{
   if(!tracking||e.touches.length!==1)return;
-  const t=e.touches[0],dy=t.clientY-startY,dx=t.clientX-startX;
-  if(Math.abs(dx)>Math.abs(dy)||dy<0||!atTop()){
-   tracking=false;ready=false;return;
-  }
-  if(dy>=threshold)ready=true;
- },{passive:true,capture:true});
- const finish=()=>{
-  if(tracking&&ready){
-   tracking=false;ready=false;
-   saveView();
-   window.location.reload();
+  const dy=e.touches[0].clientY-startY;
+  const dx=e.touches[0].clientX-startX;
+  if(dy<0||Math.abs(dx)>Math.abs(dy)||!atTop()){
+   tracking=false;
    return;
   }
-  tracking=false;ready=false;
+  if(dy>=threshold){
+   e.preventDefault();
+  }
+ },{passive:false,capture:true});
+ const finish=()=>{
+  if(!tracking)return;
+  tracking=false;
+  if(window.innerWidth<=700)return;
+  const panel=conversation();
+  const movedEnough=window.__nextgenPullDistance>=threshold;
+  window.__nextgenPullDistance=0;
+  if(movedEnough&&atTop()){
+   saveView();
+   window.location.reload();
+  }
  };
- target.addEventListener("touchend",finish,{passive:true,capture:true});
- target.addEventListener("touchcancel",()=>{tracking=false;ready=false;},{passive:true,capture:true});
-})();
+ document.addEventListener("touchend",e=>{
+  if(!tracking)return;
+  const dy=(e.changedTouches?.[0]?.clientY||startY)-startY;
+  const dx=(e.changedTouches?.[0]?.clientX||startX)-startX;
+  tracking=false;
+  if(dy>=threshold&&Math.abs(dx)<=Math.abs(dy)&&atTop()){
+   saveView();
+   window.location.reload();
+  }
+ },{passive:true,capture:true});
+ document.addEventListener("touchcancel",()=>{tracking=false;},{passive:true,capture:true});
+})(); 
 
 /* Synchronize Android Home and fixed header with Chrome's visible viewport. */
 (()=>{
