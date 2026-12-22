@@ -24,6 +24,17 @@ function sendAndroidMessage(){
  androidPrompt.blur();
 }
 androidForm?.addEventListener("submit",e=>{e.preventDefault();sendAndroidMessage();});
+const androidSend=$("#androidSend");
+function updateAndroidSendButton(){
+ if(!androidSend||!androidPrompt)return;
+ const hasText=androidPrompt.value.trim().length>0;
+ androidSend.setAttribute("aria-label",hasText?"Send message":"Voice mode");
+ androidSend.title=hasText?"Send message":"Voice mode";
+ const svg=androidSend.querySelector("svg");
+ if(svg)svg.innerHTML=hasText?'<path d="M12 5v14M5 12l7-7 7 7"/>':'<path d="M4 10v4m4-8v12m4-16v20m4-14v8m4-5v2"/>';
+}
+androidPrompt?.addEventListener("input",updateAndroidSendButton);
+updateAndroidSendButton();
 androidPrompt?.addEventListener("keydown",e=>{
  if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){
   e.preventDefault();
