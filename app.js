@@ -34,11 +34,32 @@ document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",(
 
 /* Android drawer interactions */
 const androidHome=$(".android-home"),androidDrawer=$("#androidDrawer"),androidDrawerScrim=$("#androidDrawerScrim");
+let androidDrawerCloseTimer=null;
 function toggleAndroidDrawer(open){
- androidDrawer?.classList.toggle("open",open);
- androidDrawerScrim?.classList.toggle("visible",open);
- androidHome?.classList.toggle("drawer-open",open);
- document.body.classList.toggle("android-drawer-open",open);
+ if(androidDrawerCloseTimer){clearTimeout(androidDrawerCloseTimer);androidDrawerCloseTimer=null;}
+ if(open){
+  document.body.classList.add("android-drawer-open");
+  androidDrawer?.classList.add("open");
+  androidDrawerScrim?.classList.add("visible");
+  androidHome?.classList.add("drawer-open");
+ }else{
+  androidDrawer?.classList.remove("open");
+  androidDrawerScrim?.classList.remove("visible");
+  androidHome?.classList.remove("drawer-open");
+  const finishClose=()=>document.body.classList.remove("android-drawer-open");
+  if(androidDrawer){
+   const onEnd=e=>{
+    if(e.target!==androidDrawer||e.propertyName!=="transform")return;
+    androidDrawer.removeEventListener("transitionend",onEnd);
+    if(!androidDrawer.classList.contains("open"))finishClose();
+   };
+   androidDrawer.addEventListener("transitionend",onEnd);
+   androidDrawerCloseTimer=setTimeout(()=>{
+    androidDrawer?.removeEventListener("transitionend",onEnd);
+    if(!androidDrawer?.classList.contains("open"))finishClose();
+   },300);
+  }else finishClose();
+ }
  try{
   if(open)sessionStorage.setItem("nextgen_android_drawer_open","1");
   else sessionStorage.removeItem("nextgen_android_drawer_open");
