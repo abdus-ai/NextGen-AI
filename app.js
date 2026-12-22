@@ -11,8 +11,7 @@ function ensureAndroidMessageList(){
  if(bottom&&androidHomeView)androidHomeView.insertBefore(androidMessageList,bottom);
  return androidMessageList;
 }
-androidForm?.addEventListener("submit",e=>{
- e.preventDefault();
+function sendAndroidMessage(){
  const value=androidPrompt?.value.trim();
  if(!value)return;
  const list=ensureAndroidMessageList();
@@ -23,6 +22,13 @@ androidForm?.addEventListener("submit",e=>{
  list.scrollTop=list.scrollHeight;
  androidPrompt.value="";
  androidPrompt.blur();
+}
+androidForm?.addEventListener("submit",e=>{e.preventDefault();sendAndroidMessage();});
+androidPrompt?.addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){
+  e.preventDefault();
+  androidForm?.requestSubmit();
+ }
 });
 
 const toolsMenu=$("#toolsMenu"),moreNav=$("#moreNav"),moreTop=$("#more");
