@@ -38,8 +38,17 @@ function toggleAndroidDrawer(open){
  androidDrawer?.classList.toggle("open",open);
  androidDrawerScrim?.classList.toggle("visible",open);
  androidHome?.classList.toggle("drawer-open",open);
-  document.body.classList.toggle("android-drawer-open",open);
+ document.body.classList.toggle("android-drawer-open",open);
+ try{
+  if(open)sessionStorage.setItem("nextgen_android_drawer_open","1");
+  else sessionStorage.removeItem("nextgen_android_drawer_open");
+ }catch(_){}
 }
+try{
+ if(window.innerWidth<=700&&sessionStorage.getItem("nextgen_android_drawer_open")==="1"){
+  toggleAndroidDrawer(true);
+ }
+}catch(_){}
 $("#androidMenu")?.addEventListener("click",()=>toggleAndroidDrawer(true));
 androidDrawerScrim?.addEventListener("click",()=>toggleAndroidDrawer(false));
 $("#androidDrawerSearch")?.addEventListener("click",()=>{toggleAndroidDrawer(false);const q=prompt("Search your chats");if(q)alert("Chat search will be connected to your account history in a later update.")});
