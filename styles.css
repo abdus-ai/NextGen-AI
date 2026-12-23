@@ -947,3 +947,15 @@
  }
  .android-home .android-composer{flex:0 0 54px!important;}
 }
+
+
+/* NextGen AI authentication dialog; isolated from Master Design layout. */
+#ngAuthModal{display:none;position:fixed;inset:0;z-index:100000;background:#071326c9;backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:18px}
+#ngAuthModal.open{display:flex}.ng-auth-card{position:relative;width:min(100%,410px);max-height:calc(100dvh - 36px);overflow:auto;border:1px solid #29445f;border-radius:22px;background:#0d1b30;color:#f4f8ff;padding:28px;box-shadow:0 22px 80px #0008}
+.ng-auth-close{position:absolute;right:13px;top:10px;background:transparent;color:#b8c8dc;font-size:27px;width:36px;height:36px}
+.ng-auth-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#00d9ef,#4267ff 55%,#b44bff);font-weight:800;color:white}
+.ng-auth-card h2{font-size:22px;margin:17px 0 5px}.ng-auth-sub,.ng-auth-note{color:#9fb2c9;font-size:13px;line-height:1.5}.ng-auth-social{display:grid;gap:9px;margin-top:20px}.ng-auth-social button,.ng-auth-submit{height:44px;border-radius:11px;background:#f5f8ff;color:#101d31;font-weight:650}
+.ng-auth-sep{display:flex;align-items:center;gap:10px;color:#8297b2;font-size:11px;margin:18px 0}.ng-auth-sep:before,.ng-auth-sep:after{content:"";height:1px;background:#2b405b;flex:1}
+.ng-auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#142741;border-radius:10px;padding:3px;margin-bottom:15px}.ng-auth-tabs button{background:transparent;color:#a9bdd4;border-radius:8px;padding:9px;font-size:13px}.ng-auth-tabs button.active{background:#25466c;color:#fff}
+.ng-auth-card label{display:block;font-size:12px;color:#b8c9dc;margin:12px 0 6px}.ng-auth-card input{width:100%;height:44px;border:1px solid #314965;border-radius:10px;background:#081629;color:#fff;padding:0 12px;outline:none}.ng-auth-card input:focus{border-color:#27c9e8}.ng-auth-submit{width:100%;margin-top:18px;background:linear-gradient(100deg,#08cce5,#536bff 65%,#a94df4);color:#fff}.ng-auth-submit:disabled{opacity:.6}.ng-auth-switch{text-align:center;color:#a5b8cf;font-size:12px}.ng-auth-switch button{background:transparent;color:#5fe1f2;font-weight:650}.ng-auth-note{min-height:18px;margin:12px 0 0}
+@media(max-width:700px){.ng-auth-card{padding:24px 20px;border-radius:20px}}
