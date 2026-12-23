@@ -1,7 +1,7 @@
 (()=>{"use strict";
 const URL="https://vexntvbufnawtxszslsz.supabase.co";
 const KEY="sb_publishable_nQiYBS_fiNQ6XeOFHnYbHg_xi9AlznW";
-let client=null,mode="email",otpStage=false;
+let client=null,mode="email",otpStage=false,phoneForOtp="",signupMode=false;
 const $=s=>document.querySelector(s);
 function toast(msg){const t=$("#toolToast");if(t){t.textContent=msg;t.classList.remove("hidden");}}
 function el(tag,attrs={},html=""){const n=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));n.innerHTML=html;return n;}
@@ -30,8 +30,8 @@ function build(){
  document.addEventListener("click",e=>{
   if(e.target.closest("[data-ng-auth-open]")){e.preventDefault();e.stopImmediatePropagation();open();return;}
   if(e.target.closest(".ng-auth-close")||e.target===modal)close();
-  const tab=e.target.closest("[data-mode]");if(tab){mode=tab.dataset.mode;otpStage=false;$("#ngAuthIdentityLabel").textContent=mode==="email"?"Email address":"Mobile number";$("#ngAuthIdentity").type=mode==="email"?"email":"tel";$("#ngAuthIdentity").placeholder=mode==="email"?"name@example.com":"+91 98765 43210";$("#ngAuthPasswordWrap").hidden=mode==="phone";$("#ngAuthSubmit").textContent=mode==="phone"?"Send OTP":"Continue";$("#ngAuthSwitch").hidden=mode==="phone";document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===tab));}
-  if(e.target.closest("#ngAuthCreate")){const p=$("#ngAuthPassword");p?.focus();$("#ngAuthTitle").textContent="Create your account";$("#ngAuthSubmit").dataset.signup="1";$("#ngAuthCreate").textContent="Sign in instead";}
+  const tab=e.target.closest("[data-mode]");if(tab){mode=tab.dataset.mode;otpStage=false;phoneForOtp="";signupMode=false;delete $("#ngAuthSubmit").dataset.signup;$("#ngAuthIdentity")?.setAttribute("autocomplete",mode==="email"?"email":"tel");$("#ngAuthIdentityLabel").textContent=mode==="email"?"Email address":"Mobile number";$("#ngAuthIdentity").type=mode==="email"?"email":"tel";$("#ngAuthIdentity").placeholder=mode==="email"?"name@example.com":"+91 98765 43210";$("#ngAuthPasswordWrap").hidden=mode==="phone";$("#ngAuthSubmit").textContent=mode==="phone"?"Send OTP":"Continue";$("#ngAuthSwitch").hidden=mode==="phone";document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===tab));}
+  if(e.target.closest("#ngAuthCreate")){signupMode=!signupMode;$("#ngAuthTitle").textContent=signupMode?"Create your account":"Welcome to NextGen AI";$("#ngAuthSubmit").textContent=signupMode?"Create account":"Continue";$("#ngAuthCreate").textContent=signupMode?"Sign in instead":"Create account";$("#ngAuthPassword").autocomplete=signupMode?"new-password":"current-password";}
  });
  let busy=false;
  $("#ngAuthForm").addEventListener("submit",async e=>{
@@ -40,9 +40,9 @@ function build(){
    const identity=$("#ngAuthIdentity").value.trim(),password=$("#ngAuthPassword").value;
    let result;
    if(mode==="phone"){
-    if(!otpStage){result=await client.auth.signInWithOtp({phone:identity});if(result.error)throw result.error;otpStage=true;$("#ngAuthIdentityLabel").textContent="Enter the OTP";$("#ngAuthIdentity").type="text";$("#ngAuthIdentity").placeholder="6-digit code";note.textContent="OTP sent if Phone Auth and SMS delivery are configured. Enter the code.";btn.textContent="Verify OTP";}
-    else{result=await client.auth.verifyOtp({phone:window.__ngPhone||$("#ngAuthIdentity").value.trim(),token:identity,type:"sms"});if(result.error)throw result.error;note.textContent="Mobile verification successful.";}
-   }else if($("#ngAuthSubmit").dataset.signup==="1"){result=await client.auth.signUp({email:identity,password});if(result.error)throw result.error;note.textContent="Account created. Check your email for the verification link.";}
+    if(!otpStage){phoneForOtp=identity;result=await client.auth.signInWithOtp({phone:phoneForOtp});if(result.error)throw result.error;otpStage=true;$("#ngAuthIdentityLabel").textContent="Enter the OTP";$("#ngAuthIdentity").type="text";$("#ngAuthIdentity").value="";$("#ngAuthIdentity").placeholder="6-digit code";note.textContent="OTP sent if Phone Auth and SMS delivery are configured. Enter the code.";btn.textContent="Verify OTP";}
+    else{result=await client.auth.verifyOtp({phone:phoneForOtp,token:identity,type:"sms"});if(result.error)throw result.error;note.textContent="Mobile verification successful.";}
+   }else if(signupMode){result=await client.auth.signUp({email:identity,password});if(result.error)throw result.error;note.textContent="Account created. Check your email for the verification link.";}
    else{result=await client.auth.signInWithPassword({email:identity,password});if(result.error)throw result.error;note.textContent="Signed in successfully.";}
    if(result?.data?.session){close();toast("Signed in to NextGen AI.");}
   }catch(err){note.textContent=err.message||"Authentication failed. Check the provider setup and try again.";}
