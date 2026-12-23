@@ -1,0 +1,57 @@
+(()=>{"use strict";
+const URL="https://vexntvbufnawtxszslsz.supabase.co";
+const KEY="sb_publishable_nQiYBS_fiNQ6XeOFHnYbHg_xi9AlznW";
+let client=null,mode="email",otpStage=false;
+const $=s=>document.querySelector(s);
+function toast(msg){const t=$("#toolToast");if(t){t.textContent=msg;t.classList.remove("hidden");}}
+function el(tag,attrs={},html=""){const n=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));n.innerHTML=html;return n;}
+function build(){
+ if(!window.supabase?.createClient){toast("Login service could not load. Please refresh and try again.");return;}
+ client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ const modal=el("div",{id:"ngAuthModal","aria-hidden":"true"});modal.innerHTML=`
+ <div class="ng-auth-card" role="dialog" aria-modal="true" aria-labelledby="ngAuthTitle">
+  <button class="ng-auth-close" type="button" aria-label="Close">×</button>
+  <div class="ng-auth-mark">NG</div><h2 id="ngAuthTitle">Welcome to NextGen AI</h2><p class="ng-auth-sub">Sign in or create your account</p>
+  <div class="ng-auth-social"><button type="button" data-oauth="google">Continue with Google</button><button type="button" data-oauth="facebook">Continue with Facebook</button></div>
+  <div class="ng-auth-sep"><span>or continue with</span></div>
+  <div class="ng-auth-tabs"><button type="button" data-mode="email" class="active">Email</button><button type="button" data-mode="phone">Mobile number</button></div>
+  <form id="ngAuthForm"><label id="ngAuthIdentityLabel" for="ngAuthIdentity">Email address</label><input id="ngAuthIdentity" type="email" autocomplete="email" placeholder="name@example.com" required>
+   <div id="ngAuthPasswordWrap"><label for="ngAuthPassword">Password</label><input id="ngAuthPassword" type="password" autocomplete="current-password" minlength="6" placeholder="Enter password"></div>
+   <button class="ng-auth-submit" type="submit" id="ngAuthSubmit">Continue</button>
+  </form><p class="ng-auth-switch" id="ngAuthSwitch">New to NextGen AI? <button type="button" id="ngAuthCreate">Create account</button></p>
+  <p class="ng-auth-note" id="ngAuthNote" role="status">Mobile OTP requires Phone Auth and an SMS provider to be enabled in Supabase.</p>
+ </div>`;
+ document.body.append(modal);
+ const open=()=>{modal.classList.add("open");modal.setAttribute("aria-hidden","false");$("#ngAuthIdentity")?.focus();};
+ const close=()=>{modal.classList.remove("open");modal.setAttribute("aria-hidden","true");};
+ document.querySelectorAll("#accountMenu,#androidAccountMenu").forEach(menu=>{
+  if(!menu)return;const b=el("button",{type:"button","data-ng-auth-open":"1"},"<span>↪</span>Sign in / Create account");menu.insertBefore(b,menu.children[1]||null);
+ });
+ document.addEventListener("click",e=>{
+  if(e.target.closest("[data-ng-auth-open]")){e.preventDefault();e.stopImmediatePropagation();open();return;}
+  if(e.target.closest(".ng-auth-close")||e.target===modal)close();
+  const tab=e.target.closest("[data-mode]");if(tab){mode=tab.dataset.mode;otpStage=false;$("#ngAuthIdentityLabel").textContent=mode==="email"?"Email address":"Mobile number";$("#ngAuthIdentity").type=mode==="email"?"email":"tel";$("#ngAuthIdentity").placeholder=mode==="email"?"name@example.com":"+91 98765 43210";$("#ngAuthPasswordWrap").hidden=mode==="phone";$("#ngAuthSubmit").textContent=mode==="phone"?"Send OTP":"Continue";$("#ngAuthSwitch").hidden=mode==="phone";document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===tab));}
+  if(e.target.closest("#ngAuthCreate")){const p=$("#ngAuthPassword");p?.focus();$("#ngAuthTitle").textContent="Create your account";$("#ngAuthSubmit").dataset.signup="1";$("#ngAuthCreate").textContent="Sign in instead";}
+ });
+ let busy=false;
+ $("#ngAuthForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(busy)return;busy=true;const btn=$("#ngAuthSubmit"),note=$("#ngAuthNote");btn.disabled=true;note.textContent="Please wait…";
+  try{
+   const identity=$("#ngAuthIdentity").value.trim(),password=$("#ngAuthPassword").value;
+   let result;
+   if(mode==="phone"){
+    if(!otpStage){result=await client.auth.signInWithOtp({phone:identity});if(result.error)throw result.error;otpStage=true;$("#ngAuthIdentityLabel").textContent="Enter the OTP";$("#ngAuthIdentity").type="text";$("#ngAuthIdentity").placeholder="6-digit code";note.textContent="OTP sent if Phone Auth and SMS delivery are configured. Enter the code.";btn.textContent="Verify OTP";}
+    else{result=await client.auth.verifyOtp({phone:window.__ngPhone||$("#ngAuthIdentity").value.trim(),token:identity,type:"sms"});if(result.error)throw result.error;note.textContent="Mobile verification successful.";}
+   }else if($("#ngAuthSubmit").dataset.signup==="1"){result=await client.auth.signUp({email:identity,password});if(result.error)throw result.error;note.textContent="Account created. Check your email for the verification link.";}
+   else{result=await client.auth.signInWithPassword({email:identity,password});if(result.error)throw result.error;note.textContent="Signed in successfully.";}
+   if(result?.data?.session){close();toast("Signed in to NextGen AI.");}
+  }catch(err){note.textContent=err.message||"Authentication failed. Check the provider setup and try again.";}
+  finally{busy=false;btn.disabled=false;}
+ });
+ document.querySelectorAll("[data-oauth]").forEach(b=>b.addEventListener("click",async()=>{try{const {error}=await client.auth.signInWithOAuth({provider:b.dataset.oauth,options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}catch(e){$("#ngAuthNote").textContent=e.message;}}));
+ document.addEventListener("click",async e=>{const b=e.target.closest('[data-account-action="signout"],[data-android-account-action="signout"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const {error}=await client.auth.signOut();toast(error?error.message:"Signed out.");});
+ client.auth.onAuthStateChange((_event,session)=>{const signed=!!session?.user;document.querySelectorAll("[data-ng-auth-open]").forEach(b=>b.innerHTML=signed?"<span>✓</span>Account signed in":"<span>↪</span>Sign in / Create account");});
+ client.auth.getSession().then(({data})=>{if(data.session)toast("NextGen AI account session restored.");});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
+})();
