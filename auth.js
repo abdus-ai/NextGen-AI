@@ -49,7 +49,22 @@ function build(){
   finally{busy=false;btn.disabled=false;}
  });
  document.querySelectorAll("[data-oauth]").forEach(b=>b.addEventListener("click",async()=>{try{const {error}=await client.auth.signInWithOAuth({provider:b.dataset.oauth,options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}catch(e){$("#ngAuthNote").textContent=e.message;}}));
- document.addEventListener("click",async e=>{const b=e.target.closest('[data-account-action="signout"],[data-android-account-action="signout"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const {error}=await client.auth.signOut();toast(error?error.message:"Signed out.");});
+ document.addEventListener("click",async e=>{
+  const b=e.target.closest('[data-account-action="signout"],[data-android-account-action="signout"]');
+  if(!b)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  b.disabled=true;
+  try{
+   const {error}=await client.auth.signOut({scope:"local"});
+   if(error)throw error;
+   syncAuthMenu(null);
+   document.querySelector("#accountMenu")?.classList.add("hidden");
+   document.querySelector("#androidAccountMenu")?.classList.remove("open");
+   document.querySelector("#androidDrawer")?.classList.remove("open");
+   toast("Signed out. Sign in / Create account is now available.");
+  }catch(err){toast(err.message||"Sign out failed. Please try again.");}
+  finally{b.disabled=false;}
+ },true);
  function syncAuthMenu(session){
   const signed=!!session?.user;
   document.querySelectorAll("[data-ng-auth-open]").forEach(b=>{
@@ -60,6 +75,7 @@ function build(){
   document.querySelectorAll('[data-account-action="signout"],[data-android-account-action="signout"]').forEach(b=>{
    b.hidden=!signed;
    b.style.display=signed?"flex":"none";
+   b.disabled=false;
   });
  }
  // Start in a safe logged-out presentation until Supabase confirms the session.
