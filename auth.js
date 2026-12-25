@@ -53,6 +53,7 @@ function build(){
   const b=e.target.closest('[data-account-action="signout"],[data-android-account-action="signout"],[data-account-action="switch"],[data-android-account-action="switch"]');
   if(!b)return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  const switching=b.dataset.accountAction==="switch"||b.dataset.androidAccountAction==="switch";
   b.disabled=true;
   try{
    const {error}=await client.auth.signOut({scope:"local"});
@@ -61,7 +62,8 @@ function build(){
    document.querySelector("#accountMenu")?.classList.add("hidden");
    document.querySelector("#androidAccountMenu")?.classList.remove("open");
    document.querySelector("#androidDrawer")?.classList.remove("open");
-   toast("Signed out. Sign in / Create account is now available.");
+   if(switching){open();toast("Choose another account to continue.");}
+   else toast("Signed out. Sign in / Create account is now available.");
   }catch(err){toast(err.message||"Sign out failed. Please try again.");}
   finally{b.disabled=false;}
  },true);
