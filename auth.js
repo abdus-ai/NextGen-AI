@@ -53,10 +53,14 @@ function build(){
  function syncAuthMenu(session){
   const signed=!!session?.user;
   document.querySelectorAll("[data-ng-auth-open]").forEach(b=>{
-   b.innerHTML=signed?"<span>✓</span>Account signed in":"<span>↪</span>Sign in / Create account";
+   b.innerHTML="<span>↪</span>Sign in / Create account";
    b.hidden=signed;
+   b.style.display=signed?"none":"";
   });
-  document.querySelectorAll('[data-account-action="signout"],[data-android-account-action="signout"]').forEach(b=>{b.hidden=!signed;});
+  document.querySelectorAll('[data-account-action="signout"],[data-android-account-action="signout"]').forEach(b=>{
+   b.hidden=!signed;
+   b.style.display=signed?"flex":"none";
+  });
  }
  // Start in a safe logged-out presentation until Supabase confirms the session.
  syncAuthMenu(null);
