@@ -50,8 +50,22 @@ function build(){
  });
  document.querySelectorAll("[data-oauth]").forEach(b=>b.addEventListener("click",async()=>{try{const {error}=await client.auth.signInWithOAuth({provider:b.dataset.oauth,options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}catch(e){$("#ngAuthNote").textContent=e.message;}}));
  document.addEventListener("click",async e=>{const b=e.target.closest('[data-account-action="signout"],[data-android-account-action="signout"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const {error}=await client.auth.signOut();toast(error?error.message:"Signed out.");});
- client.auth.onAuthStateChange((_event,session)=>{const signed=!!session?.user;document.querySelectorAll("[data-ng-auth-open]").forEach(b=>b.innerHTML=signed?"<span>✓</span>Account signed in":"<span>↪</span>Sign in / Create account");});
- client.auth.getSession().then(({data})=>{if(data.session)toast("NextGen AI account session restored.");});
+ function syncAuthMenu(session){
+  const signed=!!session?.user;
+  document.querySelectorAll("[data-ng-auth-open]").forEach(b=>{
+   b.innerHTML=signed?"<span>✓</span>Account signed in":"<span>↪</span>Sign in / Create account";
+   b.hidden=signed;
+  });
+  document.querySelectorAll('[data-account-action="signout"],[data-android-account-action="signout"]').forEach(b=>{b.hidden=!signed;});
+ }
+ // Start in a safe logged-out presentation until Supabase confirms the session.
+ syncAuthMenu(null);
+ client.auth.onAuthStateChange((_event,session)=>{syncAuthMenu(session);});
+ client.auth.getSession().then(({data,error})=>{
+  if(error){syncAuthMenu(null);return;}
+  syncAuthMenu(data?.session||null);
+  if(data?.session)toast("NextGen AI account session restored.");
+ });
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
 })();
