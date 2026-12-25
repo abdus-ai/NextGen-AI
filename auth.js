@@ -50,7 +50,7 @@ function build(){
  });
  document.querySelectorAll("[data-oauth]").forEach(b=>b.addEventListener("click",async()=>{try{const {error}=await client.auth.signInWithOAuth({provider:b.dataset.oauth,options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}catch(e){$("#ngAuthNote").textContent=e.message;}}));
  document.addEventListener("click",async e=>{
-  const b=e.target.closest('[data-account-action="signout"],[data-android-account-action="signout"]');
+  const b=e.target.closest('[data-account-action="signout"],[data-android-account-action="signout"],[data-account-action="switch"],[data-android-account-action="switch"]');
   if(!b)return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   b.disabled=true;
@@ -66,17 +66,24 @@ function build(){
   finally{b.disabled=false;}
  },true);
  function syncAuthMenu(session){
-  const signed=!!session?.user;
+  const user=session?.user||null, signed=!!user;
+  const meta=user?.user_metadata||{};
+  const email=user?.email||user?.phone||"";
+  const fullName=meta.full_name||meta.name||meta.user_name||email||"Account";
+  const initials=String(fullName).trim().split(/\\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()||"NG";
   document.querySelectorAll("[data-ng-auth-open]").forEach(b=>{
    b.innerHTML="<span>↪</span>Sign in / Create account";
-   b.hidden=signed;
-   b.style.display=signed?"none":"";
+   b.hidden=signed;b.style.display=signed?"none":"";
   });
   document.querySelectorAll('[data-account-action="signout"],[data-android-account-action="signout"]').forEach(b=>{
-   b.hidden=!signed;
-   b.style.display=signed?"flex":"none";
-   b.disabled=false;
+   b.hidden=!signed;b.style.display=signed?"flex":"none";b.disabled=false;
   });
+  document.querySelectorAll('[data-account-action="switch"],[data-android-account-action="switch"]').forEach(b=>{
+   b.hidden=!signed;b.style.display=signed?"flex":"none";
+  });
+  document.querySelectorAll("[data-ng-user-name]").forEach(n=>n.textContent=signed?fullName:"Not signed in");
+  document.querySelectorAll("[data-ng-user-email]").forEach(n=>n.textContent=signed?email:"Sign in to your workspace");
+  document.querySelectorAll("[data-ng-avatar]").forEach(n=>n.textContent=signed?initials:"NG");
  }
  // Start in a safe logged-out presentation until Supabase confirms the session.
  syncAuthMenu(null);
