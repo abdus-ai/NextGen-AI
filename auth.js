@@ -23,32 +23,34 @@ function build(){
  </div>`;
  document.body.append(modal);
  const gate=el("section",{id:"ngSignedOutGate","aria-hidden":"true"},`
-  <div class="ng-gate-brand"><div class="ng-gate-logo">NG</div><div class="ng-gate-name">NextGen <span>AI</span></div></div>
+  <div class="ng-gate-brand"><div class="ng-gate-logo" aria-label="NextGen AI logo"><span>✦</span><i>✦</i></div><div class="ng-gate-name">NextGen <span>AI</span></div></div>
   <div class="ng-gate-actions">
    <button type="button" class="ng-gate-primary" data-gate-google><span class="ng-gate-avatar">NG</span><span><strong>Continue with this account</strong><small>Sign in securely with Google</small></span></button>
    <button type="button" class="ng-gate-google" data-gate-google><b>G</b>Continue with Google</button>
+   <button type="button" class="ng-gate-facebook" data-gate-facebook><b>f</b>Continue with Facebook</button>
    <button type="button" class="ng-gate-other">Log in another way</button>
   </div>
  </section>`);
  document.body.append(gate);
  const gateStyle=el("style",{},`
- #ngSignedOutGate{position:fixed;inset:0;z-index:99990;background:#fff;color:#111;display:none;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px 42px;font-family:inherit}
+ #ngSignedOutGate{position:fixed;inset:0;z-index:99990;background:radial-gradient(ellipse at 50% 28%,#132e53 0%,#07182d 52%,#041020 100%);color:#f4f9ff;display:none;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px 42px;font-family:inherit}
  #ngSignedOutGate.open{display:flex}
  .ng-gate-brand{margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:18px}
- .ng-gate-logo{width:92px;height:92px;border-radius:28px;background:linear-gradient(135deg,#12cbe5,#3567f4 55%,#a044ef);display:grid;place-items:center;color:#fff;font-size:35px;font-weight:800;box-shadow:0 12px 35px #2755b733}
- .ng-gate-name{font-size:34px;font-weight:750;letter-spacing:-1.2px;color:#101827}.ng-gate-name span{background:linear-gradient(90deg,#16d3e8,#4169f5,#b04be9);background-clip:text;color:transparent}
+ .ng-gate-logo{position:relative;width:112px;height:112px;border-radius:50%;background:linear-gradient(135deg,#00d8e8 0%,#075cff 48%,#a000ff 76%,#f000d8 100%);display:grid;place-items:center;color:#fff;box-shadow:0 12px 35px #2755b733}.ng-gate-logo span{font-size:88px;line-height:1;font-weight:300}.ng-gate-logo i{position:absolute;right:17px;top:15px;font-style:normal;font-size:27px;line-height:1}
+ .ng-gate-name{font-size:34px;font-weight:750;letter-spacing:-1.2px;color:#f4f9ff}.ng-gate-name span{background:linear-gradient(90deg,#16d3e8,#4169f5,#b04be9);background-clip:text;color:transparent}
  .ng-gate-actions{width:min(100%,560px);display:grid;gap:14px;margin-top:auto}
  .ng-gate-actions button{min-height:66px;border-radius:40px;font:600 18px inherit;cursor:pointer}
  .ng-gate-primary{display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:10px 20px;background:#0c1422;color:white;border:0;text-align:left}
  .ng-gate-avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#16aa9d;color:#fff;font-weight:700}
  .ng-gate-primary strong,.ng-gate-primary small{display:block}.ng-gate-primary strong{font-size:17px}.ng-gate-primary small{font-size:13px;color:#c0cad8;margin-top:3px;font-weight:400}
- .ng-gate-google,.ng-gate-other{background:#fff;border:1px solid #c9cdd3;color:#111}
+ .ng-gate-google,.ng-gate-facebook,.ng-gate-other{background:#102945;border:1px solid #315477;color:#f5faff}.ng-gate-facebook b{font-size:25px;font-weight:800;margin-right:14px;color:#fff;background:#1877f2;border-radius:50%;width:28px;height:28px;display:inline-grid;place-items:center}
  .ng-gate-google b{font-size:23px;font-weight:800;margin-right:12px;background:conic-gradient(#4285f4 0 25%,#34a853 0 50%,#fbbc05 0 75%,#ea4335 0);background-clip:text;color:transparent}
  @media(min-width:701px){#ngSignedOutGate{padding:50px}.ng-gate-actions{margin-bottom:5vh}}
  `);
  document.head.append(gateStyle);
  const startGoogle=async()=>{try{const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}catch(err){toast(err.message||"Google sign-in failed.");}};
  gate.querySelectorAll("[data-gate-google]").forEach(b=>b.addEventListener("click",startGoogle));
+ gate.querySelector("[data-gate-facebook]")?.addEventListener("click",async()=>{try{const {error}=await client.auth.signInWithOAuth({provider:"facebook",options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}catch(err){toast(err.message||"Facebook sign-in is not configured yet.");}});
  gate.querySelector(".ng-gate-other").addEventListener("click",()=>open());
 
  const open=()=>{modal.classList.add("open");modal.setAttribute("aria-hidden","false");$("#ngAuthIdentity")?.focus();};
