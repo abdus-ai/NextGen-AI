@@ -46,12 +46,22 @@ function build(){
  .ng-gate-google,.ng-gate-facebook,.ng-gate-other{background:#102945;border:1px solid #315477;color:#f5faff}.ng-gate-facebook b{font-size:25px;font-weight:800;margin-right:14px;color:#fff;background:#1877f2;border-radius:50%;width:28px;height:28px;display:inline-grid;place-items:center}
  .ng-gate-google b{font-size:23px;font-weight:800;margin-right:12px;background:conic-gradient(#4285f4 0 25%,#34a853 0 50%,#fbbc05 0 75%,#ea4335 0);background-clip:text;color:transparent}
  @media(min-width:701px){#ngSignedOutGate{padding:50px}.ng-gate-actions{margin-bottom:5vh}}
- /* Mobile logo sizing: match the ChatGPT reference proportions. */
+ /* Match the ChatGPT mobile welcome-screen proportions at 2x screenshot scale. */
  @media(max-width:700px){
+  #ngSignedOutGate{padding:18px 24px calc(20px + env(safe-area-inset-bottom))!important;}
   #ngSignedOutGate .ng-gate-brand{gap:12px!important;margin:0 auto auto!important;padding-top:8px!important;}
-  #ngSignedOutGate .ng-gate-app-icon{width:120px!important;height:120px!important;max-width:120px!important;max-height:120px!important;}
-  #ngSignedOutGate .ng-gate-wordmark{width:265px!important;max-width:78vw!important;height:auto!important;max-height:48px!important;}
- }} `);
+  #ngSignedOutGate .ng-gate-app-icon{width:61px!important;height:61px!important;max-width:61px!important;max-height:61px!important;}
+  #ngSignedOutGate .ng-gate-wordmark{width:132px!important;max-width:78vw!important;height:auto!important;max-height:30px!important;}
+  #ngSignedOutGate .ng-gate-actions{width:100%!important;gap:10px!important;margin-top:auto!important;}
+  #ngSignedOutGate .ng-gate-actions button{box-sizing:border-box!important;border-radius:28px!important;font-family:inherit!important;font-size:14.5px!important;line-height:1.15!important;font-weight:500!important;white-space:nowrap!important;}
+  #ngSignedOutGate .ng-gate-primary{height:53px!important;min-height:53px!important;padding:5px 12px!important;gap:9px!important;}
+  #ngSignedOutGate .ng-gate-avatar{width:30px!important;height:30px!important;min-width:30px!important;flex:0 0 30px!important;font-size:13px!important;}
+  #ngSignedOutGate .ng-gate-primary strong{font-size:14.5px!important;line-height:1.1!important;}
+  #ngSignedOutGate .ng-gate-primary small{font-size:11px!important;line-height:1.1!important;margin-top:2px!important;}
+  #ngSignedOutGate .ng-gate-google,#ngSignedOutGate .ng-gate-facebook,#ngSignedOutGate .ng-gate-other{height:42px!important;min-height:42px!important;padding:5px 12px!important;font-size:14.5px!important;font-weight:500!important;}
+  #ngSignedOutGate .ng-gate-google b{font-size:19px!important;margin-right:8px!important;}
+  #ngSignedOutGate .ng-gate-facebook b{width:24px!important;height:24px!important;flex:0 0 24px!important;font-size:20px!important;margin-right:8px!important;}
+ }`);
  document.head.append(gateStyle);
  const startGoogle=async()=>{try{const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}catch(err){toast(err.message||"Google sign-in failed.");}};
  gate.querySelectorAll("[data-gate-google]").forEach(b=>b.addEventListener("click",startGoogle));
