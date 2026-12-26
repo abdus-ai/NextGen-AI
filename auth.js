@@ -110,10 +110,10 @@ function build(){
    b.hidden=signed;b.style.display=signed?"none":"";
   });
   document.querySelectorAll('[data-account-action="signout"],[data-android-account-action="signout"]').forEach(b=>{
-   b.hidden=!signed;b.style.display=signed?"flex":"none";b.disabled=false;
+   b.hidden=false;b.style.display="flex";b.disabled=false;
   });
   document.querySelectorAll('[data-account-action="switch"],[data-android-account-action="switch"]').forEach(b=>{
-   b.hidden=!signed;b.style.display=signed?"flex":"none";
+   b.hidden=false;b.style.display="flex";
   });
   document.querySelectorAll("[data-ng-user-name]").forEach(n=>n.textContent=signed?fullName:"Not signed in");
   document.querySelectorAll("[data-ng-user-email]").forEach(n=>n.textContent=signed?email:"Sign in to your workspace");
