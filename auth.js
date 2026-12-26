@@ -46,22 +46,22 @@ function build(){
  .ng-gate-google,.ng-gate-facebook,.ng-gate-other{background:#102945;border:1px solid #315477;color:#f5faff}.ng-gate-facebook b{font-size:25px;font-weight:800;margin-right:14px;color:#fff;background:#1877f2;border-radius:50%;width:28px;height:28px;display:inline-grid;place-items:center}
  .ng-gate-google b{font-size:23px;font-weight:800;margin-right:12px;background:conic-gradient(#4285f4 0 25%,#34a853 0 50%,#fbbc05 0 75%,#ea4335 0);background-clip:text;color:transparent}
  @media(min-width:701px){#ngSignedOutGate{padding:50px}.ng-gate-actions{margin-bottom:5vh}}
- /* Compact mobile sizing matched to the ChatGPT reference screenshot. */
+ /* Compact overall mobile welcome layout. */
  @media(max-width:700px){
-  #ngSignedOutGate{padding:22px 24px calc(24px + env(safe-area-inset-bottom));}
-  .ng-gate-brand{gap:10px;flex:0 0 auto;margin:0 0 auto;padding-top:10px;}
-  .ng-gate-app-icon{width:48px;height:48px;box-shadow:none;}
-  .ng-gate-wordmark{width:min(42vw,160px);max-height:34px;}
-  .ng-gate-actions{gap:8px;width:100%;margin-top:auto;}
-  .ng-gate-actions button{box-sizing:border-box;min-height:54px;height:54px;padding:8px 14px;border-radius:30px;font-family:inherit;font-size:18px;line-height:1.15;font-weight:500;white-space:nowrap;}
-  .ng-gate-primary{height:56px;min-height:56px;padding:7px 14px;gap:10px;}
-  .ng-gate-avatar{width:40px;height:40px;flex:0 0 40px;font-size:17px;}
-  .ng-gate-primary strong{font-size:15px;line-height:1.15;white-space:nowrap;}
-  .ng-gate-primary small{font-size:12px;line-height:1.15;margin-top:3px;white-space:nowrap;}
-  .ng-gate-google b{font-size:23px;margin-right:10px;}
-  .ng-gate-facebook b{width:27px;height:27px;flex:0 0 27px;font-size:23px;margin-right:10px;}
-  .ng-gate-google,.ng-gate-facebook,.ng-gate-other{height:54px;min-height:54px;font-size:18px!important;font-weight:500!important;}
- } `);
+  #ngSignedOutGate{padding:18px 24px calc(20px + env(safe-area-inset-bottom))!important;gap:0!important;}
+  .ng-gate-brand{gap:8px!important;flex:0 0 auto!important;margin:0 auto auto!important;padding-top:4px!important;}
+  .ng-gate-app-icon{width:40px!important;height:40px!important;max-width:40px!important;max-height:40px!important;box-shadow:none!important;}
+  .ng-gate-wordmark{width:130px!important;max-width:130px!important;height:auto!important;max-height:28px!important;}
+  .ng-gate-actions{gap:7px!important;width:100%!important;margin-top:auto!important;}
+  .ng-gate-actions button{box-sizing:border-box!important;min-height:46px!important;height:46px!important;padding:6px 12px!important;border-radius:26px!important;font-family:inherit!important;font-size:15px!important;line-height:1.1!important;font-weight:500!important;white-space:nowrap!important;}
+  .ng-gate-primary{height:50px!important;min-height:50px!important;padding:5px 12px!important;gap:9px!important;}
+  .ng-gate-avatar{width:34px!important;height:34px!important;min-width:34px!important;flex:0 0 34px!important;font-size:15px!important;}
+  .ng-gate-primary strong{font-size:14px!important;line-height:1.1!important;white-space:nowrap!important;}
+  .ng-gate-primary small{font-size:11px!important;line-height:1.1!important;margin-top:2px!important;white-space:nowrap!important;}
+  .ng-gate-google b{font-size:19px!important;margin-right:8px!important;}
+  .ng-gate-facebook b{width:24px!important;height:24px!important;flex:0 0 24px!important;font-size:20px!important;margin-right:8px!important;}
+  .ng-gate-google,.ng-gate-facebook,.ng-gate-other{height:46px!important;min-height:46px!important;font-size:15px!important;font-weight:500!important;}
+ }} `);
  document.head.append(gateStyle);
  const startGoogle=async()=>{try{const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}catch(err){toast(err.message||"Google sign-in failed.");}};
  gate.querySelectorAll("[data-gate-google]").forEach(b=>b.addEventListener("click",startGoogle));
