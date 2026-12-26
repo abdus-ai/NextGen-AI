@@ -46,6 +46,23 @@ function build(){
  .ng-gate-google,.ng-gate-facebook,.ng-gate-other{background:#102945;border:1px solid #315477;color:#f5faff}.ng-gate-facebook b{font-size:25px;font-weight:800;margin-right:14px;color:#fff;background:#1877f2;border-radius:50%;width:28px;height:28px;display:inline-grid;place-items:center}
  .ng-gate-google b{font-size:23px;font-weight:800;margin-right:12px;background:conic-gradient(#4285f4 0 25%,#34a853 0 50%,#fbbc05 0 75%,#ea4335 0);background-clip:text;color:transparent}
  @media(min-width:701px){#ngSignedOutGate{padding:50px}.ng-gate-actions{margin-bottom:5vh}}
+ /* Match the supplied ChatGPT mobile welcome proportions: compact brand, larger readable auth controls. */
+ @media(max-width:700px){
+  #ngSignedOutGate{padding:24px 24px calc(34px + env(safe-area-inset-bottom))}
+  .ng-gate-brand{gap:12px}
+  .ng-gate-app-icon{width:54px;height:54px;box-shadow:none}
+  .ng-gate-wordmark{width:min(43vw,280px);max-height:52px}
+  .ng-gate-actions{gap:12px;width:100%}
+  .ng-gate-actions button{font-size:26px;min-height:84px;border-radius:44px}
+  .ng-gate-primary{height:106px;min-height:106px;padding:12px 20px;gap:16px}
+  .ng-gate-avatar{width:54px;height:54px;flex:0 0 54px;font-size:22px}
+  .ng-gate-primary strong{font-size:27px;line-height:1.12}
+  .ng-gate-primary small{font-size:21px;line-height:1.2;margin-top:5px}
+  .ng-gate-google b{font-size:30px;margin-right:14px}
+  .ng-gate-facebook b{width:34px;height:34px;font-size:29px;margin-right:14px}
+  .ng-gate-google,.ng-gate-facebook,.ng-gate-other{height:84px;min-height:84px;font-size:26px!important;font-weight:500!important}
+ }
+
  `);
  document.head.append(gateStyle);
  const startGoogle=async()=>{try{const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}catch(err){toast(err.message||"Google sign-in failed.");}};
