@@ -23,7 +23,7 @@ function build(){
  </div>`;
  document.body.append(modal);
  const gate=el("section",{id:"ngSignedOutGate","aria-hidden":"true"},`
-  <div class="ng-gate-brand"><img class="ng-gate-app-icon" src="assets/file_00000000f74c8208b583151634baae96.png" alt="NextGen AI app icon"><img class="ng-gate-wordmark" src="assets/file_00000000d1e08208870d5e4eb79ba99d.png" alt="NextGen AI"></div>
+  <div class="ng-gate-brand"><img class="ng-gate-app-icon" src="assets/file_00000000f74c8208b583151634baae96.png" alt="NextGen AI app icon"><img class="ng-gate-wordmark" src="assets/NextGenAI_transparent.png" alt="NextGen AI"></div>
   <div class="ng-gate-actions">
    <button type="button" class="ng-gate-primary" data-gate-google><span class="ng-gate-avatar">NG</span><span><strong>Continue with this account</strong><small>Sign in securely with Google</small></span></button>
    <button type="button" class="ng-gate-google" data-gate-google><b>G</b>Continue with Google</button>
