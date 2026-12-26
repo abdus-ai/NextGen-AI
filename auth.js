@@ -23,7 +23,7 @@ function build(){
  </div>`;
  document.body.append(modal);
  const gate=el("section",{id:"ngSignedOutGate","aria-hidden":"true"},`
-  <div class="ng-gate-brand"><img class="ng-gate-wordmark" src="assets/NextGenAI_transparent.png" alt="NextGen AI"></div>
+  <div class="ng-gate-brand"><div class="ng-gate-logo" role="img" aria-label="NextGen AI app icon"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="ngIconGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00e5ef"/><stop offset=".48" stop-color="#075cff"/><stop offset=".76" stop-color="#8b00f5"/><stop offset="1" stop-color="#f000d8"/></linearGradient></defs><circle cx="256" cy="256" r="250" fill="url(#ngIconGradient)"/><path d="M256 74 C270 185 327 242 438 256 C327 270 270 327 256 438 C242 327 185 270 74 256 C185 242 242 185 256 74Z" fill="#fff"/><path d="M383 102 C390 154 416 180 468 187 C416 194 390 220 383 272 C376 220 350 194 298 187 C350 180 376 154 383 102Z" fill="#fff"/></svg></div><div class="ng-gate-name">NextGen <span>AI</span></div></div>
   <div class="ng-gate-actions">
    <button type="button" class="ng-gate-primary" data-gate-google><span class="ng-gate-avatar">NG</span><span><strong>Continue with this account</strong><small>Sign in securely with Google</small></span></button>
    <button type="button" class="ng-gate-google" data-gate-google><b>G</b>Continue with Google</button>
@@ -35,13 +35,13 @@ function build(){
  const gateStyle=el("style",{},`
  #ngSignedOutGate{position:fixed;inset:0;z-index:99990;background:radial-gradient(ellipse at 50% 28%,#132e53 0%,#07182d 52%,#041020 100%);color:#f4f9ff;display:none;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px 42px;font-family:inherit}
  #ngSignedOutGate.open{display:flex}
- .ng-gate-brand{margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}.ng-gate-wordmark{display:block;width:min(100%,560px);height:auto;max-height:112px;object-fit:contain}
+ .ng-gate-brand{margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}.ng-gate-logo{width:112px;height:112px;border-radius:50%;overflow:hidden;box-shadow:0 10px 30px #315bff35}.ng-gate-logo svg{display:block;width:100%;height:100%}
  .ng-gate-logo{position:relative;width:112px;height:112px;border-radius:50%;background:linear-gradient(135deg,#00d8e8 0%,#075cff 48%,#a000ff 76%,#f000d8 100%);display:grid;place-items:center;color:#fff;box-shadow:0 12px 35px #2755b733}.ng-gate-logo span{font-size:88px;line-height:1;font-weight:300}.ng-gate-logo i{position:absolute;right:17px;top:15px;font-style:normal;font-size:27px;line-height:1}
  .ng-gate-name{font-size:34px;font-weight:750;letter-spacing:-1.2px;color:#f4f9ff}.ng-gate-name span{background:linear-gradient(90deg,#16d3e8,#4169f5,#b04be9);background-clip:text;color:transparent}
- .ng-gate-actions{width:min(100%,560px);display:grid;gap:14px;margin-top:auto}
- .ng-gate-actions button{min-height:66px;border-radius:40px;font:600 18px inherit;cursor:pointer}
- .ng-gate-primary{display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:10px 20px;background:#0c1422;color:white;border:0;text-align:left}
- .ng-gate-avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#16aa9d;color:#fff;font-weight:700}
+ .ng-gate-actions{width:min(100%,560px);display:grid;gap:8px;margin-top:auto}
+ .ng-gate-actions button{min-height:58px;border-radius:40px;font:600 18px inherit;cursor:pointer}
+ .ng-gate-primary{display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:10px 20px;background:linear-gradient(110deg,#087eaa 0%,#2458d8 52%,#7134c7 100%);color:white;border:1px solid #65d9ff55;text-align:left}
+ .ng-gate-avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#16aa9d;color:#fff;font-weight:700}
  .ng-gate-primary strong,.ng-gate-primary small{display:block}.ng-gate-primary strong{font-size:17px}.ng-gate-primary small{font-size:13px;color:#c0cad8;margin-top:3px;font-weight:400}
  .ng-gate-google,.ng-gate-facebook,.ng-gate-other{background:#102945;border:1px solid #315477;color:#f5faff}.ng-gate-facebook b{font-size:25px;font-weight:800;margin-right:14px;color:#fff;background:#1877f2;border-radius:50%;width:28px;height:28px;display:inline-grid;place-items:center}
  .ng-gate-google b{font-size:23px;font-weight:800;margin-right:12px;background:conic-gradient(#4285f4 0 25%,#34a853 0 50%,#fbbc05 0 75%,#ea4335 0);background-clip:text;color:transparent}
