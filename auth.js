@@ -113,10 +113,10 @@ function build(){
   }catch(err){toast(err.message||"Sign out failed. Please try again.");}
   finally{b.disabled=false;}
  },true);
- function syncAuthMenu(session){
+ function syncAuthMenu(session,keepWelcome=false){
   const user=session?.user||null, signed=!!user;
   const gate=document.querySelector("#ngSignedOutGate");
-  if(gate){gate.classList.toggle("open",!signed);gate.setAttribute("aria-hidden",signed?"true":"false");}
+  if(gate){const showWelcome=keepWelcome||!signed;gate.classList.toggle("open",showWelcome);gate.setAttribute("aria-hidden",showWelcome?"false":"true");}
   document.body.classList.toggle("ng-signed-out",!signed);
   const meta=user?.user_metadata||{};
   const email=user?.email||user?.phone||"";
@@ -138,11 +138,10 @@ function build(){
  }
  // Start in a safe logged-out presentation until Supabase confirms the session.
  syncAuthMenu(null);
- client.auth.onAuthStateChange((_event,session)=>{syncAuthMenu(session);});
+ client.auth.onAuthStateChange((_event,session)=>{syncAuthMenu(session,_event==="INITIAL_SESSION");});
  client.auth.getSession().then(({data,error})=>{
   if(error){syncAuthMenu(null);return;}
-  syncAuthMenu(data?.session||null);
-  if(data?.session)toast("NextGen AI account session restored.");
+  syncAuthMenu(data?.session||null,true);
  });
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
