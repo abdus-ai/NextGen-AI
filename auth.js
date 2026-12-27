@@ -11,7 +11,7 @@ function build(){
  const modal=el("div",{id:"ngAuthModal","aria-hidden":"true"});modal.innerHTML=`
  <div class="ng-auth-card" role="dialog" aria-modal="true" aria-labelledby="ngAuthTitle">
   <button class="ng-auth-close" type="button" aria-label="Close">×</button>
-  <div class="ng-auth-mark">NG</div><h2 id="ngAuthTitle">Welcome to NextGen AI</h2><p class="ng-auth-sub">Sign in or create your account</p>
+  <div class="ng-auth-mark"><img src="assets/file_00000000f74c8208b583151634baae96.png" alt="NextGen AI Sparkle logo"></div><h2 id="ngAuthTitle">Welcome to NextGen AI</h2><p class="ng-auth-sub">Sign in or create your account</p>
   <div class="ng-auth-social"><button type="button" data-oauth="google">Continue with Google</button><button type="button" data-oauth="facebook">Continue with Facebook</button></div>
   <div class="ng-auth-sep"><span>or continue with</span></div>
   <div class="ng-auth-tabs"><button type="button" data-mode="email" class="active">Email</button><button type="button" data-mode="phone">Mobile number</button></div>
