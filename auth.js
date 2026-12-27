@@ -6,7 +6,7 @@ const $=s=>document.querySelector(s);
 function toast(msg){const t=$("#toolToast");if(t){t.textContent=msg;t.classList.remove("hidden");}}
 function el(tag,attrs={},html=""){const n=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));n.innerHTML=html;return n;}
 function build(){
- if(!window.supabase?.createClient){toast("Login service could not load. Please refresh and try again.");return;}
+ if(!window.supabase?.createClient){toast("Sign-in service could not load. Please refresh and try again.");return;}
  client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  const modal=el("div",{id:"ngAuthModal","aria-hidden":"true"});modal.innerHTML=`
  <div class="ng-auth-card" role="dialog" aria-modal="true" aria-labelledby="ngAuthTitle">
@@ -28,7 +28,7 @@ function build(){
    <button type="button" class="ng-gate-primary" data-gate-google><span class="ng-gate-avatar">NG</span><span><strong>Continue with this account</strong><small>Sign in securely with Google</small></span></button>
    <button type="button" class="ng-gate-google" data-gate-google><b>G</b>Continue with Google</button>
    <button type="button" class="ng-gate-facebook" data-gate-facebook><b>f</b>Continue with Facebook</button>
-   <button type="button" class="ng-gate-other">Log in another way</button>
+   <button type="button" class="ng-gate-other">Sign in another way</button>
   </div>
  </section>`);
  document.body.append(gate);
@@ -71,7 +71,7 @@ function build(){
  const open=()=>{modal.classList.add("open");modal.setAttribute("aria-hidden","false");$("#ngAuthIdentity")?.focus();};
  const close=()=>{modal.classList.remove("open");modal.setAttribute("aria-hidden","true");};
  document.querySelectorAll("#accountMenu,#androidAccountMenu").forEach(menu=>{
-  if(!menu)return;const b=el("button",{type:"button","data-ng-auth-open":"1"},"<span>↪</span>Sign in / Create account");menu.insertBefore(b,menu.children[1]||null);
+  if(!menu)return;const b=el("button",{type:"button","data-ng-auth-open":"1"},"<span>↪</span>Sign in");menu.insertBefore(b,menu.children[1]||null);
  });
  document.addEventListener("click",e=>{
   if(e.target.closest("[data-ng-auth-open]")){e.preventDefault();e.stopImmediatePropagation();open();return;}
@@ -109,7 +109,7 @@ function build(){
    document.querySelector("#androidAccountMenu")?.classList.remove("open");
    document.querySelector("#androidDrawer")?.classList.remove("open");
    if(switching){open();toast("Choose another account to continue.");}
-   else toast("Signed out. Sign in / Create account is now available.");
+   else toast("Signed out. Sign in is now available.");
   }catch(err){toast(err.message||"Sign out failed. Please try again.");}
   finally{b.disabled=false;}
  },true);
