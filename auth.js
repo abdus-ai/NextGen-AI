@@ -69,8 +69,9 @@ function build(){
  gate.querySelector("[data-gate-facebook]")?.addEventListener("click",async()=>{try{clearDrawerBeforeOAuth();const {error}=await client.auth.signInWithOAuth({provider:"facebook",options:{redirectTo:location.origin+location.pathname,scopes:"email,public_profile"}});if(error)throw error;}catch(err){toast(err.message||"Facebook sign-in is not configured yet.");}});
  gate.querySelector(".ng-gate-other").addEventListener("click",()=>open());
 
- const open=()=>{modal.classList.add("open");modal.setAttribute("aria-hidden","false");$("#ngAuthIdentity")?.focus();};
- const close=()=>{modal.classList.remove("open");modal.setAttribute("aria-hidden","true");};
+ const open=()=>{try{sessionStorage.setItem("ng_auth_modal_open","1");}catch(e){}modal.classList.add("open");modal.setAttribute("aria-hidden","false");$("#ngAuthIdentity")?.focus();};
+ const close=()=>{try{sessionStorage.removeItem("ng_auth_modal_open");}catch(e){}modal.classList.remove("open");modal.setAttribute("aria-hidden","true");};
+ try{if(sessionStorage.getItem("ng_auth_modal_open")==="1")open();}catch(e){}
  document.querySelectorAll("#accountMenu,#androidAccountMenu").forEach(menu=>{
   if(!menu)return;const b=el("button",{type:"button","data-ng-auth-open":"1"},"<span>↪</span>Sign in");menu.insertBefore(b,menu.children[1]||null);
  });
