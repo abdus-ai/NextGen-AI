@@ -49,7 +49,7 @@ function build(){
  /* Match the ChatGPT mobile welcome-screen proportions at 2x screenshot scale. */
  @media(max-width:700px){
   #ngSignedOutGate{padding:18px 24px calc(20px + env(safe-area-inset-bottom))!important;}
-  #ngSignedOutGate .ng-gate-brand{gap:12px!important;margin:0 auto auto!important;padding-top:8px!important;}
+  #ngSignedOutGate .ng-gate-brand{gap:12px!important;margin:40vh auto auto!important;padding-top:8px!important;}
   #ngSignedOutGate .ng-gate-app-icon{width:61px!important;height:61px!important;max-width:61px!important;max-height:61px!important;}
   #ngSignedOutGate .ng-gate-wordmark{width:132px!important;max-width:78vw!important;height:auto!important;max-height:30px!important;}
   #ngSignedOutGate .ng-gate-actions{width:100%!important;gap:10px!important;margin-top:auto!important;}
