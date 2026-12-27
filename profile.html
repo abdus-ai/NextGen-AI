@@ -71,7 +71,7 @@ button{cursor:pointer}
   <a class="detail-row subscription" href="settings.html"><span class="detail-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 7v10M7 12h10"/></svg></span><span class="detail-label">Subscription</span><span class="detail-value">Go <span class="chevron">›</span></span></a>
   <a class="detail-row upgrade" href="settings.html"><span class="detail-icon"><svg viewBox="0 0 24 24"><path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7L12 2Z"/></svg></span><span class="detail-label">Upgrade to NextGen AI Plus</span><span class="chevron">›</span></a>
  </section>
- <button class="logout" id="logout"><svg viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M15 8l5 4-5 4m5-4H8"/></svg>Log out</button>
+ <button class="logout" id="logout"><svg viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M15 8l5 4-5 4m5-4H8"/></svg>Sign out</button>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -83,7 +83,7 @@ const savedName=localStorage.getItem("nextgen_display_name");
 if(savedName){nameEl.textContent=savedName;avatarEl.textContent=savedName.trim().split(/\\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();}
 document.getElementById("back").addEventListener("click",()=>location.href="settings.html");
 document.getElementById("edit").addEventListener("click",()=>{const value=prompt("Edit profile name",nameEl.textContent);if(value&&value.trim()){const clean=value.trim();localStorage.setItem("nextgen_display_name",clean);nameEl.textContent=clean;avatarEl.textContent=clean.split(/\\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();}});
-document.getElementById("logout").addEventListener("click",async()=>{const button=document.getElementById("logout");if(button.disabled)return;button.disabled=true;button.textContent="Logging out…";try{if(!ngAuthClient)throw new Error("Login service could not load. Please refresh and try again.");const {error}=await ngAuthClient.auth.signOut({scope:"local"});if(error)throw error;location.replace("./");}catch(error){button.disabled=false;button.textContent="Log out";alert(error.message||"Sign out failed. Please try again.");}});
+document.getElementById("logout").addEventListener("click",async()=>{const button=document.getElementById("logout");if(button.disabled)return;button.disabled=true;button.textContent="Signing out…";try{if(!ngAuthClient)throw new Error("Sign-in service could not load. Please refresh and try again.");const {error}=await ngAuthClient.auth.signOut({scope:"local"});if(error)throw error;location.replace("./");}catch(error){button.disabled=false;button.textContent="Sign out";alert(error.message||"Sign out failed. Please try again.");}});
 </script>
 </body>
 </html>
