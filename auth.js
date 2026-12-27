@@ -67,49 +67,7 @@ function build(){
  const startGoogle=async()=>{try{clearDrawerBeforeOAuth();const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}catch(err){toast(err.message||"Google sign-in failed.");}};
  gate.querySelectorAll("[data-gate-google]").forEach(b=>b.addEventListener("click",startGoogle));
  gate.querySelector("[data-gate-facebook]")?.addEventListener("click",async()=>{try{clearDrawerBeforeOAuth();const {error}=await client.auth.signInWithOAuth({provider:"facebook",options:{redirectTo:location.origin+location.pathname,scopes:"email,public_profile"}});if(error)throw error;}catch(err){toast(err.message||"Facebook sign-in is not configured yet.");}});
- const altPage=el("section",{id:"ngAltSignIn","aria-hidden":"true"},`
-  <button type="button" class="ng-alt-back" aria-label="Back">←</button>
-  <div class="ng-alt-content">
-   <img class="ng-alt-logo" src="assets/NextGenAI_transparent.png" alt="NextGen AI">
-   <h1>Log in or sign up</h1>
-   <p>Sign in to continue to NextGen AI.</p>
-   <label for="ngAltEmail">Email</label><input id="ngAltEmail" type="email" autocomplete="email" placeholder="Email address">
-   <button type="button" class="ng-alt-continue">Continue</button>
-   <div class="ng-alt-or"><span>OR</span></div>
-   <button type="button" class="ng-alt-google"><b>G</b>Continue with Google</button>
-   <button type="button" class="ng-alt-facebook"><b>f</b>Continue with Facebook</button>
-   <button type="button" class="ng-alt-phone">☎　Continue with phone</button>
-  </div>
-  <div class="ng-alt-legal"><a href="terms.html">Terms of Use</a> · <a href="privacy-policy.html">Privacy Policy</a></div>`);
- document.body.append(altPage);
- const altStyle=el("style",{},`
- #ngAltSignIn{position:fixed;inset:0;z-index:100001;background:#fff;color:#111;display:none;flex-direction:column;align-items:center;padding:calc(22px + env(safe-area-inset-top)) 24px calc(18px + env(safe-area-inset-bottom));font-family:inherit;overflow:auto}
- #ngAltSignIn.open{display:flex}
- .ng-alt-back{align-self:flex-start;width:52px;height:52px;border:0;border-radius:50%;background:#f5f5f5;color:#111;font-size:32px;line-height:1;cursor:pointer}
- .ng-alt-content{width:min(100%,520px);margin:auto 0;display:flex;flex-direction:column;align-items:stretch}
- .ng-alt-logo{display:block;width:74px;height:48px;object-fit:contain;align-self:center;margin-bottom:28px}
- .ng-alt-content h1{font-size:30px;line-height:1.2;text-align:center;margin:0 0 12px;font-weight:700;letter-spacing:-.7px}
- .ng-alt-content p{text-align:center;font-size:17px;line-height:1.45;margin:0 0 34px;color:#444}
- .ng-alt-content label{font-size:14px;margin:0 0 8px}
- .ng-alt-content input{height:58px;border:1px solid #b8b8b8;border-radius:9px;padding:0 16px;font:17px inherit;color:#111;background:#fff;outline:none}
- .ng-alt-content input:focus{border:2px solid #111}
- .ng-alt-content button:not(.ng-alt-back){height:58px;border-radius:32px;font:600 17px inherit;cursor:pointer}
- .ng-alt-continue{margin-top:18px;background:#111;color:#fff;border:0}
- .ng-alt-or{display:flex;align-items:center;gap:14px;color:#666;margin:22px 0}
- .ng-alt-or:before,.ng-alt-or:after{content:"";height:1px;background:#ddd;flex:1}
- .ng-alt-google,.ng-alt-facebook,.ng-alt-phone{background:#fff;border:1px solid #c8c8c8;color:#111;margin-bottom:12px}
- .ng-alt-google b{font-size:23px;margin-right:10px;background:conic-gradient(#4285f4 0 25%,#34a853 0 50%,#fbbc05 0 75%,#ea4335 0);background-clip:text;color:transparent}
- .ng-alt-facebook b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1877f2;color:#fff;margin-right:10px}
- .ng-alt-legal{font-size:13px;color:#444;margin-top:auto;padding-top:22px}
- .ng-alt-legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
- `);
- document.head.append(altStyle);
- gate.querySelector(".ng-gate-other").addEventListener("click",()=>{altPage.classList.add("open");altPage.setAttribute("aria-hidden","false");});
- altPage.querySelector(".ng-alt-back").addEventListener("click",()=>{altPage.classList.remove("open");altPage.setAttribute("aria-hidden","true");});
- altPage.querySelector(".ng-alt-continue").addEventListener("click",()=>{const v=altPage.querySelector("#ngAltEmail").value.trim();if(!v){altPage.querySelector("#ngAltEmail").focus();return;}altPage.classList.remove("open");open();mode="email";$("#ngAuthIdentity").value=v;$("#ngAuthIdentity").type="email";$("#ngAuthIdentityLabel").textContent="Email address";$("#ngAuthPasswordWrap").hidden=false;});
- altPage.querySelector(".ng-alt-google").addEventListener("click",startGoogle);
- altPage.querySelector(".ng-alt-facebook").addEventListener("click",()=>gate.querySelector("[data-gate-facebook]").click());
- altPage.querySelector(".ng-alt-phone").addEventListener("click",()=>{altPage.classList.remove("open");open();document.querySelector('[data-mode="phone"]')?.click();});
+ gate.querySelector(".ng-gate-other").addEventListener("click",()=>open());
 
  const open=()=>{modal.classList.add("open");modal.setAttribute("aria-hidden","false");$("#ngAuthIdentity")?.focus();};
  const close=()=>{modal.classList.remove("open");modal.setAttribute("aria-hidden","true");};
