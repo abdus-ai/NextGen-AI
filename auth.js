@@ -142,7 +142,7 @@ function build(){
  client.auth.getSession().then(({data,error})=>{
   if(error){syncAuthMenu(null);return;}
   syncAuthMenu(data?.session||null);
-  if(data?.session)toast("NextGen AI account session restored.");
+  // Session restoration is silent; do not cover the home screen with a toast.
  });
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
