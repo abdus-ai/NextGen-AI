@@ -63,9 +63,10 @@ function build(){
   #ngSignedOutGate .ng-gate-facebook b{width:24px!important;height:24px!important;flex:0 0 24px!important;font-size:20px!important;margin-right:8px!important;}
  }`);
  document.head.append(gateStyle);
- const startGoogle=async()=>{try{const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}catch(err){toast(err.message||"Google sign-in failed.");}};
+ const clearDrawerBeforeOAuth=()=>{try{sessionStorage.removeItem("nextgen_android_drawer_open");}catch(_){}document.querySelector("#androidDrawer")?.classList.remove("open");document.querySelector("#androidDrawerScrim")?.classList.remove("visible");document.querySelector(".android-home")?.classList.remove("drawer-open");document.body.classList.remove("android-drawer-open");};
+ const startGoogle=async()=>{try{clearDrawerBeforeOAuth();const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}catch(err){toast(err.message||"Google sign-in failed.");}};
  gate.querySelectorAll("[data-gate-google]").forEach(b=>b.addEventListener("click",startGoogle));
- gate.querySelector("[data-gate-facebook]")?.addEventListener("click",async()=>{try{const {error}=await client.auth.signInWithOAuth({provider:"facebook",options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}catch(err){toast(err.message||"Facebook sign-in is not configured yet.");}});
+ gate.querySelector("[data-gate-facebook]")?.addEventListener("click",async()=>{try{clearDrawerBeforeOAuth();const {error}=await client.auth.signInWithOAuth({provider:"facebook",options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}catch(err){toast(err.message||"Facebook sign-in is not configured yet.");}});
  gate.querySelector(".ng-gate-other").addEventListener("click",()=>open());
 
  const open=()=>{modal.classList.add("open");modal.setAttribute("aria-hidden","false");$("#ngAuthIdentity")?.focus();};
@@ -94,7 +95,7 @@ function build(){
   }catch(err){note.textContent=err.message||"Authentication failed. Check the provider setup and try again.";}
   finally{busy=false;btn.disabled=false;}
  });
- document.querySelectorAll("[data-oauth]").forEach(b=>b.addEventListener("click",async()=>{try{const {error}=await client.auth.signInWithOAuth({provider:b.dataset.oauth,options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}catch(e){$("#ngAuthNote").textContent=e.message;}}));
+ document.querySelectorAll("[data-oauth]").forEach(b=>b.addEventListener("click",async()=>{try{clearDrawerBeforeOAuth();const {error}=await client.auth.signInWithOAuth({provider:b.dataset.oauth,options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}catch(e){$("#ngAuthNote").textContent=e.message;}}));
  document.addEventListener("click",async e=>{
   const b=e.target.closest('[data-account-action="signout"],[data-android-account-action="signout"],[data-account-action="switch"],[data-android-account-action="switch"]');
   if(!b)return;
