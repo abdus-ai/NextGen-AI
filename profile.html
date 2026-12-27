@@ -73,13 +73,17 @@ button{cursor:pointer}
  </section>
  <button class="logout" id="logout"><svg viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M15 8l5 4-5 4m5-4H8"/></svg>Log out</button>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const nameEl=document.getElementById("name"),avatarEl=document.getElementById("avatar");
+const NG_SUPABASE_URL="https://vexntvbufnawtxszslsz.supabase.co";
+const NG_SUPABASE_KEY="sb_publishable_nQiYBS_fiNQ6XeOFHnYbHg_xi9AlznW";
+const ngAuthClient=window.supabase?.createClient(NG_SUPABASE_URL,NG_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const savedName=localStorage.getItem("nextgen_display_name");
 if(savedName){nameEl.textContent=savedName;avatarEl.textContent=savedName.trim().split(/\\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();}
 document.getElementById("back").addEventListener("click",()=>location.href="settings.html");
 document.getElementById("edit").addEventListener("click",()=>{const value=prompt("Edit profile name",nameEl.textContent);if(value&&value.trim()){const clean=value.trim();localStorage.setItem("nextgen_display_name",clean);nameEl.textContent=clean;avatarEl.textContent=clean.split(/\\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();}});
-document.getElementById("logout").addEventListener("click",()=>{location.href="./?auth=1";});
+document.getElementById("logout").addEventListener("click",async()=>{const button=document.getElementById("logout");if(button.disabled)return;button.disabled=true;button.textContent="Logging out…";try{if(!ngAuthClient)throw new Error("Login service could not load. Please refresh and try again.");const {error}=await ngAuthClient.auth.signOut({scope:"local"});if(error)throw error;location.replace("./?auth=1");}catch(error){button.disabled=false;button.textContent="Log out";alert(error.message||"Sign out failed. Please try again.");}});
 </script>
 </body>
 </html>
