@@ -66,7 +66,7 @@ function build(){
  const clearDrawerBeforeOAuth=()=>{try{sessionStorage.removeItem("nextgen_android_drawer_open");}catch(_){}document.querySelector("#androidDrawer")?.classList.remove("open");document.querySelector("#androidDrawerScrim")?.classList.remove("visible");document.querySelector(".android-home")?.classList.remove("drawer-open");document.body.classList.remove("android-drawer-open");};
  const startGoogle=async()=>{try{clearDrawerBeforeOAuth();const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}catch(err){toast(err.message||"Google sign-in failed.");}};
  gate.querySelectorAll("[data-gate-google]").forEach(b=>b.addEventListener("click",startGoogle));
- gate.querySelector("[data-gate-facebook]")?.addEventListener("click",async()=>{try{clearDrawerBeforeOAuth();const {error}=await client.auth.signInWithOAuth({provider:"facebook",options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}catch(err){toast(err.message||"Facebook sign-in is not configured yet.");}});
+ gate.querySelector("[data-gate-facebook]")?.addEventListener("click",async()=>{try{clearDrawerBeforeOAuth();const {error}=await client.auth.signInWithOAuth({provider:"facebook",options:{redirectTo:location.origin+location.pathname,scopes:"email,public_profile"}});if(error)throw error;}catch(err){toast(err.message||"Facebook sign-in is not configured yet.");}});
  gate.querySelector(".ng-gate-other").addEventListener("click",()=>open());
 
  const open=()=>{modal.classList.add("open");modal.setAttribute("aria-hidden","false");$("#ngAuthIdentity")?.focus();};
