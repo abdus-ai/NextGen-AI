@@ -988,6 +988,8 @@
   #ngSignedOutGate .ng-gate-brand{display:none!important}
   /* Desktop: hide the remaining round welcome icon as requested. */
   #ngSignedOutGate .ng-gate-app-icon{display:none!important;}
+  /* Hide the circular NG account badge beside the desktop sign-in option. */
+  #ngSignedOutGate .ng-gate-avatar{display:none!important;visibility:hidden!important;width:0!important;min-width:0!important;flex:0 0 0!important;margin:0!important;padding:0!important;}
   #ngSignedOutGate .ng-gate-wordmark{
     display:block!important;width:260px!important;max-width:50vw!important;height:auto!important;max-height:58px!important;object-fit:contain!important;
   }
