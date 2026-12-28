@@ -972,3 +972,78 @@
     overflow:hidden!important;
   }
 }
+
+/* Desktop authentication UI: external stylesheet fallback for blocked inline styles.
+   Scoped strictly to desktop widths; Android layout remains unchanged. */
+@media screen and (min-width:701px){
+  #ngSignedOutGate{
+    position:fixed!important;inset:0!important;z-index:99990!important;
+    display:none!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    padding:36px 28px 46px!important;overflow:hidden!important;
+    background:radial-gradient(ellipse at 50% 28%,#132e53 0%,#07182d 52%,#041020 100%)!important;
+    color:#f4f9ff!important;font-family:inherit!important;
+  }
+  #ngSignedOutGate.open{display:flex!important}
+  #ngSignedOutGate .ng-gate-brand{
+    position:absolute!important;top:24vh!important;left:0!important;width:100%!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    transform:none!important;margin:0!important;gap:16px!important;
+  }
+  #ngSignedOutGate .ng-gate-app-icon{
+    display:block!important;width:76px!important;height:76px!important;max-width:76px!important;max-height:76px!important;
+    object-fit:contain!important;border-radius:50%!important;
+  }
+  #ngSignedOutGate .ng-gate-wordmark{
+    display:block!important;width:260px!important;max-width:50vw!important;height:auto!important;max-height:58px!important;object-fit:contain!important;
+  }
+  #ngSignedOutGate .ng-gate-actions{
+    position:absolute!important;left:50%!important;bottom:7vh!important;transform:translateX(-50%)!important;
+    display:grid!important;width:min(100%,440px)!important;gap:10px!important;margin:0!important;
+  }
+  #ngSignedOutGate .ng-gate-actions button{
+    box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
+    min-height:48px!important;height:48px!important;border-radius:28px!important;
+    font-family:inherit!important;font-size:15px!important;line-height:1.2!important;font-weight:500!important;
+    white-space:nowrap!important;cursor:pointer!important;
+  }
+  #ngSignedOutGate .ng-gate-primary{
+    justify-content:flex-start!important;height:58px!important;min-height:58px!important;padding:8px 16px!important;gap:12px!important;
+    background:linear-gradient(110deg,#087eaa 0%,#2458d8 52%,#7134c7 100%)!important;color:#fff!important;
+    border:1px solid #65d9ff55!important;text-align:left!important;
+  }
+  #ngSignedOutGate .ng-gate-avatar{
+    display:grid!important;place-items:center!important;width:36px!important;height:36px!important;min-width:36px!important;
+    flex:0 0 36px!important;border-radius:50%!important;background:#16aa9d!important;color:#fff!important;font-size:14px!important;font-weight:700!important;
+  }
+  #ngSignedOutGate .ng-gate-primary strong{display:block!important;font-size:15px!important;line-height:1.1!important}
+  #ngSignedOutGate .ng-gate-primary small{display:block!important;font-size:12px!important;line-height:1.1!important;margin-top:3px!important;color:#c0cad8!important;font-weight:400!important}
+  #ngSignedOutGate .ng-gate-google,#ngSignedOutGate .ng-gate-facebook,#ngSignedOutGate .ng-gate-other{
+    background:#102945!important;border:1px solid #315477!important;color:#f5faff!important;
+  }
+  #ngSignedOutGate .ng-gate-google b{font-size:21px!important;margin-right:10px!important}
+  #ngSignedOutGate .ng-gate-facebook b{width:26px!important;height:26px!important;flex:0 0 26px!important;font-size:21px!important;margin-right:10px!important}
+  #ngAuthModal{
+    display:none!important;position:fixed!important;inset:0!important;z-index:100000!important;
+    align-items:center!important;justify-content:center!important;padding:18px!important;
+    background:#071326c9!important;backdrop-filter:blur(7px)!important;
+  }
+  #ngAuthModal.open{display:flex!important}
+  #ngAuthModal .ng-auth-card{
+    position:relative!important;width:min(100%,410px)!important;max-height:calc(100dvh - 36px)!important;overflow:auto!important;
+    border:1px solid #29445f!important;border-radius:22px!important;background:#0d1b30!important;color:#f4f8ff!important;
+    padding:28px!important;box-shadow:0 22px 80px #0008!important;
+  }
+  #ngAuthModal .ng-auth-mark{position:relative!important;left:50%!important;transform:translateX(-50%)!important;width:42px!important;height:42px!important;overflow:hidden!important}
+  #ngAuthModal .ng-auth-mark img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
+  #ngAuthModal .ng-auth-card h2{font-size:22px!important;margin:17px 0 5px!important;text-align:center!important}
+  #ngAuthModal .ng-auth-sub,#ngAuthModal .ng-auth-note{color:#9fb2c9!important;font-size:13px!important;line-height:1.5!important}
+  #ngAuthModal .ng-auth-social{display:grid!important;gap:9px!important;margin-top:20px!important}
+  #ngAuthModal .ng-auth-social button,#ngAuthModal .ng-auth-submit{height:44px!important;border-radius:11px!important;background:#f5f8ff!important;color:#101d31!important;font-weight:650!important}
+  #ngAuthModal .ng-auth-sep{display:flex!important;align-items:center!important;gap:10px!important;color:#8297b2!important;font-size:11px!important;margin:18px 0!important}
+  #ngAuthModal .ng-auth-tabs{display:grid!important;grid-template-columns:1fr 1fr!important;background:#142741!important;border-radius:10px!important;padding:3px!important;margin-bottom:15px!important}
+  #ngAuthModal .ng-auth-tabs button{background:transparent!important;color:#a9bdd4!important;border-radius:8px!important;padding:9px!important;font-size:13px!important}
+  #ngAuthModal .ng-auth-tabs button.active{background:#25466c!important;color:#fff!important}
+  #ngAuthModal .ng-auth-card label{display:block!important;font-size:12px!important;color:#b8c9dc!important;margin:12px 0 6px!important}
+  #ngAuthModal .ng-auth-card input{width:100%!important;height:44px!important;border:1px solid #314965!important;border-radius:10px!important;background:#081629!important;color:#fff!important;padding:0 12px!important}
+  #ngAuthModal .ng-auth-submit{width:100%!important;margin-top:18px!important;background:linear-gradient(100deg,#08cce5,#536bff 65%,#a94df4)!important;color:#fff!important}
+}
