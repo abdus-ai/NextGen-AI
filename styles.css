@@ -986,10 +986,8 @@
   #ngSignedOutGate.open{display:flex!important}
   /* Desktop: remove both oversized welcome logo images. */
   #ngSignedOutGate .ng-gate-brand{display:none!important}
-  #ngSignedOutGate .ng-gate-app-icon{
-    display:block!important;width:76px!important;height:76px!important;max-width:76px!important;max-height:76px!important;
-    object-fit:contain!important;border-radius:50%!important;
-  }
+  /* Desktop: hide the remaining round welcome icon as requested. */
+  #ngSignedOutGate .ng-gate-app-icon{display:none!important;}
   #ngSignedOutGate .ng-gate-wordmark{
     display:block!important;width:260px!important;max-width:50vw!important;height:auto!important;max-height:58px!important;object-fit:contain!important;
   }
