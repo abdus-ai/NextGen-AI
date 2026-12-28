@@ -984,11 +984,8 @@
     color:#f4f9ff!important;font-family:inherit!important;
   }
   #ngSignedOutGate.open{display:flex!important}
-  #ngSignedOutGate .ng-gate-brand{
-    position:absolute!important;top:24vh!important;left:0!important;width:100%!important;
-    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
-    transform:none!important;margin:0!important;gap:16px!important;
-  }
+  /* Desktop: remove both oversized welcome logo images. */
+  #ngSignedOutGate .ng-gate-brand{display:none!important}
   #ngSignedOutGate .ng-gate-app-icon{
     display:block!important;width:76px!important;height:76px!important;max-width:76px!important;max-height:76px!important;
     object-fit:contain!important;border-radius:50%!important;
