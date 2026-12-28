@@ -959,3 +959,16 @@
 .ng-auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#142741;border-radius:10px;padding:3px;margin-bottom:15px}.ng-auth-tabs button{background:transparent;color:#a9bdd4;border-radius:8px;padding:9px;font-size:13px}.ng-auth-tabs button.active{background:#25466c;color:#fff}
 .ng-auth-card label{display:block;font-size:12px;color:#b8c9dc;margin:12px 0 6px}.ng-auth-card input{width:100%;height:44px;border:1px solid #314965;border-radius:10px;background:#081629;color:#fff;padding:0 12px;outline:none}.ng-auth-card input:focus{border-color:#27c9e8}.ng-auth-submit{width:100%;margin-top:18px;background:linear-gradient(100deg,#08cce5,#536bff 65%,#a94df4);color:#fff}.ng-auth-submit:disabled{opacity:.6}.ng-auth-switch{text-align:center;color:#a5b8cf;font-size:12px}.ng-auth-switch button{background:transparent;color:#5fe1f2;font-weight:650}.ng-auth-note{min-height:18px;margin:12px 0 0}
 @media(max-width:700px){.ng-auth-card{padding:24px 20px;border-radius:20px}}
+
+/* Desktop-only: never render the standalone Android header/logo in the desktop shell. */
+@media screen and (min-width:701px){
+  html body > .android-top,
+  html body .android-top{
+    display:none!important;
+    visibility:hidden!important;
+    width:0!important;
+    height:0!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+}
