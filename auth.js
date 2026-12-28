@@ -34,10 +34,7 @@ function build(){
   </div>
  </section>`);
  document.body.append(gate);
- /* Desktop-only hard removal: do not render either welcome logo on desktop. */
- if(window.matchMedia("(min-width:701px)").matches){
-    gate.querySelectorAll(".ng-gate-brand,.ng-gate-app-icon,.ng-gate-wordmark").forEach(node=>node.remove());
-  }
+ /* Desktop welcome branding is intentionally restored; Android remains unchanged. */
  const gateStyle=el("style",{},`
  #ngSignedOutGate{position:fixed;inset:0;z-index:99990;background:radial-gradient(ellipse at 50% 28%,#132e53 0%,#07182d 52%,#041020 100%);color:#f4f9ff;display:none;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px 42px;font-family:inherit}
  #ngSignedOutGate.open{display:flex}
@@ -54,7 +51,9 @@ function build(){
   @media(min-width:701px){
    /* Desktop only: remove both oversized welcome logos and center the sign-in choices. */
    #ngSignedOutGate{padding:36px 28px!important;justify-content:center!important}
-   #ngSignedOutGate .ng-gate-brand{display:none!important}
+   #ngSignedOutGate .ng-gate-brand{display:flex!important;position:absolute!important;top:22vh!important;left:0!important;width:100%!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:14px!important;margin:0!important;transform:none!important}
+   #ngSignedOutGate .ng-gate-app-icon{display:block!important;width:76px!important;height:76px!important;max-width:76px!important;max-height:76px!important;object-fit:contain!important}
+   #ngSignedOutGate .ng-gate-wordmark{display:block!important;width:260px!important;max-width:50vw!important;height:auto!important;max-height:58px!important;object-fit:contain!important}
    #ngSignedOutGate .ng-gate-actions{
      position:relative!important;left:auto!important;bottom:auto!important;
      transform:none!important;width:min(100%,440px)!important;
