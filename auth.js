@@ -21,6 +21,7 @@ function build(){
   </form><p class="ng-auth-switch" id="ngAuthSwitch">New to NextGen AI? <button type="button" id="ngAuthCreate">Create account</button></p>
   <p class="ng-auth-note" id="ngAuthNote" role="status">Mobile OTP requires Phone Auth and an SMS provider to be enabled in Supabase.</p>
  </div>`;
+ if(window.matchMedia('(min-width:701px)').matches){modal.querySelector('.ng-auth-mark')?.remove();}
  document.body.append(modal);
  const gate=el("section",{id:"ngSignedOutGate","aria-hidden":"true"},`
   <div class="ng-gate-brand"><img class="ng-gate-app-icon" src="assets/file_00000000f74c8208b583151634baae96.png" alt="NextGen AI app icon"><img class="ng-gate-wordmark" src="assets/NextGenAI_transparent.png" alt="NextGen AI"></div>
