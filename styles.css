@@ -1044,3 +1044,6 @@
   #ngAuthModal .ng-auth-card input{width:100%!important;height:44px!important;border:1px solid #314965!important;border-radius:10px!important;background:#081629!important;color:#fff!important;padding:0 12px!important}
   #ngAuthModal .ng-auth-submit{width:100%!important;margin-top:18px!important;background:linear-gradient(100deg,#08cce5,#536bff 65%,#a94df4)!important;color:#fff!important}
 }
+
+/* Desktop: remove the round sparkle mark from the sign-in modal (not the Android UI). */
+@media screen and (min-width:701px){#ngAuthModal .ng-auth-mark{display:none!important;width:0!important;height:0!important;margin:0!important;}}
