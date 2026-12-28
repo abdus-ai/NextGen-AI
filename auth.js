@@ -32,6 +32,8 @@ function build(){
   </div>
  </section>`);
  document.body.append(gate);
+ /* Desktop-only hard removal: do not render either welcome logo on desktop. */
+ if(window.matchMedia("(min-width:701px)").matches){gate.querySelector(".ng-gate-brand")?.remove();}
  const gateStyle=el("style",{},`
  #ngSignedOutGate{position:fixed;inset:0;z-index:99990;background:radial-gradient(ellipse at 50% 28%,#132e53 0%,#07182d 52%,#041020 100%);color:#f4f9ff;display:none;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px 42px;font-family:inherit}
  #ngSignedOutGate.open{display:flex}
