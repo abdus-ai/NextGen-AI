@@ -8,7 +8,8 @@ function el(tag,attrs={},html=""){const n=document.createElement(tag);Object.ent
 function build(){
  if(!window.supabase?.createClient){toast("Sign-in service could not load. Please refresh and try again.");return;}
  client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
- const modal=el("div",{id:"ngAuthModal","aria-hidden":"true"});modal.innerHTML=`
+ const modal=el("div",{id:"ngAuthModal","aria-hidden":"true"});
+  modal.style.cssText="display:none;position:fixed;inset:0;z-index:100000;background:rgba(7,19,38,.79);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:18px;box-sizing:border-box;";modal.innerHTML=`
  <div class="ng-auth-card" role="dialog" aria-modal="true" aria-labelledby="ngAuthTitle">
   <button class="ng-auth-close" type="button" aria-label="Close">×</button>
   <div class="ng-auth-mark"><img src="assets/file_00000000f74c8208b583151634baae96.png" alt="NextGen AI Sparkle logo"></div><h2 id="ngAuthTitle">Welcome to NextGen AI</h2><p class="ng-auth-sub">Sign in or create your account</p>
