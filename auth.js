@@ -48,13 +48,15 @@ function build(){
  @media(min-width:701px){
   #ngSignedOutGate{padding:36px 28px 46px!important}
   #ngSignedOutGate .ng-gate-brand{
-    position:absolute!important;top:42vh!important;left:0!important;width:100%!important;
-    transform:translateY(-50%)!important;margin:0!important;gap:16px!important;
+    position:absolute!important;top:24vh!important;left:0!important;width:100%!important;
+    transform:none!important;margin:0!important;gap:16px!important;
   }
   #ngSignedOutGate .ng-gate-app-icon{width:76px!important;height:76px!important;max-width:76px!important;max-height:76px!important}
   #ngSignedOutGate .ng-gate-wordmark{width:260px!important;max-width:50vw!important;height:auto!important;max-height:58px!important}
   #ngSignedOutGate .ng-gate-actions{
-    width:min(100%,440px)!important;gap:10px!important;margin:0 0 2vh!important;
+    position:absolute!important;left:50%!important;bottom:7vh!important;
+    transform:translateX(-50%)!important;width:min(100%,440px)!important;
+    gap:10px!important;margin:0!important;
   }
   #ngSignedOutGate .ng-gate-actions button{
     box-sizing:border-box!important;min-height:52px!important;border-radius:28px!important;
