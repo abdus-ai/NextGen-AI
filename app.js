@@ -117,7 +117,7 @@ async function renderRecentDesktopChats(client){
    document.querySelectorAll(".history-actions").forEach(el=>{if(el!==menu){el.style.display="none";el.remove();}});
    if(menu.isConnected){menu.remove();return;}
    const rect=more.getBoundingClientRect();
-   menu.style.left=Math.max(8,Math.min(window.innerWidth-248,rect.right-240))+"px";
+   menu.style.left=Math.max(8,Math.min(window.innerWidth-248,rect.right-16))+"px";
    menu.style.top=Math.max(8,Math.min(window.innerHeight-390,rect.top-8))+"px";
    document.body.append(menu);menu.classList.remove("hidden");menu.style.display="flex";
    const closeOutside=ev=>{if(!menu.isConnected){document.removeEventListener("pointerdown",closeOutside,true);return;}if(menu.contains(ev.target)||more.contains(ev.target))return;menu.remove();document.removeEventListener("pointerdown",closeOutside,true);};
