@@ -58,6 +58,49 @@ function appendDesktopMessage(role,text){
  }
  host.append(node);host.scrollTop=host.scrollHeight;return node;
 }
+async function openAndroidConversation(client,id,title){
+ if(androidChatBusy)return;
+ androidConversationId=id;androidHistory=[];
+ try{localStorage.setItem("nextgen_android_conversation_id",id);}catch(_){}
+ const list=ensureAndroidMessageList();list.replaceChildren();
+ await loadAndroidConversation(client);
+ toggleAndroidDrawer(false);
+}
+async function renderAndroidRecentChats(client,user,rows){
+ const host=$(".android-drawer-recents");if(!host)return;
+ host.replaceChildren();
+ const heading=document.createElement("div");heading.className="android-drawer-label";heading.textContent="Recent";host.append(heading);
+ if(!rows.length){const empty=document.createElement("div");empty.textContent="No chats yet";empty.style.cssText="padding:10px 12px;color:#888;font-size:13px";host.append(empty);return;}
+ let archived=false;
+ for(const row of rows){
+  if(row.archived_at&&!archived){const h=document.createElement("div");h.className="android-drawer-label";h.textContent="Archived";host.append(h);archived=true;}
+  const line=document.createElement("div");line.style.cssText="display:flex;align-items:center;gap:4px;width:100%;";
+  const open=document.createElement("button");open.type="button";open.textContent=(row.is_pinned?"📌 ":"")+(row.title||"New chat");open.style.cssText="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;background:transparent;padding:10px 8px;color:inherit;font-size:13px;";
+  open.addEventListener("click",()=>openAndroidConversation(client,row.id,row.title||"New chat"));
+  const more=document.createElement("button");more.type="button";more.textContent="⋮";more.setAttribute("aria-label","Chat options");more.style.cssText="width:34px;height:34px;background:transparent;border-radius:8px;font-size:21px;color:inherit;";
+  more.addEventListener("click",async e=>{
+   e.stopPropagation();
+   const action=prompt("Chat options: type Pin, Rename, Archive, or Delete", "Pin");
+   if(!action)return;
+   const choice=action.trim().toLowerCase();
+   if(choice==="pin"){
+    const {error}=await client.from("ai_chat_conversations").update({is_pinned:!row.is_pinned}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not update pin.");return;}
+   }else if(choice==="rename"){
+    const next=prompt("Rename this chat",row.title||"New chat");if(!next?.trim())return;
+    const {error}=await client.from("ai_chat_conversations").update({title:next.trim().slice(0,120)}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not rename chat.");return;}
+   }else if(choice==="archive"||choice==="unarchive"){
+    const {error}=await client.from("ai_chat_conversations").update({archived_at:row.archived_at?null:new Date().toISOString()}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not update archive.");return;}
+   }else if(choice==="delete"){
+    if(!confirm("Permanently delete this chat and all its messages?"))return;
+    const {error:me}=await client.from("ai_chat_messages").delete().eq("conversation_id",row.id).eq("owner_id",user.id);
+    if(me){alert("Could not delete messages.");return;}
+    const {error:ce}=await client.from("ai_chat_conversations").delete().eq("id",row.id).eq("owner_id",user.id);if(ce){alert("Could not delete chat.");return;}
+   }else{alert("Choose Pin, Rename, Archive, or Delete.");return;}
+   await renderRecentDesktopChats(client);
+  });
+  line.append(open,more);host.append(line);
+ }
+}
 async function renderRecentDesktopChats(client){
  const list=$("#history");if(!list||!client)return;
  const {data:authData}=await client.auth.getUser();
@@ -66,6 +109,7 @@ async function renderRecentDesktopChats(client){
   .select("id,title,updated_at,is_pinned,archived_at,is_locked,project_id").eq("owner_id",user.id)
   .order("is_pinned",{ascending:false}).order("updated_at",{ascending:false}).limit(50);
  if(error){console.warn("Could not load recent chats",error);return;}
+ renderAndroidRecentChats(client,user,rows||[]);
  list.replaceChildren();
  rows?.sort((a,b)=>Number(!!a.archived_at)-Number(!!b.archived_at));
  if(!rows?.length){
