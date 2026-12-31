@@ -128,6 +128,10 @@ Deno.serve(async (req: Request) => {
     }
 
     const chatMessages = messages as ChatMessage[];
+    const conversationId = typeof body.conversationId === "string" ? body.conversationId : null;
+    if (conversationId && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(conversationId)) {
+      return json({ error: "Invalid conversationId" }, 400);
+    }
     const failures: string[] = [];
     for (const provider of available) {
       try {
@@ -136,12 +140,47 @@ Deno.serve(async (req: Request) => {
           : provider.id === "gemini"
           ? await callGemini(provider.key!, provider.model!, chatMessages)
           : await callOpenAICompatible(provider.base, provider.key!, provider.model!, chatMessages);
+        let savedConversationId = conversationId;
+        if (savedConversationId) {
+          const { data: ownedConversation, error: conversationReadError } = await supabase
+            .from("ai_chat_conversations")
+            .select("id")
+            .eq("id", savedConversationId)
+            .eq("owner_id", authData.user.id)
+            .maybeSingle();
+          if (conversationReadError) throw new Error("Conversation memory lookup failed: " + conversationReadError.message);
+          if (!ownedConversation) savedConversationId = null;
+        }
+        if (!savedConversationId) {
+          const firstUserMessage = [...chatMessages].reverse().find(m => m.role === "user")?.content ?? "New chat";
+          const { data: createdConversation, error: createConversationError } = await supabase
+            .from("ai_chat_conversations")
+            .insert({ owner_id: authData.user.id, title: firstUserMessage.slice(0, 80) })
+            .select("id")
+            .single();
+          if (createConversationError) throw new Error("Conversation memory create failed: " + createConversationError.message);
+          savedConversationId = createdConversation.id;
+        }
+        const latestUserMessage = [...chatMessages].reverse().find(m => m.role === "user");
+        if (latestUserMessage) {
+          const { error: saveUserError } = await supabase.from("ai_chat_messages").insert({
+            conversation_id: savedConversationId, owner_id: authData.user.id, role: "user", content: latestUserMessage.content
+          });
+          if (saveUserError) throw new Error("Conversation memory user save failed: " + saveUserError.message);
+        }
+        const { error: saveAssistantError } = await supabase.from("ai_chat_messages").insert({
+          conversation_id: savedConversationId, owner_id: authData.user.id, role: "assistant",
+          content: answer, provider: provider.id, model: provider.model
+        });
+        if (saveAssistantError) throw new Error("Conversation memory assistant save failed: " + saveAssistantError.message);
+        await supabase.from("ai_chat_conversations").update({ updated_at: new Date().toISOString() })
+          .eq("id", savedConversationId).eq("owner_id", authData.user.id);
         return json({
           answer,
           provider: provider.id,
           model: provider.model,
           fallbackUsed: failures.length > 0,
-          userId: authData.user.id,
+          conversationId: savedConversationId,
         });
       } catch (providerError) {
         failures.push(provider.id + ": " + (providerError instanceof Error ? providerError.message : "Provider request failed"));
