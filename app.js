@@ -196,7 +196,7 @@ $("#form2")?.addEventListener("submit",e=>{e.preventDefault();sendDesktopMessage
 window.addEventListener("nextgen-supabase-ready",initDesktopRecentChats);
 initDesktopRecentChats();const conversationPrompt=$("#prompt2"),conversationForm=$("#form2");function syncConversationSend(){if(conversationForm&&conversationPrompt)conversationForm.classList.toggle("has-message",!!conversationPrompt.value.trim())}conversationPrompt?.addEventListener("input",syncConversationSend);syncConversationSend();/* Android chat: use the authenticated NextGen AI backend and persist conversations. */
 const androidForm=$("#androidForm"),androidPrompt=$("#androidPrompt"),androidHomeView=$(".android-home");
-let androidMessageList=null,androidChatBusy=false,androidConversationId=null,androidHistory=[];
+let androidMessageList=null,androidChatBusy=false,androidConversationId=null,androidHistory=[],androidThinkEnabled=false;
 try{androidConversationId=localStorage.getItem("nextgen_android_conversation_id");}catch(_){}
 function ensureAndroidMessageList(){
  if(androidMessageList?.isConnected)return androidMessageList;
@@ -243,7 +243,7 @@ async function sendAndroidMessage(){
  try{
   const {data,error}=await client.functions.invoke("nextgen-ai-chat",{body:{
    provider:"auto",conversationId:androidConversationId,
-   messages:[{role:"system",content:"You are NextGen AI, a highly capable, accurate, helpful multilingual assistant. Maintain continuity with the conversation history, respond accurately in the user language, and do not claim capabilities or facts you cannot verify."},...androidHistory.slice(-28)]
+   messages:[{role:"system",content:"You are NextGen AI, a highly capable, accurate, helpful multilingual assistant. Maintain continuity with the conversation history, respond accurately in the user language, and do not claim capabilities or facts you cannot verify."+(androidThinkEnabled?" Use a deliberate reasoning approach: carefully analyze the problem, check assumptions, and provide a well-structured, accurate answer. Do not reveal hidden chain-of-thought; give a concise explanation of the conclusion.":"")},...androidHistory.slice(-28)]
   }});
   if(error)throw error;
   if(!data?.answer)throw new Error(data?.error||"The AI service returned no answer.");
@@ -267,6 +267,32 @@ function updateAndroidSendButton(){
  const svg=androidSend.querySelector("svg");
  if(svg)svg.innerHTML=hasText?'<path d="M12 5v14M5 12l7-7 7 7"/>':'<path d="M4 10v4m4-8v12m4-16v20m4-14v8m4-5v2"/>';
 }
+const androidThinkButton=$("#androidThink"),androidMicButton=$("#androidMic");
+androidThinkButton?.addEventListener("click",()=>{
+ androidThinkEnabled=!androidThinkEnabled;
+ androidThinkButton.setAttribute("aria-pressed",String(androidThinkEnabled));
+ androidThinkButton.style.color=androidThinkEnabled?"#315fe8":"";
+ androidThinkButton.style.fontWeight=androidThinkEnabled?"700":"500";
+});
+let androidRecognition=null;
+androidMicButton?.addEventListener("click",()=>{
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){alert("Voice input is not supported in this browser. Please use Chrome on Android.");return;}
+ if(androidRecognition){androidRecognition.stop();androidRecognition=null;androidMicButton.removeAttribute("aria-pressed");return;}
+ androidRecognition=new SpeechRecognition();
+ androidRecognition.lang=navigator.language||"en-IN";
+ androidRecognition.interimResults=true;androidRecognition.continuous=false;
+ androidMicButton.setAttribute("aria-pressed","true");
+ androidRecognition.onresult=event=>{
+  let transcript="";
+  for(let i=event.resultIndex;i<event.results.length;i++)transcript+=event.results[i][0].transcript;
+  if(androidPrompt)androidPrompt.value=transcript;
+  updateAndroidSendButton();
+ };
+ androidRecognition.onerror=()=>{androidMicButton.removeAttribute("aria-pressed");androidRecognition=null;};
+ androidRecognition.onend=()=>{androidMicButton.removeAttribute("aria-pressed");androidRecognition=null;androidPrompt?.focus();};
+ try{androidRecognition.start();}catch(_){androidMicButton.removeAttribute("aria-pressed");androidRecognition=null;}
+});
 androidPrompt?.addEventListener("input",updateAndroidSendButton);
 updateAndroidSendButton();
 androidPrompt?.addEventListener("keydown",e=>{
