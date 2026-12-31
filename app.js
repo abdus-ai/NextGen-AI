@@ -406,7 +406,9 @@ $("#androidMore")?.addEventListener("click",e=>{
   toolsMenu.style.bottom="auto";toolsMenu.style.zIndex="99999";
  }
 });
-$("#androidNewChat")?.addEventListener("click",()=>toggleAndroidDrawer(false));
+function resetAndroidChat(){androidConversationId=null;androidHistory=[];androidChatBusy=false;try{localStorage.removeItem("nextgen_android_conversation_id");}catch(_){}ensureAndroidMessageList().replaceChildren();androidPrompt&&(androidPrompt.value="");updateAndroidSendButton();setChatTitle("New chat");toggleAndroidDrawer(false);androidPrompt?.focus();}
+$("#androidNewChat")?.addEventListener("click",resetAndroidChat);
+$("#androidCompose")?.addEventListener("click",resetAndroidChat);
 $("#androidProfile")?.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();window.location.href="settings.html";});
 $("#androidAccountMenu")?.addEventListener("click",e=>{const b=e.target.closest("[data-android-account-action]");if(!b)return;const action=b.dataset.androidAccountAction;if(action==="signout"){return;}if(action==="settings"){window.location.href="settings.html";return;}if(action==="account"){return;}const messages={upgrade:"Upgrade plan page is not connected yet.",personalization:"Personalization settings are not connected yet.",profile:"Profile page is not connected yet.",help:"Help center is not connected yet."};const toast=$("#toolToast");if(toast){toast.textContent=messages[action]||"This option is not connected yet.";toast.classList.remove("hidden");}$("#androidAccountMenu")?.classList.remove("open");toggleAndroidDrawer(false);});
 
