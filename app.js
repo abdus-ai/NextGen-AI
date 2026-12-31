@@ -71,11 +71,45 @@ async function renderRecentDesktopChats(client){
   const empty=document.createElement("div");empty.className="history-empty";empty.textContent="No chats yet";list.append(empty);return;
  }
  for(const row of rows){
+  const wrap=document.createElement("div");wrap.className="history-row";
   const button=document.createElement("button");
   button.type="button";button.className="history-item";button.textContent=row.title||"New chat";
   button.dataset.conversationId=row.id;button.title=button.textContent;
   button.addEventListener("click",()=>openDesktopConversation(client,row.id,row.title||"New chat"));
-  list.append(button);
+  const more=document.createElement("button");more.type="button";more.className="history-more";
+  more.textContent="•••";more.title="Chat options";more.setAttribute("aria-label","Chat options");
+  const menu=document.createElement("div");menu.className="history-actions hidden";
+  const rename=document.createElement("button");rename.type="button";rename.textContent="Rename";
+  rename.addEventListener("click",async()=>{
+   menu.classList.add("hidden");
+   const next=prompt("Rename this chat",row.title||"New chat");if(!next?.trim())return;
+   const title=next.trim().slice(0,120);
+   const {error}=await client.from("ai_chat_conversations").update({title}).eq("id",row.id).eq("owner_id",user.id);
+   if(error){console.warn("Rename chat failed",error);alert("Could not rename this chat.");return;}
+   if(desktopConversationId===row.id)setChatTitle(title);
+   await renderRecentDesktopChats(client);
+  });
+  const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="Delete";
+  del.addEventListener("click",async()=>{
+   menu.classList.add("hidden");
+   if(!confirm("Permanently delete this chat and all its messages?"))return;
+   const {error:messageError}=await client.from("ai_chat_messages").delete().eq("conversation_id",row.id).eq("owner_id",user.id);
+   const {error:chatError}=messageError?{error:messageError}:await client.from("ai_chat_conversations").delete().eq("id",row.id).eq("owner_id",user.id);
+   if(chatError){console.warn("Delete chat failed",chatError);alert("Could not delete this chat.");return;}
+   if(desktopConversationId===row.id){
+    desktopConversationId=null;desktopChatHistory.length=0;desktopHistoryLoaded=true;
+    try{localStorage.removeItem("nextgen_desktop_conversation_id");}catch(_){}
+    $("#messages")?.replaceChildren();$("#conversation")?.classList.add("hidden");$("#home")?.classList.remove("hidden");setChatTitle("New chat");
+   }
+   await renderRecentDesktopChats(client);
+  });
+  menu.append(rename,del);
+  more.addEventListener("click",e=>{
+   e.stopPropagation();
+   document.querySelectorAll(".history-actions").forEach(el=>{if(el!==menu)el.classList.add("hidden");});
+   menu.classList.toggle("hidden");
+  });
+  wrap.append(button,more,menu);list.append(wrap);
  }
 }
 async function openDesktopConversation(client,id,title){
