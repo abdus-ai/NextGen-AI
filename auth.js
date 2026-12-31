@@ -174,6 +174,7 @@ function build(){
  client.auth.getSession().then(({data,error})=>{
   if(error){syncAuthMenu(null);return;}
   syncAuthMenu(data?.session||null);
+  window.dispatchEvent(new Event("nextgen-supabase-ready"));
   // Session restoration is silent; do not cover the home screen with a toast.
  });
 }
