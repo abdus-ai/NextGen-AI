@@ -82,36 +82,28 @@ async function renderRecentDesktopChats(client){
   const more=document.createElement("button");more.type="button";more.className="history-more";
   more.style.cssText="display:flex!important;flex:0 0 30px!important;align-items:center;justify-content:center;width:30px;height:28px;margin-left:auto;border-radius:7px;background:transparent;color:var(--fg);font-size:12px;letter-spacing:1px;";more.textContent="•••";more.title="Chat options";more.setAttribute("aria-label","Chat options");
   const menu=document.createElement("div");menu.className="history-actions hidden";
-  const rename=document.createElement("button");rename.type="button";rename.textContent="Rename";rename.style.setProperty("font-size","11px","important");rename.style.setProperty("height","28px","important");rename.style.setProperty("padding","0 9px","important");
-  rename.addEventListener("click",async()=>{
-   menu.classList.add("hidden");
-   const next=prompt("Rename this chat",row.title||"New chat");if(!next?.trim())return;
-   const title=next.trim().slice(0,120);
-   const {error}=await client.from("ai_chat_conversations").update({title}).eq("id",row.id).eq("owner_id",user.id);
-   if(error){console.warn("Rename chat failed",error);alert("Could not rename this chat.");return;}
-   if(desktopConversationId===row.id)setChatTitle(title);
-   await renderRecentDesktopChats(client);
-  });
-  const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="Delete";del.style.setProperty("font-size","11px","important");del.style.setProperty("height","28px","important");del.style.setProperty("padding","0 9px","important");
-  del.addEventListener("click",async()=>{
-   menu.classList.add("hidden");
-   if(!confirm("Permanently delete this chat and all its messages?"))return;
-   const {error:messageError}=await client.from("ai_chat_messages").delete().eq("conversation_id",row.id).eq("owner_id",user.id);
-   const {error:chatError}=messageError?{error:messageError}:await client.from("ai_chat_conversations").delete().eq("id",row.id).eq("owner_id",user.id);
-   if(chatError){console.warn("Delete chat failed",chatError);alert("Could not delete this chat.");return;}
-   if(desktopConversationId===row.id){
-    desktopConversationId=null;desktopChatHistory.length=0;desktopHistoryLoaded=true;
-    try{localStorage.removeItem("nextgen_desktop_conversation_id");}catch(_){}
-    $("#messages")?.replaceChildren();$("#conversation")?.classList.add("hidden");$("#home")?.classList.remove("hidden");setChatTitle("New chat");
-   }
-   await renderRecentDesktopChats(client);
-  });
-  const makeAction=(label,handler,danger=false)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.style.setProperty("font-size","11px","important");b.style.setProperty("height","28px","important");b.style.setProperty("padding","0 9px","important");if(danger)b.className="danger";b.addEventListener("click",async()=>{menu.classList.add("hidden");await handler();});menu.append(b);};
-  const pin=document.createElement("button");pin.type="button";pin.textContent=row.is_pinned?"Unpin":"Pin";pin.style.setProperty("font-size","11px","important");pin.style.setProperty("height","28px","important");pin.addEventListener("click",async()=>{menu.classList.add("hidden");const {error}=await client.from("ai_chat_conversations").update({is_pinned:!row.is_pinned}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not update pin.");return;}await renderRecentDesktopChats(client);});menu.append(pin);
-  makeAction(row.project_id?"Move to project":"Add to project",async()=>{const {data:projects,error}=await client.from("ai_chat_projects").select("id,name").eq("owner_id",user.id).order("name");if(error){alert("Could not load projects.");return;}const name=prompt("Enter an existing project name or a new project name.",(projects||[]).map(p=>p.name).join(", "));if(!name?.trim())return;const projectName=name.trim().slice(0,80);let project=(projects||[]).find(p=>p.name.toLowerCase()===projectName.toLowerCase());if(!project){const {data,error:createError}=await client.from("ai_chat_projects").insert({owner_id:user.id,name:projectName}).select("id").single();if(createError){alert("Could not create project.");return;}project={id:data.id};}const {error:moveError}=await client.from("ai_chat_conversations").update({project_id:project.id,archived_at:null}).eq("id",row.id).eq("owner_id",user.id);if(moveError){alert("Could not add chat to project.");return;}await renderRecentDesktopChats(client);});
-  makeAction(row.archived_at?"Unarchive":"Archive",async()=>{const {error}=await client.from("ai_chat_conversations").update({archived_at:row.archived_at?null:new Date().toISOString()}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not update archive.");return;}await renderRecentDesktopChats(client);});
-  makeAction(row.is_locked?"Unlock chat":"Lock chat",async()=>{const {error}=await client.from("ai_chat_conversations").update({is_locked:!row.is_locked}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not update chat lock.");return;}await renderRecentDesktopChats(client);});
-  menu.append(del);
+  const iconPaths={
+   pin:'<path d="m16 3 5 5-6 6-4-1-5 5-3-3 5-5-1-4 6-6Z"/><path d="m14 10 4 4"/>',
+   rename:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/>',
+   project:'<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v2"/><path d="M3 7v12a2 2 0 0 0 2 2h8"/><path d="M19 15v6m-3-3h6"/>',
+   archive:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9m-9 4h4"/>',
+   lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>',
+   delete:'<path d="M3 6h18m-2 0-1 14H6L5 6m4 0V4h6v2m-5 4v7m4-7v7"/>',
+   chevron:'<path d="m9 18 6-6-6-6"/>'
+  };
+  const addMenuButton=(label,kind,handler,danger=false,arrow=false)=>{
+   const b=document.createElement("button");b.type="button";b.className=danger?"danger":"";
+   const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("width","18");svg.setAttribute("height","18");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","1.8");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");svg.setAttribute("aria-hidden","true");svg.innerHTML=iconPaths[kind];
+   const text=document.createElement("span");text.textContent=label;b.append(svg,text);
+   if(arrow){const ar=document.createElementNS("http://www.w3.org/2000/svg","svg");ar.setAttribute("viewBox","0 0 24 24");ar.setAttribute("width","16");ar.setAttribute("height","16");ar.setAttribute("fill","none");ar.setAttribute("stroke","currentColor");ar.setAttribute("stroke-width","2");ar.innerHTML=iconPaths.chevron;b.append(ar);}
+   b.addEventListener("click",async()=>{menu.classList.add("hidden");await handler();});menu.append(b);return b;
+  };
+  addMenuButton(row.is_pinned?"Unpin":"Pin","pin",async()=>{const {error}=await client.from("ai_chat_conversations").update({is_pinned:!row.is_pinned}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not update pin.");return;}await renderRecentDesktopChats(client);});
+  addMenuButton("Rename","rename",async()=>{const next=prompt("Rename this chat",row.title||"New chat");if(!next?.trim())return;const title=next.trim().slice(0,120);const {error}=await client.from("ai_chat_conversations").update({title}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not rename this chat.");return;}if(desktopConversationId===row.id)setChatTitle(title);await renderRecentDesktopChats(client);});
+  addMenuButton(row.project_id?"Move to project":"Add to project","project",async()=>{const {data:projects,error}=await client.from("ai_chat_projects").select("id,name").eq("owner_id",user.id).order("name");if(error){alert("Could not load projects.");return;}const name=prompt("Enter an existing project name or a new project name.",(projects||[]).map(p=>p.name).join(", "));if(!name?.trim())return;const projectName=name.trim().slice(0,80);let project=(projects||[]).find(p=>p.name.toLowerCase()===projectName.toLowerCase());if(!project){const {data,error:createError}=await client.from("ai_chat_projects").insert({owner_id:user.id,name:projectName}).select("id").single();if(createError){alert("Could not create project.");return;}project={id:data.id};}const {error:moveError}=await client.from("ai_chat_conversations").update({project_id:project.id,archived_at:null}).eq("id",row.id).eq("owner_id",user.id);if(moveError){alert("Could not add chat to project.");return;}await renderRecentDesktopChats(client);},false,true);
+  addMenuButton(row.archived_at?"Unarchive":"Archive","archive",async()=>{const {error}=await client.from("ai_chat_conversations").update({archived_at:row.archived_at?null:new Date().toISOString()}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not update archive.");return;}await renderRecentDesktopChats(client);});
+  addMenuButton(row.is_locked?"Unlock chat":"Lock chat","lock",async()=>{const {error}=await client.from("ai_chat_conversations").update({is_locked:!row.is_locked}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not update chat lock.");return;}await renderRecentDesktopChats(client);});
+  addMenuButton("Delete","delete",async()=>{if(!confirm("Permanently delete this chat and all its messages?"))return;const {error:messageError}=await client.from("ai_chat_messages").delete().eq("conversation_id",row.id).eq("owner_id",user.id);const {error:chatError}=messageError?{error:messageError}:await client.from("ai_chat_conversations").delete().eq("id",row.id).eq("owner_id",user.id);if(chatError){alert("Could not delete this chat.");return;}if(desktopConversationId===row.id){desktopConversationId=null;desktopChatHistory.length=0;desktopHistoryLoaded=true;try{localStorage.removeItem("nextgen_desktop_conversation_id");}catch(_){}$("#messages")?.replaceChildren();$("#conversation")?.classList.add("hidden");$("#home")?.classList.remove("hidden");setChatTitle("New chat");}await renderRecentDesktopChats(client);},true);
   more.addEventListener("click",e=>{
    e.stopPropagation();
    document.querySelectorAll(".history-actions").forEach(el=>{if(el!==menu)el.classList.add("hidden");});
