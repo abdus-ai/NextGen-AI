@@ -8,7 +8,7 @@ const corsHeaders = {
 };
 
 type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
-type Provider = "openai" | "anthropic" | "gemini" | "qwen" | "deepseek";
+type Provider = "cloudflare" | "openai" | "anthropic" | "gemini" | "qwen" | "deepseek";
 
 function json(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -18,7 +18,17 @@ function json(data: unknown, status = 200) {
 }
 
 function configuredProviders() {
+  const cloudflareAccountId = Deno.env.get("CLOUDFLARE_ACCOUNT_ID");
+  const cloudflareToken = Deno.env.get("CLOUDFLARE_API_TOKEN");
   return [
+    {
+      id: "cloudflare" as const,
+      key: cloudflareAccountId && cloudflareToken ? cloudflareToken : undefined,
+      model: Deno.env.get("CLOUDFLARE_MODEL") ?? "@cf/zai-org/glm-4.7-flash",
+      base: cloudflareAccountId
+        ? `https://api.cloudflare.com/client/v4/accounts/${cloudflareAccountId}/ai/v1`
+        : "",
+    },
     { id: "openai" as const, key: Deno.env.get("OPENAI_API_KEY"), model: Deno.env.get("OPENAI_MODEL"), base: "https://api.openai.com/v1" },
     { id: "anthropic" as const, key: Deno.env.get("ANTHROPIC_API_KEY"), model: Deno.env.get("ANTHROPIC_MODEL"), base: "https://api.anthropic.com/v1" },
     { id: "gemini" as const, key: Deno.env.get("GEMINI_API_KEY"), model: Deno.env.get("GEMINI_MODEL"), base: "https://generativelanguage.googleapis.com/v1beta" },
@@ -113,7 +123,7 @@ Deno.serve(async (req: Request) => {
       return json({
         error: "No AI provider is configured yet. Add a provider API key and model name as Supabase Edge Function secrets.",
         code: "PROVIDER_NOT_CONFIGURED",
-        supportedProviders: ["openai", "anthropic", "gemini", "qwen", "deepseek"],
+        supportedProviders: ["cloudflare", "openai", "anthropic", "gemini", "qwen", "deepseek"],
       }, 503);
     }
 
