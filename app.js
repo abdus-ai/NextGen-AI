@@ -75,11 +75,11 @@ async function renderRecentDesktopChats(client){
   const button=document.createElement("button");
   button.type="button";button.className="history-item";button.style.cssText="display:block;flex:1 1 auto;width:0;min-width:0;";button.textContent=row.title||"New chat";
   button.dataset.conversationId=row.id;button.title=button.textContent;
-  button.addEventListener("click",()=>openDesktopConversation(client,row.id,row.title||"New chat"));
+  button.addEventListener("click",()=>openDesktopConversation(client,row.id,row.title||"New chat",!!row.is_locked));
   const more=document.createElement("button");more.type="button";more.className="history-more";
   more.style.cssText="display:flex!important;flex:0 0 30px!important;align-items:center;justify-content:center;width:30px;height:28px;margin-left:auto;border-radius:7px;background:transparent;color:var(--fg);font-size:12px;letter-spacing:1px;";more.textContent="•••";more.title="Chat options";more.setAttribute("aria-label","Chat options");
   const menu=document.createElement("div");menu.className="history-actions hidden";
-  const rename=document.createElement("button");rename.type="button";rename.textContent="Rename";rename.style.setProperty("font-size","9px","important");rename.style.setProperty("height","24px","important");rename.style.setProperty("padding","0 7px","important");
+  const rename=document.createElement("button");rename.type="button";rename.textContent="Rename";rename.style.setProperty("font-size","11px","important");rename.style.setProperty("height","28px","important");rename.style.setProperty("padding","0 9px","important");
   rename.addEventListener("click",async()=>{
    menu.classList.add("hidden");
    const next=prompt("Rename this chat",row.title||"New chat");if(!next?.trim())return;
@@ -108,7 +108,7 @@ async function renderRecentDesktopChats(client){
   makeAction(row.project_id?"Move to project":"Add to project",async()=>{const {data:projects,error}=await client.from("ai_chat_projects").select("id,name").eq("owner_id",user.id).order("name");if(error){alert("Could not load projects.");return;}const name=prompt("Enter an existing project name or a new project name.",(projects||[]).map(p=>p.name).join(", "));if(!name?.trim())return;const projectName=name.trim().slice(0,80);let project=(projects||[]).find(p=>p.name.toLowerCase()===projectName.toLowerCase());if(!project){const {data,error:createError}=await client.from("ai_chat_projects").insert({owner_id:user.id,name:projectName}).select("id").single();if(createError){alert("Could not create project.");return;}project={id:data.id};}const {error:moveError}=await client.from("ai_chat_conversations").update({project_id:project.id,archived_at:null}).eq("id",row.id).eq("owner_id",user.id);if(moveError){alert("Could not add chat to project.");return;}await renderRecentDesktopChats(client);});
   makeAction(row.archived_at?"Unarchive":"Archive",async()=>{const {error}=await client.from("ai_chat_conversations").update({archived_at:row.archived_at?null:new Date().toISOString()}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not update archive.");return;}await renderRecentDesktopChats(client);});
   makeAction(row.is_locked?"Unlock chat":"Lock chat",async()=>{const {error}=await client.from("ai_chat_conversations").update({is_locked:!row.is_locked}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not update chat lock.");return;}await renderRecentDesktopChats(client);});
-  menu.append(rename,del);
+  menu.append(del);
   more.addEventListener("click",e=>{
    e.stopPropagation();
    document.querySelectorAll(".history-actions").forEach(el=>{if(el!==menu)el.classList.add("hidden");});
