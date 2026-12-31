@@ -29,7 +29,13 @@ function appendDesktopMessage(role,text){
  const node=document.createElement("div");
  node.className=role==="user"?"user-message":"assistant-message";
  node.textContent=text;
- if(role==="assistant")node.style.cssText="max-width:100%;padding:4px 0;margin:12px 0;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;";
+ if(window.matchMedia("(min-width:701px)").matches){
+  node.style.cssText=role==="user"
+   ?"display:block;width:fit-content;max-width:min(76%,680px);margin:12px 0 12px auto;padding:12px 16px;background:#173b61;color:#f4f8ff;border:1px solid #285780;border-radius:18px 18px 4px 18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;box-sizing:border-box;"
+   :"display:block;width:fit-content;max-width:min(76%,680px);margin:12px auto 12px 0;padding:12px 16px;background:#14243a;color:#f1f5fb;border:1px solid #263d59;border-radius:18px 18px 18px 4px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;box-sizing:border-box;";
+ }else if(role==="assistant"){
+  node.style.cssText="max-width:100%;padding:4px 0;margin:12px 0;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;";
+ }
  host.append(node);host.scrollTop=host.scrollHeight;return node;
 }
 async function renderRecentDesktopChats(client){
