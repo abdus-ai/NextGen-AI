@@ -194,9 +194,10 @@ async function sendDesktopMessage(promptElement,fromHome){
 $("#form")?.addEventListener("submit",e=>{e.preventDefault();sendDesktopMessage($("#prompt"),true);});
 $("#form2")?.addEventListener("submit",e=>{e.preventDefault();sendDesktopMessage($("#prompt2"),false);});
 window.addEventListener("nextgen-supabase-ready",initDesktopRecentChats);
-initDesktopRecentChats();const conversationPrompt=$("#prompt2"),conversationForm=$("#form2");function syncConversationSend(){if(conversationForm&&conversationPrompt)conversationForm.classList.toggle("has-message",!!conversationPrompt.value.trim())}conversationPrompt?.addEventListener("input",syncConversationSend);syncConversationSend();/* Android chat: accept and display the user's message without changing stylesheet or existing layout. */
+initDesktopRecentChats();const conversationPrompt=$("#prompt2"),conversationForm=$("#form2");function syncConversationSend(){if(conversationForm&&conversationPrompt)conversationForm.classList.toggle("has-message",!!conversationPrompt.value.trim())}conversationPrompt?.addEventListener("input",syncConversationSend);syncConversationSend();/* Android chat: use the authenticated NextGen AI backend and persist conversations. */
 const androidForm=$("#androidForm"),androidPrompt=$("#androidPrompt"),androidHomeView=$(".android-home");
-let androidMessageList=null;
+let androidMessageList=null,androidChatBusy=false,androidConversationId=null,androidHistory=[];
+try{androidConversationId=localStorage.getItem("nextgen_android_conversation_id");}catch(_){}
 function ensureAndroidMessageList(){
  if(androidMessageList?.isConnected)return androidMessageList;
  androidMessageList=document.createElement("div");
@@ -207,17 +208,54 @@ function ensureAndroidMessageList(){
  if(bottom&&androidHomeView)androidHomeView.insertBefore(androidMessageList,bottom);
  return androidMessageList;
 }
-function sendAndroidMessage(){
- const value=androidPrompt?.value.trim();
- if(!value)return;
+function appendAndroidMessage(role,content){
+ const list=ensureAndroidMessageList(),bubble=document.createElement("div");
+ bubble.textContent=content;
+ bubble.style.cssText=role==="user"
+  ?"align-self:flex-end;max-width:88%;padding:11px 15px;border-radius:18px 18px 4px 18px;background:#173b61;color:#f4f8ff;border:1px solid #285780;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5;"
+  :"align-self:flex-start;max-width:100%;padding:5px 2px;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6;";
+ list.appendChild(bubble);list.scrollTop=list.scrollHeight;return bubble;
+}
+async function loadAndroidConversation(client){
+ if(!androidConversationId)return;
+ try{
+  const {data,error}=await client.from("ai_chat_messages").select("role,content").eq("conversation_id",androidConversationId).order("created_at",{ascending:true}).limit(60);
+  if(error)throw error;
+  if(!data?.length){androidConversationId=null;localStorage.removeItem("nextgen_android_conversation_id");return;}
+  androidHistory=data.map(m=>({role:m.role,content:m.content}));
+  const list=ensureAndroidMessageList();list.replaceChildren();
+  for(const m of data)appendAndroidMessage(m.role,m.content);
+ }catch(err){console.warn("Could not restore Android conversation",err);}
+}
+async function sendAndroidMessage(){
+ const value=androidPrompt?.value.trim();if(!value||androidChatBusy)return;
+ const client=window.nextgenSupabaseClient;
+ if(!client){const ready=()=>sendAndroidMessage();window.addEventListener("nextgen-supabase-ready",ready,{once:true});return;}
+ androidChatBusy=true;
+ const sendButton=$("#androidSend");if(sendButton)sendButton.disabled=true;
+ const {data:authData,error:authError}=await client.auth.getUser();
+ if(authError||!authData?.user){appendAndroidMessage("assistant","Please sign in again to use NextGen AI.");androidChatBusy=false;if(sendButton)sendButton.disabled=false;return;}
  const list=ensureAndroidMessageList();
- const bubble=document.createElement("div");
- bubble.textContent=value;
- bubble.style.cssText="align-self:flex-end;max-width:85%;padding:11px 15px;border-radius:18px;background:#f1f1f1;color:#171717;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.45;";
- list.appendChild(bubble);
- list.scrollTop=list.scrollHeight;
- androidPrompt.value="";
- androidPrompt.blur();
+ if(androidHistory.length===0&&androidConversationId)await loadAndroidConversation(client);
+ appendAndroidMessage("user",value);androidHistory.push({role:"user",content:value});
+ androidPrompt.value="";updateAndroidSendButton();
+ const pending=appendAndroidMessage("assistant","Thinking…");
+ try{
+  const {data,error}=await client.functions.invoke("nextgen-ai-chat",{body:{
+   provider:"auto",conversationId:androidConversationId,
+   messages:[{role:"system",content:"You are NextGen AI, a highly capable, accurate, helpful multilingual assistant. Maintain continuity with the conversation history, respond accurately in the user language, and do not claim capabilities or facts you cannot verify."},...androidHistory.slice(-28)]
+  }});
+  if(error)throw error;
+  if(!data?.answer)throw new Error(data?.error||"The AI service returned no answer.");
+  pending.textContent=data.answer;androidHistory.push({role:"assistant",content:data.answer});
+  if(data.conversationId){androidConversationId=data.conversationId;try{localStorage.setItem("nextgen_android_conversation_id",androidConversationId);}catch(_){}}
+  if(typeof renderRecentDesktopChats==="function")await renderRecentDesktopChats(client);
+ }catch(err){
+  pending.textContent="AI connection issue: "+(err?.message||"Please try again.");
+  androidHistory.pop();
+ }finally{
+  androidChatBusy=false;if(sendButton)sendButton.disabled=false;androidPrompt?.focus();list.scrollTop=list.scrollHeight;
+ }
 }
 androidForm?.addEventListener("submit",e=>{e.preventDefault();sendAndroidMessage();});
 const androidSend=$("#androidSend");
@@ -232,10 +270,7 @@ function updateAndroidSendButton(){
 androidPrompt?.addEventListener("input",updateAndroidSendButton);
 updateAndroidSendButton();
 androidPrompt?.addEventListener("keydown",e=>{
- if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){
-  e.preventDefault();
-  androidForm?.requestSubmit();
- }
+ if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();androidForm?.requestSubmit();}
 });
 
 const toolsMenu=$("#toolsMenu"),moreNav=$("#moreNav"),moreTop=$("#more");
