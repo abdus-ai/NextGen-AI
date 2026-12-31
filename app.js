@@ -1,5 +1,29 @@
-const $=s=>document.querySelector(s);const side=$("#sidebar"),scrim=$("#scrim");function sideOpen(v){side?.classList.toggle("open",v);scrim?.classList.toggle("visible",v)}$("#open")?.addEventListener("click",()=>sideOpen(true));$("#collapse")?.addEventListener("click",()=>sideOpen(false));scrim?.addEventListener("click",()=>sideOpen(false));$("#androidAttach")?.addEventListener("click",()=>$("#files").click());$("#attach")?.addEventListener("click",()=>$("#files").click());$("#attach2")?.addEventListener("click",()=>$("#files").click());$("#new")?.addEventListener("click",()=>{sideOpen(false);$("#home").classList.remove("hidden");$("#conversation").classList.add("hidden");$("#prompt")?.focus()});$("#profile")?.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();window.location.href="settings.html";});$("#accountMenu")?.addEventListener("click",e=>{const b=e.target.closest("[data-account-action]");if(!b)return;const action=b.dataset.accountAction;if(action==="signout"){return;}if(action==="settings"){window.location.href="settings.html";return;}if(action==="account"){return;}const messages={upgrade:"Upgrade plan page is not connected yet.",personalization:"Personalization settings are not connected yet.",profile:"Profile page is not connected yet.",help:"Help center is not connected yet."};const toast=$("#toolToast");if(toast){toast.textContent=messages[action]||"This option is not connected yet.";toast.classList.remove("hidden");}$("#accountMenu")?.classList.add("hidden");});$("#theme")?.addEventListener("click",()=>document.documentElement.dataset.theme=document.documentElement.dataset.theme==="light"?"dark":"light");function autosize(t){if(!t)return;t.addEventListener("input",()=>{t.style.height="auto";t.style.height=Math.min(t.scrollHeight,180)+"px"})}autosize($("#prompt"));autosize($("#prompt2"));const desktopHomeForm=$("#form"),desktopHomePrompt=$("#prompt");function syncDesktopSend(){if(desktopHomeForm&&desktopHomePrompt)desktopHomeForm.classList.toggle("has-message",!!desktopHomePrompt.value.trim())}desktopHomePrompt?.addEventListener("input",syncDesktopSend);syncDesktopSend();document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{const p=$("#prompt");if(p){p.value=b.dataset.prompt;p.focus()}}));$("#search")?.addEventListener("click",()=>{const q=prompt("Search your chats");if(q)alert("Chat search will be connected to your account history in a later update.")});const desktopChatHistory=[];
+const $=s=>document.querySelector(s);const side=$("#sidebar"),scrim=$("#scrim");function sideOpen(v){side?.classList.toggle("open",v);scrim?.classList.toggle("visible",v)}$("#open")?.addEventListener("click",()=>sideOpen(true));$("#collapse")?.addEventListener("click",()=>sideOpen(false));scrim?.addEventListener("click",()=>sideOpen(false));$("#androidAttach")?.addEventListener("click",()=>$("#files").click());$("#attach")?.addEventListener("click",()=>$("#files").click());$("#attach2")?.addEventListener("click",()=>$("#files").click());$("#new")?.addEventListener("click",()=>{sideOpen(false);desktopConversationId=null;desktopChatHistory.length=0;desktopHistoryLoaded=true;try{localStorage.removeItem("nextgen_desktop_conversation_id");}catch(_){}const host=$("#messages");if(host)host.replaceChildren();$("#home").classList.remove("hidden");$("#conversation").classList.add("hidden");$("#prompt")?.focus()});$("#profile")?.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();window.location.href="settings.html";});$("#accountMenu")?.addEventListener("click",e=>{const b=e.target.closest("[data-account-action]");if(!b)return;const action=b.dataset.accountAction;if(action==="signout"){return;}if(action==="settings"){window.location.href="settings.html";return;}if(action==="account"){return;}const messages={upgrade:"Upgrade plan page is not connected yet.",personalization:"Personalization settings are not connected yet.",profile:"Profile page is not connected yet.",help:"Help center is not connected yet."};const toast=$("#toolToast");if(toast){toast.textContent=messages[action]||"This option is not connected yet.";toast.classList.remove("hidden");}$("#accountMenu")?.classList.add("hidden");});$("#theme")?.addEventListener("click",()=>document.documentElement.dataset.theme=document.documentElement.dataset.theme==="light"?"dark":"light");function autosize(t){if(!t)return;t.addEventListener("input",()=>{t.style.height="auto";t.style.height=Math.min(t.scrollHeight,180)+"px"})}autosize($("#prompt"));autosize($("#prompt2"));const desktopHomeForm=$("#form"),desktopHomePrompt=$("#prompt");function syncDesktopSend(){if(desktopHomeForm&&desktopHomePrompt)desktopHomeForm.classList.toggle("has-message",!!desktopHomePrompt.value.trim())}desktopHomePrompt?.addEventListener("input",syncDesktopSend);syncDesktopSend();document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{const p=$("#prompt");if(p){p.value=b.dataset.prompt;p.focus()}}));$("#search")?.addEventListener("click",()=>{const q=prompt("Search your chats");if(q)alert("Chat search will be connected to your account history in a later update.")});const desktopChatHistory=[];
 let desktopChatBusy=false;
+let desktopConversationId=null;
+let desktopHistoryLoaded=false;
+try{desktopConversationId=localStorage.getItem("nextgen_desktop_conversation_id");}catch(_){}
+async function loadDesktopConversation(client){
+ if(desktopHistoryLoaded)return;
+ desktopHistoryLoaded=true;
+ if(!desktopConversationId)return;
+ try{
+  const {data,error}=await client.from("ai_chat_messages").select("role,content").eq("conversation_id",desktopConversationId).order("created_at",{ascending:true}).limit(60);
+  if(error)throw error;
+  if(Array.isArray(data)&&data.length){
+   desktopChatHistory.splice(0,desktopChatHistory.length,...data.map(m=>({role:m.role,content:m.content})));
+   const host=$("#messages");
+   if(host&&!host.children.length){for(const m of data)appendDesktopMessage(m.role,m.content);}
+  }else{
+   desktopConversationId=null;
+   try{localStorage.removeItem("nextgen_desktop_conversation_id");}catch(_){}
+  }
+ }catch(err){
+  console.warn("Could not restore private chat history",err);
+  desktopConversationId=null;
+  try{localStorage.removeItem("nextgen_desktop_conversation_id");}catch(_){}
+ }
+}
 function appendDesktopMessage(role,text){
  const host=$("#messages");if(!host)return null;
  const node=document.createElement("div");
@@ -12,6 +36,7 @@ async function sendDesktopMessage(promptElement,fromHome){
  const value=promptElement?.value.trim();if(!value||desktopChatBusy)return;
  const client=window.nextgenSupabaseClient;
  if(!client){const t=$("#toolToast");if(t){t.textContent="AI service is still starting. Please refresh and try again.";t.classList.remove("hidden");}return;}
+ await loadDesktopConversation(client);
  desktopChatBusy=true;
  const sendButton=promptElement.form?.querySelector('button[type="submit"]');
  if(sendButton)sendButton.disabled=true;
@@ -21,12 +46,13 @@ async function sendDesktopMessage(promptElement,fromHome){
  promptElement.value="";promptElement.style.height="";
  const pending=appendDesktopMessage("assistant","Thinking…");
  try{
-  const {data,error}=await client.functions.invoke("nextgen-ai-chat",{body:{provider:"auto",messages:[{role:"system",content:"You are NextGen AI, a highly capable, accurate, helpful multilingual assistant. Give clear, thoughtful answers. Do not claim capabilities or facts you cannot verify."},...desktopChatHistory.slice(-28)]}});
+  const {data,error}=await client.functions.invoke("nextgen-ai-chat",{body:{provider:"auto",conversationId:desktopConversationId,messages:[{role:"system",content:"You are NextGen AI, a highly capable, accurate, helpful multilingual assistant. Maintain continuity with the conversation history, respond accurately in the user language, and do not claim capabilities or facts you cannot verify."},...desktopChatHistory.slice(-28)]}});
   if(error)throw error;
   if(!data?.answer)throw new Error(data?.error||"The AI service returned no answer.");
   pending.textContent=data.answer;
   desktopChatHistory.push({role:"assistant",content:data.answer});
   pending.dataset.provider=data.provider||"auto";
+  if(data.conversationId){desktopConversationId=data.conversationId;try{localStorage.setItem("nextgen_desktop_conversation_id",desktopConversationId);}catch(_){}}
  }catch(err){
   pending.textContent="AI connection issue: "+(err?.message||"Please try again.");
   desktopChatHistory.pop();
