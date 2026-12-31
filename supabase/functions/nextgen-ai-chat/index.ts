@@ -44,7 +44,7 @@ async function callOpenAICompatible(base: string, key: string, model: string, me
     body: JSON.stringify({ model, messages, temperature: 0.7 }),
   });
   const payload = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(payload?.error?.message ?? `Provider returned HTTP ${response.status}`);
+  if (!response.ok) throw new Error(`Provider returned HTTP ${response.status}: ${JSON.stringify(payload).slice(0, 1200)}`);
   const content = payload?.choices?.[0]?.message?.content;
   if (typeof content !== "string" || !content.trim()) throw new Error("Provider returned an empty answer");
   return content;
