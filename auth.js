@@ -64,7 +64,7 @@ function build(){
      font-family:inherit!important;font-size:15px!important;line-height:1.2!important;
      font-weight:550!important;white-space:nowrap!important;
    }
-   #ngSignedOutGate .ng-gate-primary{height:58px!important;min-height:58px!important;padding:8px 16px!important;gap:12px!important}
+   #ngSignedOutGate .ng-gate-primary{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;height:58px!important;min-height:58px!important;padding:8px 16px!important;gap:12px!important}
    #ngSignedOutGate .ng-gate-avatar{width:36px!important;height:36px!important;min-width:36px!important;flex:0 0 36px!important;font-size:14px!important}
    #ngSignedOutGate .ng-gate-primary strong{font-size:15px!important;line-height:1.1!important}
    #ngSignedOutGate .ng-gate-primary small{font-size:12px!important;line-height:1.1!important;margin-top:3px!important}
