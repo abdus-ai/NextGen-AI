@@ -1225,3 +1225,19 @@
   letter-spacing:0!important;
  }
 }
+
+
+/* Match Rename/Delete labels to the Recent Chat title size. */
+@media screen and (min-width:701px){
+ #history .history-actions{min-width:132px!important;padding:5px!important;}
+ #history .history-actions button,
+ #history .history-actions button.danger{
+  font-size:13px!important;
+  line-height:1.2!important;
+  font-weight:400!important;
+  height:30px!important;
+  min-height:30px!important;
+  padding:0 9px!important;
+  letter-spacing:normal!important;
+ }
+}
