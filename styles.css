@@ -83,6 +83,17 @@
   #conversation #form2 textarea{min-width:0!important;}
 }
 
+/* Desktop conversation composer controls: align microphone and send in the right slot. */
+@media screen and (min-width:701px){
+  #conversation #form2.bottomComposer{display:grid!important;grid-template-columns:36px minmax(0,1fr) auto!important;grid-template-rows:54px!important;align-items:center!important;column-gap:8px!important;padding:7px 12px 7px 16px!important;}
+  #conversation #form2 .controls{display:contents!important;}
+  #conversation #form2 .control-left{grid-column:1!important;grid-row:1!important;display:flex!important;align-items:center!important;}
+  #conversation #form2 textarea{grid-column:2!important;grid-row:1!important;width:100%!important;height:28px!important;min-height:28px!important;max-height:28px!important;padding:4px 2px!important;margin:0!important;}
+  #conversation #form2 .control-right{grid-column:3!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:10px!important;}
+  #conversation #form2:not(.has-message) .send{display:none!important;}
+  #conversation #form2.has-message .mic-control{display:none!important;}
+}
+
 /* Desktop home composer: replace voice-mode with Send while typing. */
 @media(min-width:701px){#form.composer:not(.has-message)>.controls .send{display:none!important}#form.composer.has-message>.controls .voice-mode{display:none!important}}
 
