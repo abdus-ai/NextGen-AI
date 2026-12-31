@@ -43,7 +43,7 @@ function build(){
  .ng-gate-name{font-size:34px;font-weight:750;letter-spacing:-1.2px;color:#f4f9ff}.ng-gate-name span{background:linear-gradient(90deg,#16d3e8,#4169f5,#b04be9);background-clip:text;color:transparent}
  .ng-gate-actions{width:min(100%,560px);display:grid;gap:8px;margin-top:auto}
  .ng-gate-actions button{min-height:58px;border-radius:40px;font:600 18px inherit;cursor:pointer}
- .ng-gate-primary{display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:10px 20px;background:linear-gradient(110deg,#087eaa 0%,#2458d8 52%,#7134c7 100%);color:white;border:1px solid #65d9ff55;text-align:left}
+ .ng-gate-primary{display:flex;align-items:center;justify-content:center;text-align:center;gap:14px;padding:10px 20px;background:linear-gradient(110deg,#087eaa 0%,#2458d8 52%,#7134c7 100%);color:white;border:1px solid #65d9ff55;text-align:left}
  .ng-gate-avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#16aa9d;color:#fff;font-weight:700}
  .ng-gate-primary strong,.ng-gate-primary small{display:block}.ng-gate-primary strong{font-size:17px}.ng-gate-primary small{font-size:13px;color:#c0cad8;margin-top:3px;font-weight:400}
  .ng-gate-google,.ng-gate-facebook,.ng-gate-other{background:#102945;border:1px solid #315477;color:#f5faff}.ng-gate-facebook b{font-size:25px;font-weight:800;margin-right:14px;color:#fff;background:#1877f2;border-radius:50%;width:28px;height:28px;display:inline-grid;place-items:center}
@@ -82,7 +82,7 @@ function build(){
   #ngSignedOutGate .ng-gate-wordmark{width:132px!important;max-width:78vw!important;height:auto!important;max-height:30px!important;}
   #ngSignedOutGate .ng-gate-actions{width:100%!important;gap:10px!important;margin-top:auto!important;}
   #ngSignedOutGate .ng-gate-actions button{box-sizing:border-box!important;border-radius:28px!important;font-family:inherit!important;font-size:14.5px!important;line-height:1.15!important;font-weight:500!important;white-space:nowrap!important;}
-  #ngSignedOutGate .ng-gate-primary{height:53px!important;min-height:53px!important;padding:5px 12px!important;gap:9px!important;}
+  #ngSignedOutGate .ng-gate-primary{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;height:53px!important;min-height:53px!important;padding:5px 12px!important;gap:9px!important;}
   #ngSignedOutGate .ng-gate-avatar{width:30px!important;height:30px!important;min-width:30px!important;flex:0 0 30px!important;font-size:13px!important;}
   #ngSignedOutGate .ng-gate-primary strong{font-size:14.5px!important;line-height:1.1!important;}
   #ngSignedOutGate .ng-gate-primary small{font-size:11px!important;line-height:1.1!important;margin-top:2px!important;}
