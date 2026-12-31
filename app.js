@@ -63,8 +63,8 @@ async function renderRecentDesktopChats(client){
  const {data:authData}=await client.auth.getUser();
  const user=authData?.user;if(!user){list.replaceChildren();return;}
  const {data:rows,error}=await client.from("ai_chat_conversations")
-  .select("id,title,updated_at").eq("owner_id",user.id)
-  .order("updated_at",{ascending:false}).limit(25);
+  .select("id,title,updated_at,is_pinned,archived_at,is_locked,project_id").eq("owner_id",user.id)
+  .order("is_pinned",{ascending:false}).order("updated_at",{ascending:false}).limit(50);
  if(error){console.warn("Could not load recent chats",error);return;}
  list.replaceChildren();
  if(!rows?.length){
@@ -103,6 +103,11 @@ async function renderRecentDesktopChats(client){
    }
    await renderRecentDesktopChats(client);
   });
+  const makeAction=(label,handler,danger=false)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.style.setProperty("font-size","11px","important");b.style.setProperty("height","28px","important");b.style.setProperty("padding","0 9px","important");if(danger)b.className="danger";b.addEventListener("click",async()=>{menu.classList.add("hidden");await handler();});menu.append(b);};
+  const pin=document.createElement("button");pin.type="button";pin.textContent=row.is_pinned?"Unpin":"Pin";pin.style.setProperty("font-size","11px","important");pin.style.setProperty("height","28px","important");pin.addEventListener("click",async()=>{menu.classList.add("hidden");const {error}=await client.from("ai_chat_conversations").update({is_pinned:!row.is_pinned}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not update pin.");return;}await renderRecentDesktopChats(client);});menu.append(pin);
+  makeAction(row.project_id?"Move to project":"Add to project",async()=>{const {data:projects,error}=await client.from("ai_chat_projects").select("id,name").eq("owner_id",user.id).order("name");if(error){alert("Could not load projects.");return;}const name=prompt("Enter an existing project name or a new project name.",(projects||[]).map(p=>p.name).join(", "));if(!name?.trim())return;const projectName=name.trim().slice(0,80);let project=(projects||[]).find(p=>p.name.toLowerCase()===projectName.toLowerCase());if(!project){const {data,error:createError}=await client.from("ai_chat_projects").insert({owner_id:user.id,name:projectName}).select("id").single();if(createError){alert("Could not create project.");return;}project={id:data.id};}const {error:moveError}=await client.from("ai_chat_conversations").update({project_id:project.id,archived_at:null}).eq("id",row.id).eq("owner_id",user.id);if(moveError){alert("Could not add chat to project.");return;}await renderRecentDesktopChats(client);});
+  makeAction(row.archived_at?"Unarchive":"Archive",async()=>{const {error}=await client.from("ai_chat_conversations").update({archived_at:row.archived_at?null:new Date().toISOString()}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not update archive.");return;}await renderRecentDesktopChats(client);});
+  makeAction(row.is_locked?"Unlock chat":"Lock chat",async()=>{const {error}=await client.from("ai_chat_conversations").update({is_locked:!row.is_locked}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not update chat lock.");return;}await renderRecentDesktopChats(client);});
   menu.append(rename,del);
   more.addEventListener("click",e=>{
    e.stopPropagation();
@@ -112,8 +117,9 @@ async function renderRecentDesktopChats(client){
   wrap.append(button,more,menu);list.append(wrap);
  }
 }
-async function openDesktopConversation(client,id,title){
+async function openDesktopConversation(client,id,title,isLocked=false){
  if(desktopChatBusy)return;
+ if(isLocked&&!confirm("This chat is locked. Open it for this session?"))return;
  const host=$("#messages");if(!host)return;
  desktopConversationId=id;desktopHistoryLoaded=true;desktopChatHistory.length=0;
  try{localStorage.setItem("nextgen_desktop_conversation_id",id);}catch(_){}
