@@ -255,7 +255,7 @@ function toggleChatTitleMenu(button,open){if(!chatTitleMenu)return;const show=ty
 chatTitleButton?.addEventListener("click",()=>toggleChatTitleMenu(chatTitleButton));
 androidTitleButton?.addEventListener("click",()=>toggleChatTitleMenu(androidTitleButton));
 document.addEventListener("click",e=>{if(chatTitleMenu&&!chatTitleMenu.classList.contains("hidden")&&!chatTitleMenu.contains(e.target)&&e.target!==chatTitleButton&&e.target!==androidTitleButton)toggleChatTitleMenu(null,false);});
-chatTitleMenu?.querySelectorAll("[data-chat-action]").forEach(item=>item.addEventListener("click",()=>{
+chatTitleMenu?.querySelectorAll("[data-chat-action]").forEach(item=>item.addEventListener("click",async()=>{
  const action=item.dataset.chatAction;
  if(action==="rename"){
   const next=prompt("Rename this chat",activeChatTitle);
