@@ -108,8 +108,8 @@ Deno.serve(async (req: Request) => {
       : providers.filter(p => p.id === requested);
     if (!candidates.length) return json({ error: "Unsupported provider" }, 400);
 
-    const provider = candidates.find(p => p.key && p.model);
-    if (!provider) {
+    const available = candidates.filter(p => p.key && p.model);
+    if (!available.length) {
       return json({
         error: "No AI provider is configured yet. Add a provider API key and model name as Supabase Edge Function secrets.",
         code: "PROVIDER_NOT_CONFIGURED",
@@ -118,13 +118,32 @@ Deno.serve(async (req: Request) => {
     }
 
     const chatMessages = messages as ChatMessage[];
-    const answer = provider.id === "anthropic"
-      ? await callAnthropic(provider.key!, provider.model!, chatMessages)
-      : provider.id === "gemini"
-      ? await callGemini(provider.key!, provider.model!, chatMessages)
-      : await callOpenAICompatible(provider.base, provider.key!, provider.model!, chatMessages);
-
-    return json({ answer, provider: provider.id, model: provider.model, userId: authData.user.id });
+    const failures: string[] = [];
+    for (const provider of available) {
+      try {
+        const answer = provider.id === "anthropic"
+          ? await callAnthropic(provider.key!, provider.model!, chatMessages)
+          : provider.id === "gemini"
+          ? await callGemini(provider.key!, provider.model!, chatMessages)
+          : await callOpenAICompatible(provider.base, provider.key!, provider.model!, chatMessages);
+        return json({
+          answer,
+          provider: provider.id,
+          model: provider.model,
+          fallbackUsed: failures.length > 0,
+          userId: authData.user.id,
+        });
+      } catch (providerError) {
+        failures.push(provider.id + ": " + (providerError instanceof Error ? providerError.message : "Provider request failed"));
+        console.error("AI provider failed; trying next configured provider", provider.id);
+      }
+    }
+    return json({
+      error: "All configured AI providers failed. Please try again later.",
+      code: "ALL_PROVIDERS_FAILED",
+      attemptedProviders: available.map(p => p.id),
+      details: failures,
+    }, 502);
   } catch (error) {
     console.error("nextgen-ai-chat error", error);
     return json({ error: "AI request failed. Please try again.", detail: error instanceof Error ? error.message : "Unknown error" }, 502);
