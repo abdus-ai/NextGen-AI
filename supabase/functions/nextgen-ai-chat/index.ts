@@ -65,7 +65,7 @@ async function callGemini(key: string, model: string, messages: ChatMessage[]) {
   const response = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}), contents, generationConfig: { temperature: 0.7 } }),
+    body: JSON.stringify({ ...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}), contents, generationConfig: { maxOutputTokens: 2048 } }),
   });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(payload?.error?.message ?? `Provider returned HTTP ${response.status}`);
@@ -135,7 +135,7 @@ Deno.serve(async (req: Request) => {
         });
       } catch (providerError) {
         failures.push(provider.id + ": " + (providerError instanceof Error ? providerError.message : "Provider request failed"));
-        console.error("AI provider failed; trying next configured provider", provider.id);
+        console.error("AI provider failed; trying next configured provider", provider.id, failures[failures.length - 1]);
       }
     }
     return json({
