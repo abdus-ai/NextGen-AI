@@ -67,10 +67,13 @@ async function renderRecentDesktopChats(client){
   .order("is_pinned",{ascending:false}).order("updated_at",{ascending:false}).limit(50);
  if(error){console.warn("Could not load recent chats",error);return;}
  list.replaceChildren();
+ rows?.sort((a,b)=>Number(!!a.archived_at)-Number(!!b.archived_at));
  if(!rows?.length){
   const empty=document.createElement("div");empty.className="history-empty";empty.textContent="No chats yet";list.append(empty);return;
  }
+ let archivedHeadingShown=false;
  for(const row of rows){
+  if(row.archived_at&&!archivedHeadingShown){const h=document.createElement("div");h.className="history-section-label";h.textContent="Archived";list.append(h);archivedHeadingShown=true;}
   const wrap=document.createElement("div");wrap.className="history-row";wrap.style.cssText="position:relative;display:flex!important;flex-direction:row!important;align-items:center!important;width:100%;min-width:0;gap:2px;";
   const button=document.createElement("button");
   button.type="button";button.className="history-item";button.style.cssText="display:block;flex:1 1 auto;width:0;min-width:0;";button.textContent=row.title||"New chat";
@@ -89,7 +92,7 @@ async function renderRecentDesktopChats(client){
    if(desktopConversationId===row.id)setChatTitle(title);
    await renderRecentDesktopChats(client);
   });
-  const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="Delete";del.style.setProperty("font-size","9px","important");del.style.setProperty("height","24px","important");del.style.setProperty("padding","0 7px","important");
+  const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="Delete";del.style.setProperty("font-size","11px","important");del.style.setProperty("height","28px","important");del.style.setProperty("padding","0 9px","important");
   del.addEventListener("click",async()=>{
    menu.classList.add("hidden");
    if(!confirm("Permanently delete this chat and all its messages?"))return;
