@@ -108,10 +108,14 @@ async function renderRecentDesktopChats(client){
   addMenuButton("Delete","delete",async()=>{if(!confirm("Permanently delete this chat and all its messages?"))return;const {error:messageError}=await client.from("ai_chat_messages").delete().eq("conversation_id",row.id).eq("owner_id",user.id);const {error:chatError}=messageError?{error:messageError}:await client.from("ai_chat_conversations").delete().eq("id",row.id).eq("owner_id",user.id);if(chatError){alert("Could not delete this chat.");return;}if(desktopConversationId===row.id){desktopConversationId=null;desktopChatHistory.length=0;desktopHistoryLoaded=true;try{localStorage.removeItem("nextgen_desktop_conversation_id");}catch(_){}$("#messages")?.replaceChildren();$("#conversation")?.classList.add("hidden");$("#home")?.classList.remove("hidden");setChatTitle("New chat");}await renderRecentDesktopChats(client);},true);
   more.addEventListener("click",e=>{
    e.stopPropagation();
-   document.querySelectorAll(".history-actions").forEach(el=>{if(el!==menu)el.classList.add("hidden");});
-   menu.classList.toggle("hidden");
+   document.querySelectorAll(".history-actions").forEach(el=>{if(el!==menu){el.style.display="none";el.remove();}});
+   if(menu.isConnected){menu.style.display="none";menu.remove();return;}
+   const rect=more.getBoundingClientRect();
+   menu.style.left=Math.max(8,Math.min(window.innerWidth-192,rect.right-184))+"px";
+   menu.style.top=Math.max(8,Math.min(window.innerHeight-270,rect.top-8))+"px";
+   document.body.append(menu);menu.style.display="flex";
   });
-  wrap.append(button,more,menu);list.append(wrap);
+  wrap.append(button,more);list.append(wrap);
  }
 }
 async function openDesktopConversation(client,id,title,isLocked=false){
