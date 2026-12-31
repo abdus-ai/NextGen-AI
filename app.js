@@ -81,6 +81,12 @@ async function renderRecentDesktopChats(client){
   button.addEventListener("click",()=>openDesktopConversation(client,row.id,row.title||"New chat",!!row.is_locked));
   const more=document.createElement("button");more.type="button";more.className="history-more";
   more.style.cssText="display:flex!important;flex:0 0 30px!important;align-items:center;justify-content:center;width:30px;height:28px;margin-left:auto;border-radius:7px;background:transparent;color:var(--fg);font-size:12px;letter-spacing:1px;";more.textContent="•••";more.title="Chat options";more.setAttribute("aria-label","Chat options");
+  const pinButton=document.createElement("button");pinButton.type="button";pinButton.className="history-pin";
+  pinButton.style.cssText="display:flex!important;flex:0 0 28px!important;align-items:center!important;justify-content:center!important;width:28px!important;height:28px!important;padding:0!important;margin-left:0!important;border:0!important;border-radius:7px!important;background:transparent!important;color:"+(row.is_pinned?"#55c8ff":"var(--fg)")+"!important;cursor:pointer!important;";
+  pinButton.title=row.is_pinned?"Unpin chat":"Pin chat";pinButton.setAttribute("aria-label",pinButton.title);
+  const pinSvg=document.createElementNS("http://www.w3.org/2000/svg","svg");pinSvg.setAttribute("viewBox","0 0 24 24");pinSvg.setAttribute("width","17");pinSvg.setAttribute("height","17");pinSvg.setAttribute("fill","none");pinSvg.setAttribute("stroke","currentColor");pinSvg.setAttribute("stroke-width","1.8");pinSvg.setAttribute("stroke-linecap","round");pinSvg.setAttribute("stroke-linejoin","round");pinSvg.innerHTML='<path d="m16 3 5 5-6 6-4-1-5 5-3-3 5-5-1-4 6-6Z"/><path d="m14 10 4 4"/>';
+  pinButton.append(pinSvg);
+  pinButton.addEventListener("click",async e=>{e.stopPropagation();const {error}=await client.from("ai_chat_conversations").update({is_pinned:!row.is_pinned}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not update pin.");return;}await renderRecentDesktopChats(client);});
   const menu=document.createElement("div");menu.className="history-actions hidden";
   menu.style.cssText="position:fixed!important;z-index:999999!important;width:240px!important;min-width:240px!important;box-sizing:border-box!important;padding:8px!important;display:none!important;flex-direction:column!important;align-items:stretch!important;gap:2px!important;background:#10233b!important;color:#f1f5fb!important;border:1px solid #29415e!important;border-radius:16px!important;box-shadow:0 12px 32px rgba(0,0,0,.42)!important;";
   menu.classList.add("hidden");
@@ -123,7 +129,7 @@ async function renderRecentDesktopChats(client){
    const closeOutside=ev=>{if(!menu.isConnected){document.removeEventListener("pointerdown",closeOutside,true);return;}if(menu.contains(ev.target)||more.contains(ev.target))return;menu.remove();document.removeEventListener("pointerdown",closeOutside,true);};
    document.addEventListener("pointerdown",closeOutside,true);
   });
-  wrap.append(button,more);list.append(wrap);
+  wrap.append(button,more,pinButton);list.append(wrap);
  }
 }
 async function openDesktopConversation(client,id,title,isLocked=false){
