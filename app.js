@@ -74,26 +74,28 @@ async function renderRecentDesktopChats(client){
  let archivedHeadingShown=false;
  for(const row of rows){
   if(row.archived_at&&!archivedHeadingShown){const h=document.createElement("div");h.className="history-section-label";h.textContent="Archived";list.append(h);archivedHeadingShown=true;}
-  const wrap=document.createElement("div");wrap.className="history-row";wrap.style.cssText="position:relative;display:flex!important;flex-direction:row!important;align-items:center!important;width:100%;min-width:0;gap:2px;border-radius:8px;padding-right:2px;transition:background .15s ease;";wrap.addEventListener("mouseenter",()=>{pinButton.style.background="rgba(120,160,200,.18)";more.style.background="rgba(120,160,200,.18)";});wrap.addEventListener("mouseleave",()=>{pinButton.style.background="transparent";more.style.background="transparent";});
+  const wrap=document.createElement("div");wrap.className="history-row";wrap.style.cssText="position:relative;display:flex!important;flex-direction:row!important;align-items:center!important;width:100%;min-width:0;gap:2px;border-radius:8px;padding-right:2px;transition:background .15s ease;";wrap.addEventListener("mouseenter",()=>{for(const action of [pinButton,more]){action.style.opacity="1";action.style.background="rgba(255,255,255,.10)";}});wrap.addEventListener("mouseleave",()=>{for(const action of [pinButton,more]){action.style.opacity="0";action.style.background="transparent";}});
   const button=document.createElement("button");
   button.type="button";button.className="history-item";button.style.cssText="display:block;flex:1 1 auto;width:0;min-width:0;";button.textContent=row.title||"New chat";
   button.dataset.conversationId=row.id;button.title=button.textContent;
   button.addEventListener("click",()=>openDesktopConversation(client,row.id,row.title||"New chat",!!row.is_locked));
   const more=document.createElement("button");more.type="button";more.className="history-more";
-  more.style.cssText="display:flex!important;flex:0 0 30px!important;align-items:center;justify-content:center;width:30px;height:28px;margin-left:0;border-radius:7px;background:transparent;color:var(--fg);font-size:12px;letter-spacing:1px;";more.textContent="•••";more.title="Chat options";more.setAttribute("aria-label","Chat options");
+  more.style.cssText="display:flex!important;flex:0 0 28px!important;align-items:center!important;justify-content:center!important;width:28px!important;height:28px!important;padding:0!important;margin:0!important;border:0!important;border-radius:8px!important;background:transparent!important;color:var(--fg)!important;opacity:0!important;cursor:pointer!important;transition:background .15s ease,opacity .15s ease!important;";const moreSvg=document.createElementNS("http://www.w3.org/2000/svg","svg");moreSvg.setAttribute("viewBox","0 0 24 24");moreSvg.setAttribute("width","18");moreSvg.setAttribute("height","18");moreSvg.setAttribute("fill","currentColor");moreSvg.setAttribute("aria-hidden","true");moreSvg.innerHTML='<circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/>';more.append(moreSvg);more.title="Chat options";more.setAttribute("aria-label","Chat options");
   const pinButton=document.createElement("button");pinButton.type="button";pinButton.className="history-pin";
-  pinButton.style.cssText="display:flex!important;flex:0 0 28px!important;align-items:center!important;justify-content:center!important;width:28px!important;height:28px!important;padding:0!important;margin-left:0!important;border:0!important;border-radius:7px!important;background:transparent!important;color:"+(row.is_pinned?"#55c8ff":"var(--fg)")+"!important;cursor:pointer!important;";
+  pinButton.style.cssText="display:flex!important;flex:0 0 28px!important;align-items:center!important;justify-content:center!important;width:28px!important;height:28px!important;padding:0!important;margin:0!important;border:0!important;border-radius:8px!important;background:transparent!important;color:"+(row.is_pinned?"#55c8ff":"var(--fg)")+"!important;opacity:0!important;cursor:pointer!important;transition:background .15s ease,opacity .15s ease!important;";
   pinButton.title=row.is_pinned?"Unpin chat":"Pin chat";pinButton.setAttribute("aria-label",pinButton.title);
-  const pinSvg=document.createElementNS("http://www.w3.org/2000/svg","svg");pinSvg.setAttribute("viewBox","0 0 24 24");pinSvg.setAttribute("width","17");pinSvg.setAttribute("height","17");pinSvg.setAttribute("fill","none");pinSvg.setAttribute("stroke","currentColor");pinSvg.setAttribute("stroke-width","1.8");pinSvg.setAttribute("stroke-linecap","round");pinSvg.setAttribute("stroke-linejoin","round");pinSvg.innerHTML='<path d="m16 3 5 5-6 6-4-1-5 5-3-3 5-5-1-4 6-6Z"/><path d="m14 10 4 4"/>';
+  const pinSvg=document.createElementNS("http://www.w3.org/2000/svg","svg");pinSvg.setAttribute("viewBox","0 0 24 24");pinSvg.setAttribute("width","17");pinSvg.setAttribute("height","17");pinSvg.setAttribute("fill","none");pinSvg.setAttribute("stroke","currentColor");pinSvg.setAttribute("stroke-width","1.8");pinSvg.setAttribute("stroke-linecap","round");pinSvg.setAttribute("stroke-linejoin","round");pinSvg.innerHTML='<path d="m16 3 5 5-4 1-4 4-1 4-2 2-2-2 2-2 4-1 4-4 1-4Z"/><path d="m9 15-5 5"/>';
   pinButton.append(pinSvg);
   pinButton.addEventListener("click",async e=>{e.stopPropagation();const {error}=await client.from("ai_chat_conversations").update({is_pinned:!row.is_pinned}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not update pin.");return;}await renderRecentDesktopChats(client);});
   const menu=document.createElement("div");menu.className="history-actions hidden";
   menu.style.cssText="position:fixed!important;z-index:999999!important;width:240px!important;min-width:240px!important;box-sizing:border-box!important;padding:8px!important;display:none!important;flex-direction:column!important;align-items:stretch!important;gap:2px!important;background:#10233b!important;color:#f1f5fb!important;border:1px solid #29415e!important;border-radius:16px!important;box-shadow:0 12px 32px rgba(0,0,0,.42)!important;";
   menu.classList.add("hidden");
   const iconPaths={
-   pin:'<path d="m16 3 5 5-6 6-4-1-5 5-3-3 5-5-1-4 6-6Z"/><path d="m14 10 4 4"/>',
+   pin:'<path d="m16 3 5 5-4 1-4 4-1 4-2 2-2-2 2-2 4-1 4-4 1-4Z"/><path d="m9 15-5 5"/>',
    rename:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/>',
    project:'<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v2"/><path d="M3 7v12a2 2 0 0 0 2 2h8"/><path d="M19 15v6m-3-3h6"/>',
+   share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/>',
+   copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
    archive:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9m-9 4h4"/>',
    lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>',
    delete:'<path d="M3 6h18m-2 0-1 14H6L5 6m4 0V4h6v2m-5 4v7m4-7v7"/>',
@@ -109,8 +111,8 @@ async function renderRecentDesktopChats(client){
   const addDivider=()=>{const d=document.createElement("div");d.style.cssText="height:1px!important;min-height:1px!important;background:#29415e!important;margin:5px 8px!important;width:auto!important;";menu.append(d);};
   addMenuButton(row.is_pinned?"Unpin":"Pin","pin",async()=>{const {error}=await client.from("ai_chat_conversations").update({is_pinned:!row.is_pinned}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not update pin.");return;}await renderRecentDesktopChats(client);});
   addMenuButton("Rename","rename",async()=>{const next=prompt("Rename this chat",row.title||"New chat");if(!next?.trim())return;const title=next.trim().slice(0,120);const {error}=await client.from("ai_chat_conversations").update({title}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not rename this chat.");return;}if(desktopConversationId===row.id)setChatTitle(title);await renderRecentDesktopChats(client);});
-  addMenuButton("Share","project",async()=>{alert("Chat sharing is not connected yet.");});
-  addMenuButton("Copy link","project",async()=>{alert("A direct link to an individual chat is not available yet.");});
+  addMenuButton("Share","share",async()=>{alert("Chat sharing is not connected yet.");});
+  addMenuButton("Copy link","copy",async()=>{alert("A direct link to an individual chat is not available yet.");});
   addDivider();
   addMenuButton(row.is_locked?"Unlock chat":"Lock chat","lock",async()=>{const {error}=await client.from("ai_chat_conversations").update({is_locked:!row.is_locked}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not update chat lock.");return;}await renderRecentDesktopChats(client);});
   addDivider();
