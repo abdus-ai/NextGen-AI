@@ -56,7 +56,7 @@ function build(){
    #ngSignedOutGate .ng-gate-app-icon{display:block!important;width:76px!important;height:76px!important;max-width:76px!important;max-height:76px!important;object-fit:contain!important}
    #ngSignedOutGate .ng-gate-wordmark{display:block!important;width:260px!important;max-width:50vw!important;height:auto!important;max-height:58px!important;object-fit:contain!important}
    #ngSignedOutGate .ng-gate-actions{
-     position:absolute!important;left:50%!important;bottom:0vh!important;
+     position:absolute!important;left:50%!important;bottom:-4px!important;
      transform:translateX(-50%)!important;width:min(100%,440px)!important;
      gap:10px!important;margin:0!important;
    }
