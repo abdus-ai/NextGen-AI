@@ -82,6 +82,7 @@
 /* Single consolidated desktop welcome layout override.
    Replaces the previously appended conflicting desktop rules. */
 @media screen and (min-width:701px){
+  #home.hidden{display:none!important}
   #home{
     display:flex!important;
     align-items:center!important;
