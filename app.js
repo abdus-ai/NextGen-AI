@@ -79,7 +79,7 @@ async function renderRecentDesktopChats(client){
   const more=document.createElement("button");more.type="button";more.className="history-more";
   more.style.cssText="display:flex!important;flex:0 0 30px!important;align-items:center;justify-content:center;width:30px;height:28px;margin-left:auto;border-radius:7px;background:transparent;color:var(--fg);font-size:12px;letter-spacing:1px;";more.textContent="•••";more.title="Chat options";more.setAttribute("aria-label","Chat options");
   const menu=document.createElement("div");menu.className="history-actions hidden";
-  const rename=document.createElement("button");rename.type="button";rename.textContent="Rename";
+  const rename=document.createElement("button");rename.type="button";rename.textContent="Rename";rename.style.setProperty("font-size","9px","important");rename.style.setProperty("height","24px","important");rename.style.setProperty("padding","0 7px","important");
   rename.addEventListener("click",async()=>{
    menu.classList.add("hidden");
    const next=prompt("Rename this chat",row.title||"New chat");if(!next?.trim())return;
@@ -89,7 +89,7 @@ async function renderRecentDesktopChats(client){
    if(desktopConversationId===row.id)setChatTitle(title);
    await renderRecentDesktopChats(client);
   });
-  const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="Delete";
+  const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="Delete";del.style.setProperty("font-size","9px","important");del.style.setProperty("height","24px","important");del.style.setProperty("padding","0 7px","important");
   del.addEventListener("click",async()=>{
    menu.classList.add("hidden");
    if(!confirm("Permanently delete this chat and all its messages?"))return;
