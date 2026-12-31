@@ -108,6 +108,7 @@ async function sendDesktopMessage(promptElement,fromHome){
 }
 $("#form")?.addEventListener("submit",e=>{e.preventDefault();sendDesktopMessage($("#prompt"),true);});
 $("#form2")?.addEventListener("submit",e=>{e.preventDefault();sendDesktopMessage($("#prompt2"),false);});
+window.addEventListener("nextgen-supabase-ready",initDesktopRecentChats);
 initDesktopRecentChats();const conversationPrompt=$("#prompt2"),conversationForm=$("#form2");function syncConversationSend(){if(conversationForm&&conversationPrompt)conversationForm.classList.toggle("has-message",!!conversationPrompt.value.trim())}conversationPrompt?.addEventListener("input",syncConversationSend);syncConversationSend();/* Android chat: accept and display the user's message without changing stylesheet or existing layout. */
 const androidForm=$("#androidForm"),androidPrompt=$("#androidPrompt"),androidHomeView=$(".android-home");
 let androidMessageList=null;
