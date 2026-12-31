@@ -82,7 +82,7 @@ async function renderRecentDesktopChats(client){
   const more=document.createElement("button");more.type="button";more.className="history-more";
   more.style.cssText="display:flex!important;flex:0 0 30px!important;align-items:center;justify-content:center;width:30px;height:28px;margin-left:auto;border-radius:7px;background:transparent;color:var(--fg);font-size:12px;letter-spacing:1px;";more.textContent="•••";more.title="Chat options";more.setAttribute("aria-label","Chat options");
   const menu=document.createElement("div");menu.className="history-actions hidden";
-  menu.style.cssText="position:fixed!important;z-index:999999!important;width:240px!important;min-width:240px!important;box-sizing:border-box!important;padding:8px!important;display:none!important;flex-direction:column!important;align-items:stretch!important;gap:2px!important;background:#ffffff!important;color:#202124!important;border:1px solid #e5e7eb!important;border-radius:16px!important;box-shadow:0 8px 28px rgba(0,0,0,.18)!important;";
+  menu.style.cssText="position:fixed!important;z-index:999999!important;width:240px!important;min-width:240px!important;box-sizing:border-box!important;padding:8px!important;display:none!important;flex-direction:column!important;align-items:stretch!important;gap:2px!important;background:#10233b!important;color:#f1f5fb!important;border:1px solid #29415e!important;border-radius:16px!important;box-shadow:0 12px 32px rgba(0,0,0,.42)!important;";
   menu.classList.add("hidden");
   const iconPaths={
    pin:'<path d="m16 3 5 5-6 6-4-1-5 5-3-3 5-5-1-4 6-6Z"/><path d="m14 10 4 4"/>',
@@ -96,11 +96,11 @@ async function renderRecentDesktopChats(client){
   const addMenuButton=(label,kind,handler,danger=false,arrow=false)=>{
    const b=document.createElement("button");b.type="button";b.className=danger?"danger":"";
    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("width","18");svg.setAttribute("height","18");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","1.8");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");svg.setAttribute("aria-hidden","true");svg.innerHTML=iconPaths[kind];
-   const text=document.createElement("span");text.textContent=label;b.style.cssText="display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;width:100%!important;min-width:0!important;height:38px!important;min-height:38px!important;box-sizing:border-box!important;padding:0 12px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:"+(danger?"#dc294c":"#202124")+"!important;font-size:14px!important;font-weight:400!important;line-height:1.2!important;text-align:left!important;letter-spacing:0!important;";svg.style.cssText="display:block!important;flex:0 0 18px!important;width:18px!important;height:18px!important;";text.style.cssText="display:block!important;flex:1 1 auto!important;font-size:14px!important;line-height:1.2!important;";b.append(svg,text);
+   const text=document.createElement("span");text.textContent=label;b.style.cssText="display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;width:100%!important;min-width:0!important;height:38px!important;min-height:38px!important;box-sizing:border-box!important;padding:0 12px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:"+(danger?"#fb7185":"#f1f5fb")+"!important;font-size:14px!important;font-weight:400!important;line-height:1.2!important;text-align:left!important;letter-spacing:0!important;";svg.style.cssText="display:block!important;flex:0 0 18px!important;width:18px!important;height:18px!important;";text.style.cssText="display:block!important;flex:1 1 auto!important;font-size:14px!important;line-height:1.2!important;";b.append(svg,text);
    if(arrow){const ar=document.createElementNS("http://www.w3.org/2000/svg","svg");ar.setAttribute("viewBox","0 0 24 24");ar.setAttribute("width","16");ar.setAttribute("height","16");ar.setAttribute("fill","none");ar.setAttribute("stroke","currentColor");ar.setAttribute("stroke-width","2");ar.innerHTML=iconPaths.chevron;b.append(ar);}
    b.addEventListener("click",async()=>{menu.remove();await handler();});menu.append(b);return b;
   };
-  const addDivider=()=>{const d=document.createElement("div");d.style.cssText="height:1px!important;min-height:1px!important;background:#e5e7eb!important;margin:5px 8px!important;width:auto!important;";menu.append(d);};
+  const addDivider=()=>{const d=document.createElement("div");d.style.cssText="height:1px!important;min-height:1px!important;background:#29415e!important;margin:5px 8px!important;width:auto!important;";menu.append(d);};
   addMenuButton(row.is_pinned?"Unpin":"Pin","pin",async()=>{const {error}=await client.from("ai_chat_conversations").update({is_pinned:!row.is_pinned}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not update pin.");return;}await renderRecentDesktopChats(client);});
   addMenuButton("Rename","rename",async()=>{const next=prompt("Rename this chat",row.title||"New chat");if(!next?.trim())return;const title=next.trim().slice(0,120);const {error}=await client.from("ai_chat_conversations").update({title}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not rename this chat.");return;}if(desktopConversationId===row.id)setChatTitle(title);await renderRecentDesktopChats(client);});
   addMenuButton("Share","project",async()=>{alert("Chat sharing is not connected yet.");});
@@ -120,6 +120,8 @@ async function renderRecentDesktopChats(client){
    menu.style.left=Math.max(8,Math.min(window.innerWidth-248,rect.right-240))+"px";
    menu.style.top=Math.max(8,Math.min(window.innerHeight-390,rect.top-8))+"px";
    document.body.append(menu);menu.classList.remove("hidden");menu.style.display="flex";
+   const closeOutside=ev=>{if(!menu.isConnected){document.removeEventListener("pointerdown",closeOutside,true);return;}if(menu.contains(ev.target)||more.contains(ev.target))return;menu.remove();document.removeEventListener("pointerdown",closeOutside,true);};
+   document.addEventListener("pointerdown",closeOutside,true);
   });
   wrap.append(button,more);list.append(wrap);
  }
