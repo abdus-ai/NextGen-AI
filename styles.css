@@ -100,11 +100,11 @@
 @media screen and (min-width:701px){
   #home .composer .send,
   #conversation #form2 .send{
-    width:60px!important;height:60px!important;min-width:60px!important;min-height:60px!important;
+    width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
     padding:0!important;border:0!important;border-radius:50%!important;
     display:grid!important;place-items:center!important;
     background:#315fc8!important;color:#fff!important;
-    font-size:32px!important;font-weight:500!important;line-height:1!important;
+    font-size:32px!important;font-weight:900!important;line-height:1!important;
     box-shadow:none!important;
   }
 }
