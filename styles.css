@@ -783,6 +783,8 @@
 }
 
 
+}
+
 /* Desktop sidebar logo: reserve a fixed visible slot beside the sidebar controls. */
 @media screen and (min-width:701px){
  .sidehead{position:relative!important;justify-content:flex-start!important;overflow:visible!important;}
@@ -1291,4 +1293,15 @@
  #conversation #form2.has-message .voice-mode{display:none!important;}
  #conversation #form2:not(.has-message) .voice-mode{display:grid!important;}
  #conversation #form2.has-message .mic-control{display:grid!important;}
+}
+
+
+/* Final desktop conversation composer alignment: one centered horizontal row. */
+@media screen and (min-width:701px){
+ #conversation #form2.bottomComposer{display:grid!important;grid-template-columns:36px minmax(0,1fr) auto!important;grid-template-rows:54px!important;align-items:center!important;column-gap:8px!important;height:54px!important;min-height:54px!important;padding:6px 12px 6px 16px!important;margin-top:auto!important;transform:translateY(-8px)!important;}
+ #conversation #form2 .controls{display:contents!important;}
+ #conversation #form2 .control-left{grid-column:1!important;grid-row:1!important;display:flex!important;align-items:center!important;}
+ #conversation #form2 textarea{grid-column:2!important;grid-row:1!important;width:100%!important;min-width:0!important;height:28px!important;min-height:28px!important;max-height:28px!important;margin:0!important;padding:4px 2px!important;align-self:center!important;}
+ #conversation #form2 .control-right{grid-column:3!important;grid-row:1!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:12px!important;white-space:nowrap!important;}
+ #conversation #form2 .think-control{display:inline-flex!important;align-items:center!important;white-space:nowrap!important;}
 }
