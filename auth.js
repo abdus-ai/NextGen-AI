@@ -9,6 +9,7 @@ function build(){
  if(!window.supabase?.createClient){toast("Sign-in service could not load. Please refresh and try again.");return;}
  client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  window.nextgenSupabaseClient=client;
+ window.dispatchEvent(new Event("nextgen-supabase-ready"));
  const modal=el("div",{id:"ngAuthModal","aria-hidden":"true"});
   modal.style.cssText="display:none;position:fixed;inset:0;z-index:100000;background:rgba(7,19,38,.79);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:18px;box-sizing:border-box;";modal.innerHTML=`
  <div class="ng-auth-card" role="dialog" aria-modal="true" aria-labelledby="ngAuthTitle">
