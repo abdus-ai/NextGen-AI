@@ -71,13 +71,13 @@ async function renderRecentDesktopChats(client){
   const empty=document.createElement("div");empty.className="history-empty";empty.textContent="No chats yet";list.append(empty);return;
  }
  for(const row of rows){
-  const wrap=document.createElement("div");wrap.className="history-row";
+  const wrap=document.createElement("div");wrap.className="history-row";wrap.style.cssText="position:relative;display:flex!important;flex-direction:row!important;align-items:center!important;width:100%;min-width:0;gap:2px;";
   const button=document.createElement("button");
-  button.type="button";button.className="history-item";button.textContent=row.title||"New chat";
+  button.type="button";button.className="history-item";button.style.cssText="display:block;flex:1 1 auto;width:0;min-width:0;";button.textContent=row.title||"New chat";
   button.dataset.conversationId=row.id;button.title=button.textContent;
   button.addEventListener("click",()=>openDesktopConversation(client,row.id,row.title||"New chat"));
   const more=document.createElement("button");more.type="button";more.className="history-more";
-  more.textContent="•••";more.title="Chat options";more.setAttribute("aria-label","Chat options");
+  more.style.cssText="display:flex!important;flex:0 0 30px!important;align-items:center;justify-content:center;width:30px;height:28px;margin-left:auto;border-radius:7px;background:transparent;color:var(--fg);font-size:12px;letter-spacing:1px;";more.textContent="•••";more.title="Chat options";more.setAttribute("aria-label","Chat options");
   const menu=document.createElement("div");menu.className="history-actions hidden";
   const rename=document.createElement("button");rename.type="button";rename.textContent="Rename";
   rename.addEventListener("click",async()=>{
