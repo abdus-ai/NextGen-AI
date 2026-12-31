@@ -82,6 +82,8 @@ async function renderRecentDesktopChats(client){
   const more=document.createElement("button");more.type="button";more.className="history-more";
   more.style.cssText="display:flex!important;flex:0 0 30px!important;align-items:center;justify-content:center;width:30px;height:28px;margin-left:auto;border-radius:7px;background:transparent;color:var(--fg);font-size:12px;letter-spacing:1px;";more.textContent="•••";more.title="Chat options";more.setAttribute("aria-label","Chat options");
   const menu=document.createElement("div");menu.className="history-actions hidden";
+  menu.style.cssText="position:absolute!important;z-index:9999!important;right:30px!important;top:50%!important;transform:translateY(-50%)!important;width:184px!important;min-width:184px!important;box-sizing:border-box!important;padding:8px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:3px!important;background:#f8fafc!important;color:#101827!important;border:1px solid #d8e0e9!important;border-radius:16px!important;box-shadow:0 14px 38px #0005!important;";
+  menu.classList.add("hidden");
   const iconPaths={
    pin:'<path d="m16 3 5 5-6 6-4-1-5 5-3-3 5-5-1-4 6-6Z"/><path d="m14 10 4 4"/>',
    rename:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/>',
@@ -94,7 +96,7 @@ async function renderRecentDesktopChats(client){
   const addMenuButton=(label,kind,handler,danger=false,arrow=false)=>{
    const b=document.createElement("button");b.type="button";b.className=danger?"danger":"";
    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("width","18");svg.setAttribute("height","18");svg.setAttribute("fill","none");svg.setAttribute("stroke","currentColor");svg.setAttribute("stroke-width","1.8");svg.setAttribute("stroke-linecap","round");svg.setAttribute("stroke-linejoin","round");svg.setAttribute("aria-hidden","true");svg.innerHTML=iconPaths[kind];
-   const text=document.createElement("span");text.textContent=label;b.append(svg,text);
+   const text=document.createElement("span");text.textContent=label;b.style.cssText="display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;width:100%!important;min-width:0!important;height:36px!important;min-height:36px!important;box-sizing:border-box!important;padding:0 10px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:"+(danger?"#dc294c":"#172033")+"!important;font-size:11px!important;font-weight:500!important;line-height:1.2!important;text-align:left!important;letter-spacing:0!important;";svg.style.cssText="display:block!important;flex:0 0 18px!important;width:18px!important;height:18px!important;";text.style.cssText="display:block!important;flex:1 1 auto!important;font-size:11px!important;line-height:1.2!important;";b.append(svg,text);
    if(arrow){const ar=document.createElementNS("http://www.w3.org/2000/svg","svg");ar.setAttribute("viewBox","0 0 24 24");ar.setAttribute("width","16");ar.setAttribute("height","16");ar.setAttribute("fill","none");ar.setAttribute("stroke","currentColor");ar.setAttribute("stroke-width","2");ar.innerHTML=iconPaths.chevron;b.append(ar);}
    b.addEventListener("click",async()=>{menu.classList.add("hidden");await handler();});menu.append(b);return b;
   };
