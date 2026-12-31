@@ -65,6 +65,15 @@
  .composer .control-right{grid-column:3!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:flex-end!important}
 }
 
+/* Keep the desktop conversation composer visible after the first message. */
+@media screen and (min-width:701px){
+  #conversation{display:flex!important;flex:1 1 auto!important;min-height:0!important;width:100%!important;max-width:850px!important;}
+  #conversation.hidden{display:none!important;}
+  #conversation #messages{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;width:100%!important;}
+  #conversation #form2.bottomComposer{display:flex!important;flex:0 0 auto!important;width:100%!important;min-height:58px!important;margin-top:auto!important;position:relative!important;z-index:2!important;}
+  #conversation #form2 textarea{min-width:0!important;}
+}
+
 /* Desktop home composer: replace voice-mode with Send while typing. */
 @media(min-width:701px){#form.composer:not(.has-message)>.controls .send{display:none!important}#form.composer.has-message>.controls .voice-mode{display:none!important}}
 
