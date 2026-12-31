@@ -1,4 +1,24 @@
-const $=s=>document.querySelector(s);const side=$("#sidebar"),scrim=$("#scrim");function sideOpen(v){side?.classList.toggle("open",v);scrim?.classList.toggle("visible",v)}$("#open")?.addEventListener("click",()=>sideOpen(true));$("#collapse")?.addEventListener("click",()=>sideOpen(false));scrim?.addEventListener("click",()=>sideOpen(false));$("#androidAttach")?.addEventListener("click",()=>$("#files").click());$("#attach")?.addEventListener("click",()=>$("#files").click());$("#attach2")?.addEventListener("click",()=>$("#files").click());$("#new")?.addEventListener("click",()=>{sideOpen(false);desktopConversationId=null;desktopChatHistory.length=0;desktopHistoryLoaded=true;try{localStorage.removeItem("nextgen_desktop_conversation_id");}catch(_){}const host=$("#messages");if(host)host.replaceChildren();setChatTitle("New chat");$("#home").classList.remove("hidden");$("#conversation").classList.add("hidden");$("#prompt")?.focus()});$("#profile")?.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();window.location.href="settings.html";});$("#accountMenu")?.addEventListener("click",e=>{const b=e.target.closest("[data-account-action]");if(!b)return;const action=b.dataset.accountAction;if(action==="signout"){return;}if(action==="settings"){window.location.href="settings.html";return;}if(action==="account"){return;}const messages={upgrade:"Upgrade plan page is not connected yet.",personalization:"Personalization settings are not connected yet.",profile:"Profile page is not connected yet.",help:"Help center is not connected yet."};const toast=$("#toolToast");if(toast){toast.textContent=messages[action]||"This option is not connected yet.";toast.classList.remove("hidden");}$("#accountMenu")?.classList.add("hidden");});$("#theme")?.addEventListener("click",()=>document.documentElement.dataset.theme=document.documentElement.dataset.theme==="light"?"dark":"light");function autosize(t){if(!t)return;t.addEventListener("input",()=>{t.style.height="auto";t.style.height=Math.min(t.scrollHeight,180)+"px"})}autosize($("#prompt"));autosize($("#prompt2"));const desktopHomeForm=$("#form"),desktopHomePrompt=$("#prompt");function syncDesktopSend(){if(desktopHomeForm&&desktopHomePrompt)desktopHomeForm.classList.toggle("has-message",!!desktopHomePrompt.value.trim())}desktopHomePrompt?.addEventListener("input",syncDesktopSend);syncDesktopSend();document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{const p=$("#prompt");if(p){p.value=b.dataset.prompt;p.focus()}}));$("#search")?.addEventListener("click",()=>{const q=prompt("Search your chats");if(q)alert("Chat search will be connected to your account history in a later update.")});const desktopChatHistory=[];
+const $=s=>document.querySelector(s);const side=$("#sidebar"),scrim=$("#scrim");function sideOpen(v){side?.classList.toggle("open",v);scrim?.classList.toggle("visible",v)}$("#open")?.addEventListener("click",()=>sideOpen(true));$("#collapse")?.addEventListener("click",()=>sideOpen(false));scrim?.addEventListener("click",()=>sideOpen(false));$("#androidAttach")?.addEventListener("click",()=>$("#files").click());$("#attach")?.addEventListener("click",()=>$("#files").click());$("#attach2")?.addEventListener("click",()=>$("#files").click());$("#new")?.addEventListener("click",()=>{sideOpen(false);desktopConversationId=null;desktopChatHistory.length=0;desktopHistoryLoaded=true;try{localStorage.removeItem("nextgen_desktop_conversation_id");}catch(_){}const host=$("#messages");if(host)host.replaceChildren();setChatTitle("New chat");$("#home").classList.remove("hidden");$("#conversation").classList.add("hidden");$("#prompt")?.focus()});$("#profile")?.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();window.location.href="settings.html";});$("#accountMenu")?.addEventListener("click",e=>{const b=e.target.closest("[data-account-action]");if(!b)return;const action=b.dataset.accountAction;if(action==="signout"){return;}if(action==="settings"){window.location.href="settings.html";return;}if(action==="account"){return;}const messages={upgrade:"Upgrade plan page is not connected yet.",personalization:"Personalization settings are not connected yet.",profile:"Profile page is not connected yet.",help:"Help center is not connected yet."};const toast=$("#toolToast");if(toast){toast.textContent=messages[action]||"This option is not connected yet.";toast.classList.remove("hidden");}$("#accountMenu")?.classList.add("hidden");});$("#theme")?.addEventListener("click",()=>document.documentElement.dataset.theme=document.documentElement.dataset.theme==="light"?"dark":"light");function autosize(t){if(!t)return;t.addEventListener("input",()=>{t.style.height="auto";t.style.height=Math.min(t.scrollHeight,180)+"px"})}autosize($("#prompt"));autosize($("#prompt2"));const desktopHomeForm=$("#form"),desktopHomePrompt=$("#prompt");function syncDesktopSend(){if(desktopHomeForm&&desktopHomePrompt)desktopHomeForm.classList.toggle("has-message",!!desktopHomePrompt.value.trim())}desktopHomePrompt?.addEventListener("input",syncDesktopSend);syncDesktopSend();document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{const p=$("#prompt");if(p){p.value=b.dataset.prompt;p.focus()}}));$("#search")?.addEventListener("click",async()=>{
+ const q=prompt("Search your chats");if(!q?.trim())return;
+ const client=window.nextgenSupabaseClient;if(!client)return;
+ const list=$("#history");if(!list)return;
+ const term=q.trim();
+ const {data:authData}=await client.auth.getUser();const user=authData?.user;if(!user)return;
+ const {data:titles,error:titleError}=await client.from("ai_chat_conversations").select("id,title,updated_at").eq("owner_id",user.id).ilike("title",`%${term}%`).order("updated_at",{ascending:false}).limit(25);
+ if(titleError){console.warn("Chat title search failed",titleError);return;}
+ const {data:matches,error:messageError}=await client.from("ai_chat_messages").select("conversation_id").eq("owner_id",user.id).ilike("content",`%${term}%`).limit(100);
+ if(messageError)console.warn("Chat message search failed",messageError);
+ const ids=new Set((matches||[]).map(x=>x.conversation_id));
+ const combined=[...(titles||[])];
+ if(ids.size){
+  const {data:messageChats}=await client.from("ai_chat_conversations").select("id,title,updated_at").eq("owner_id",user.id).in("id",[...ids]).order("updated_at",{ascending:false}).limit(25);
+  const seen=new Set(combined.map(x=>x.id));for(const row of messageChats||[])if(!seen.has(row.id)){combined.push(row);seen.add(row.id);}
+ }
+ list.replaceChildren();
+ if(!combined.length){const empty=document.createElement("div");empty.className="history-empty";empty.textContent="No matching chats";list.append(empty);}
+ else for(const row of combined){const b=document.createElement("button");b.type="button";b.className="history-item";b.textContent=row.title||"New chat";b.title=b.textContent;b.dataset.conversationId=row.id;b.addEventListener("click",()=>openDesktopConversation(client,row.id,row.title||"New chat"));list.append(b);}
+ const toast=$("#toolToast");if(toast){toast.textContent="Search results for: "+term;toast.classList.remove("hidden");}
+});const desktopChatHistory=[];
 let desktopChatBusy=false;
 let desktopConversationId=null;
 let desktopHistoryLoaded=false;
@@ -237,9 +257,42 @@ androidTitleButton?.addEventListener("click",()=>toggleChatTitleMenu(androidTitl
 document.addEventListener("click",e=>{if(chatTitleMenu&&!chatTitleMenu.classList.contains("hidden")&&!chatTitleMenu.contains(e.target)&&e.target!==chatTitleButton&&e.target!==androidTitleButton)toggleChatTitleMenu(null,false);});
 chatTitleMenu?.querySelectorAll("[data-chat-action]").forEach(item=>item.addEventListener("click",()=>{
  const action=item.dataset.chatAction;
- if(action==="rename"){const next=prompt("Rename this chat",activeChatTitle);if(next?.trim())setChatTitle(next.trim());}
+ if(action==="rename"){
+  const next=prompt("Rename this chat",activeChatTitle);
+  if(next?.trim()){
+   const title=next.trim().slice(0,120);const client=window.nextgenSupabaseClient;
+   if(!desktopConversationId||!client){const toast=$("#toolToast");if(toast){toast.textContent="Send a message first to save and rename this chat.";toast.classList.remove("hidden");}}
+   else{
+    const {data:authData}=await client.auth.getUser();const user=authData?.user;
+    if(user){
+     const {error}=await client.from("ai_chat_conversations").update({title}).eq("id",desktopConversationId).eq("owner_id",user.id);
+     if(error){console.warn("Rename chat failed",error);const toast=$("#toolToast");if(toast){toast.textContent="Could not rename this chat.";toast.classList.remove("hidden");}}
+     else{setChatTitle(title);await renderRecentDesktopChats(client);}
+    }
+   }
+  }
+ }
  else if(action==="copy-link"){const link=window.location.href;const toast=$("#toolToast");const showCopied=()=>{if(toast){toast.textContent="Link copied. This link opens NextGen AI; individual chat sharing is not connected yet.";toast.classList.remove("hidden");}};if(navigator.clipboard?.writeText){navigator.clipboard.writeText(link).then(showCopied).catch(()=>{prompt("Copy this link:",link);});}else{prompt("Copy this link:",link);}}
- else if(action==="delete"){if(confirm("Delete this chat from the current view?")){setChatTitle("New chat");$("#messages")?.replaceChildren();$("#conversation")?.classList.add("hidden");$("#home")?.classList.remove("hidden");}}
+ else if(action==="delete"){
+  if(confirm("Permanently delete this chat and all its messages?")){
+   const client=window.nextgenSupabaseClient;const id=desktopConversationId;
+   if(!client||!id){const toast=$("#toolToast");if(toast){toast.textContent="This chat has not been saved yet.";toast.classList.remove("hidden");}}
+   else{
+    const {data:authData}=await client.auth.getUser();const user=authData?.user;
+    if(user){
+     const {error:messagesError}=await client.from("ai_chat_messages").delete().eq("conversation_id",id).eq("owner_id",user.id);
+     const {error:chatError}=messagesError?{error:messagesError}:await client.from("ai_chat_conversations").delete().eq("id",id).eq("owner_id",user.id);
+     if(chatError){console.warn("Delete chat failed",chatError);const toast=$("#toolToast");if(toast){toast.textContent="Could not delete this chat.";toast.classList.remove("hidden");}}
+     else{
+      desktopConversationId=null;desktopChatHistory.length=0;desktopHistoryLoaded=true;
+      try{localStorage.removeItem("nextgen_desktop_conversation_id");}catch(_){}
+      setChatTitle("New chat");$("#messages")?.replaceChildren();$("#conversation")?.classList.add("hidden");$("#home")?.classList.remove("hidden");
+      await renderRecentDesktopChats(client);
+     }
+    }
+   }
+  }
+ }
  else {const toast=$("#toolToast");if(toast){const messages={share:"Chat sharing is not connected yet.",archive:"Chat archiving is not connected yet.",pin:"Pinning chats is not connected yet.",lock:"Chat lock is not connected yet.",move:"Project organization is not connected yet."};toast.textContent=messages[action]||"This action is not connected yet.";toast.classList.remove("hidden");}}
  toggleChatTitleMenu(null,false);
 }));
