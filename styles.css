@@ -1003,7 +1003,7 @@
     white-space:nowrap!important;cursor:pointer!important;
   }
   #ngSignedOutGate .ng-gate-primary{
-    justify-content:flex-start!important;height:58px!important;min-height:58px!important;padding:8px 16px!important;gap:12px!important;
+    justify-content:center!important;text-align:center!important;height:58px!important;min-height:58px!important;padding:8px 16px!important;gap:12px!important;
     background:linear-gradient(110deg,#087eaa 0%,#2458d8 52%,#7134c7 100%)!important;color:#fff!important;
     border:1px solid #65d9ff55!important;text-align:left!important;
   }
