@@ -52,12 +52,12 @@ function build(){
   @media(min-width:701px){
    /* Desktop only: remove both oversized welcome logos and center the sign-in choices. */
    #ngSignedOutGate{padding:36px 28px!important;justify-content:center!important}
-   #ngSignedOutGate .ng-gate-brand{display:flex!important;position:absolute!important;top:22vh!important;left:0!important;width:100%!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:14px!important;margin:0!important;transform:none!important}
+   #ngSignedOutGate .ng-gate-brand{display:flex!important;position:absolute!important;top:12vh!important;left:0!important;width:100%!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:14px!important;margin:0!important;transform:none!important}
    #ngSignedOutGate .ng-gate-app-icon{display:block!important;width:76px!important;height:76px!important;max-width:76px!important;max-height:76px!important;object-fit:contain!important}
    #ngSignedOutGate .ng-gate-wordmark{display:block!important;width:260px!important;max-width:50vw!important;height:auto!important;max-height:58px!important;object-fit:contain!important}
    #ngSignedOutGate .ng-gate-actions{
-     position:relative!important;left:auto!important;bottom:auto!important;
-     transform:none!important;width:min(100%,440px)!important;
+     position:absolute!important;left:50%!important;bottom:7vh!important;
+     transform:translateX(-50%)!important;width:min(100%,440px)!important;
      gap:10px!important;margin:0!important;
    }
    #ngSignedOutGate .ng-gate-actions button{
