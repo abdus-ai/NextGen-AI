@@ -74,7 +74,7 @@ async function renderRecentDesktopChats(client){
  let archivedHeadingShown=false;
  for(const row of rows){
   if(row.archived_at&&!archivedHeadingShown){const h=document.createElement("div");h.className="history-section-label";h.textContent="Archived";list.append(h);archivedHeadingShown=true;}
-  const wrap=document.createElement("div");wrap.className="history-row";wrap.style.cssText="position:relative;display:flex!important;flex-direction:row!important;align-items:center!important;width:100%;min-width:0;gap:2px;border-radius:8px;padding-right:2px;transition:background .15s ease;";wrap.addEventListener("mouseenter",()=>{for(const action of [pinButton,more]){action.style.opacity="1";action.style.background="rgba(255,255,255,.10)";}});wrap.addEventListener("mouseleave",()=>{for(const action of [pinButton,more]){action.style.opacity="0";action.style.background="transparent";}});
+  const wrap=document.createElement("div");wrap.className="history-row";wrap.style.cssText="position:relative;display:flex!important;flex-direction:row!important;align-items:center!important;width:100%;min-width:0;gap:2px;border-radius:8px;padding-right:2px;transition:background .15s ease;";wrap.addEventListener("mouseenter",()=>{actionGroup.style.background="rgba(255,255,255,.10)";pinButton.style.opacity="1";more.style.opacity="1";});wrap.addEventListener("mouseleave",()=>{actionGroup.style.background="transparent";pinButton.style.opacity="0";more.style.opacity="0";});wrap.addEventListener("mouseenter",()=>{for(const action of [pinButton,more]){action.style.opacity="1";action.style.background="rgba(255,255,255,.10)";}});wrap.addEventListener("mouseleave",()=>{for(const action of [pinButton,more]){action.style.opacity="0";action.style.background="transparent";}});
   const button=document.createElement("button");
   button.type="button";button.className="history-item";button.style.cssText="display:block;flex:1 1 auto;width:0;min-width:0;";button.textContent=row.title||"New chat";
   button.dataset.conversationId=row.id;button.title=button.textContent;
@@ -87,6 +87,7 @@ async function renderRecentDesktopChats(client){
   const pinSvg=document.createElementNS("http://www.w3.org/2000/svg","svg");pinSvg.setAttribute("viewBox","0 0 24 24");pinSvg.setAttribute("width","17");pinSvg.setAttribute("height","17");pinSvg.setAttribute("fill","none");pinSvg.setAttribute("stroke","currentColor");pinSvg.setAttribute("stroke-width","1.8");pinSvg.setAttribute("stroke-linecap","round");pinSvg.setAttribute("stroke-linejoin","round");pinSvg.innerHTML='<path d="m16 3 5 5-4 1-4 4-1 4-2 2-2-2 2-2 4-1 4-4 1-4Z"/><path d="m9 15-5 5"/>';
   pinButton.append(pinSvg);
   pinButton.addEventListener("click",async e=>{e.stopPropagation();const {error}=await client.from("ai_chat_conversations").update({is_pinned:!row.is_pinned}).eq("id",row.id).eq("owner_id",user.id);if(error){alert("Could not update pin.");return;}await renderRecentDesktopChats(client);});
+  const actionGroup=document.createElement("div");actionGroup.className="history-row-actions";actionGroup.style.cssText="display:flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;gap:2px!important;padding:2px!important;border-radius:10px!important;background:transparent!important;transition:background .15s ease!important;";actionGroup.append(pinButton,more);
   const menu=document.createElement("div");menu.className="history-actions hidden";
   menu.style.cssText="position:fixed!important;z-index:999999!important;width:240px!important;min-width:240px!important;box-sizing:border-box!important;padding:8px!important;display:none!important;flex-direction:column!important;align-items:stretch!important;gap:2px!important;background:#10233b!important;color:#f1f5fb!important;border:1px solid #29415e!important;border-radius:16px!important;box-shadow:0 12px 32px rgba(0,0,0,.42)!important;";
   menu.classList.add("hidden");
@@ -131,7 +132,7 @@ async function renderRecentDesktopChats(client){
    const closeOutside=ev=>{if(!menu.isConnected){document.removeEventListener("pointerdown",closeOutside,true);return;}if(menu.contains(ev.target)||more.contains(ev.target))return;menu.remove();document.removeEventListener("pointerdown",closeOutside,true);};
    document.addEventListener("pointerdown",closeOutside,true);
   });
-  wrap.append(button,pinButton,more);list.append(wrap);
+  wrap.append(button,actionGroup);list.append(wrap);
  }
 }
 async function openDesktopConversation(client,id,title,isLocked=false){
