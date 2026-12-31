@@ -57,7 +57,7 @@ function build(){
    #ngSignedOutGate .ng-gate-wordmark{display:block!important;width:260px!important;max-width:50vw!important;height:auto!important;max-height:58px!important;object-fit:contain!important}
    #ngSignedOutGate .ng-gate-actions{
      position:absolute!important;left:50%!important;bottom:10vh!important;
-     transform:translate(-50%,-32px)!important;width:min(100%,440px)!important;
+     transform:translate(-50%,-48px)!important;width:min(100%,440px)!important;
      gap:10px!important;margin:0!important;
    }
    #ngSignedOutGate .ng-gate-actions button{
