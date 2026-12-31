@@ -65,6 +65,15 @@
  .composer .control-right{grid-column:3!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:flex-end!important}
 }
 
+/* Desktop viewport fit: keep the app inside one visible screen without page scrolling. */
+@media screen and (min-width:701px){
+  html,body{height:100%!important;min-height:0!important;overflow:hidden!important;}
+  .layout{height:100dvh!important;min-height:0!important;max-height:100dvh!important;overflow:hidden!important;}
+  .layout>main{min-height:0!important;height:100%!important;overflow:hidden!important;}
+  #home,#conversation{min-height:0!important;overflow:hidden!important;}
+  #home{flex:1 1 auto!important;}
+}
+
 /* Keep the desktop conversation composer visible after the first message. */
 @media screen and (min-width:701px){
   #conversation{display:flex!important;flex:1 1 auto!important;min-height:0!important;width:100%!important;max-width:850px!important;}
