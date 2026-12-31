@@ -74,13 +74,13 @@ async function renderRecentDesktopChats(client){
  let archivedHeadingShown=false;
  for(const row of rows){
   if(row.archived_at&&!archivedHeadingShown){const h=document.createElement("div");h.className="history-section-label";h.textContent="Archived";list.append(h);archivedHeadingShown=true;}
-  const wrap=document.createElement("div");wrap.className="history-row";wrap.style.cssText="position:relative;display:flex!important;flex-direction:row!important;align-items:center!important;width:100%;min-width:0;gap:2px;";
+  const wrap=document.createElement("div");wrap.className="history-row";wrap.style.cssText="position:relative;display:flex!important;flex-direction:row!important;align-items:center!important;width:100%;min-width:0;gap:2px;border-radius:8px;padding-right:2px;transition:background .15s ease;";wrap.addEventListener("mouseenter",()=>{pinButton.style.background="rgba(120,160,200,.18)";more.style.background="rgba(120,160,200,.18)";});wrap.addEventListener("mouseleave",()=>{pinButton.style.background="transparent";more.style.background="transparent";});
   const button=document.createElement("button");
   button.type="button";button.className="history-item";button.style.cssText="display:block;flex:1 1 auto;width:0;min-width:0;";button.textContent=row.title||"New chat";
   button.dataset.conversationId=row.id;button.title=button.textContent;
   button.addEventListener("click",()=>openDesktopConversation(client,row.id,row.title||"New chat",!!row.is_locked));
   const more=document.createElement("button");more.type="button";more.className="history-more";
-  more.style.cssText="display:flex!important;flex:0 0 30px!important;align-items:center;justify-content:center;width:30px;height:28px;margin-left:auto;border-radius:7px;background:transparent;color:var(--fg);font-size:12px;letter-spacing:1px;";more.textContent="•••";more.title="Chat options";more.setAttribute("aria-label","Chat options");
+  more.style.cssText="display:flex!important;flex:0 0 30px!important;align-items:center;justify-content:center;width:30px;height:28px;margin-left:0;border-radius:7px;background:transparent;color:var(--fg);font-size:12px;letter-spacing:1px;";more.textContent="•••";more.title="Chat options";more.setAttribute("aria-label","Chat options");
   const pinButton=document.createElement("button");pinButton.type="button";pinButton.className="history-pin";
   pinButton.style.cssText="display:flex!important;flex:0 0 28px!important;align-items:center!important;justify-content:center!important;width:28px!important;height:28px!important;padding:0!important;margin-left:0!important;border:0!important;border-radius:7px!important;background:transparent!important;color:"+(row.is_pinned?"#55c8ff":"var(--fg)")+"!important;cursor:pointer!important;";
   pinButton.title=row.is_pinned?"Unpin chat":"Pin chat";pinButton.setAttribute("aria-label",pinButton.title);
@@ -129,7 +129,7 @@ async function renderRecentDesktopChats(client){
    const closeOutside=ev=>{if(!menu.isConnected){document.removeEventListener("pointerdown",closeOutside,true);return;}if(menu.contains(ev.target)||more.contains(ev.target))return;menu.remove();document.removeEventListener("pointerdown",closeOutside,true);};
    document.addEventListener("pointerdown",closeOutside,true);
   });
-  wrap.append(button,more,pinButton);list.append(wrap);
+  wrap.append(button,pinButton,more);list.append(wrap);
  }
 }
 async function openDesktopConversation(client,id,title,isLocked=false){
