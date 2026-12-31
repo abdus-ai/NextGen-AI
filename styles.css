@@ -1210,3 +1210,18 @@
  #history .history-actions button:hover{background:#243b57;}
  #history .history-actions button.danger{color:#ff8585;}
 }
+
+
+@media screen and (min-width:701px){
+ #history .history-actions{min-width:112px!important;padding:3px!important;}
+ #history .history-actions button,
+ #history .history-actions button.danger{
+  font-size:9px!important;
+  line-height:1!important;
+  font-weight:400!important;
+  height:23px!important;
+  min-height:23px!important;
+  padding:0 7px!important;
+  letter-spacing:0!important;
+ }
+}
