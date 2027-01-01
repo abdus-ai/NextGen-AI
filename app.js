@@ -254,29 +254,31 @@ function ensureAndroidMessageList(){
 }
 function renderAndroidMarkdown(container,source){
  container.replaceChildren();
- const lines=String(source??'').replaceAll(String.fromCharCode(13),'').split(String.fromCharCode(10));
+ const raw=String(source??'').replaceAll(String.fromCharCode(13),'');
+ const lines=raw.split(String.fromCharCode(10));
  let list=null,code=null,paragraph=[];
- const inline=(parent,value)=>{
-  const re=new RegExp('(`[^`]+`|\\*\\*[^*]+\\*\\*|__[^_]+__|\\*[^*\\n]+\\*|_[^_\\n]+_|~~[^~]+~~)','g');
+ const inline=(parent,input)=>{
+  let value=String(input);
+  value=value.replace(/^\\s*\\*\\*\\s*(.+?)\\s*\\*\\*\\s*$/,'$1');
+  const pattern=/\\*\\*(.+?)\\*\\*|__(.+?)__|`([^`]+)`|~~(.+?)~~|(?<!\\*)\\*(?!\\*)(.+?)(?<!\\*)\\*(?!\\*)|(?<!_)_(?!_)(.+?)(?<!_)_(?!_)/g;
   let last=0,match;
-  while((match=re.exec(value))){
+  while((match=pattern.exec(value))){
    if(match.index>last)parent.append(document.createTextNode(value.slice(last,match.index)));
-   const token=match[0],isCode=token[0]==='`',isDel=token.startsWith('~~'),isBold=token.startsWith('**')||token.startsWith('__');
-   const el=document.createElement(isCode?'code':isDel?'del':isBold?'strong':'em');
-   el.textContent=isCode?token.slice(1,-1):isDel?token.slice(2,-2):isBold?token.slice(2,-2):token.slice(1,-1);
-   parent.append(el);last=re.lastIndex;
+   const bold=match[1]??match[2],codeText=match[3],del=match[4],italic=match[5]??match[6];
+   const tag=bold!==undefined?'strong':codeText!==undefined?'code':del!==undefined?'del':'em';
+   const el=document.createElement(tag);el.textContent=bold??codeText??del??italic;parent.append(el);last=pattern.lastIndex;
   }
   if(last<value.length)parent.append(document.createTextNode(value.slice(last)));
  };
  const flush=()=>{if(paragraph.length){const p=document.createElement('p');p.style.margin='0 0 10px';inline(p,paragraph.join(' '));container.append(p);paragraph=[];}};
  for(const line of lines){
   if(line.trim().startsWith('```')){flush();if(code){container.append(code);code=null;}else{code=document.createElement('pre');code.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1d32;border:1px solid #40536b;border-radius:8px;padding:10px;margin:6px 0;';const c=document.createElement('code');code.append(c);code._code=c;}continue;}
-  if(code){code._code.append(document.createTextNode(line+'\n'));continue;}
+  if(code){code._code.append(document.createTextNode(line+'\\n'));continue;}
   const t=line.trim();
-  const heading=t.match(new RegExp('^(#{1,3})\\s+(.+)$'));
-  const bullet=t.match(new RegExp('^[-*+]\\s+(.+)$'));
-  const numbered=t.match(new RegExp('^\\d+[.)]\\s+(.+)$'));
   if(!t){flush();if(list){container.append(list);list=null;}continue;}
+  const heading=t.match(/^(#{1,3})\\s+(.+)$/);
+  const bullet=t.match(/^[-*+]\\s+(.+)$/);
+  const numbered=t.match(/^\\d+[.)]\\s+(.+)$/);
   if(heading||bullet||numbered){flush();if(heading){if(list){container.append(list);list=null;}const h=document.createElement('h'+heading[1].length);h.style.margin='8px 0';inline(h,heading[2]);container.append(h);}else{const type=numbered?'ol':'ul';if(!list||list.tagName.toLowerCase()!==type){if(list)container.append(list);list=document.createElement(type);list.style.cssText='margin:4px 0 10px;padding-left:22px;';}const li=document.createElement('li');li.style.margin='3px 0';inline(li,(bullet||numbered)[1]);list.append(li);}continue;}
   if(list){container.append(list);list=null;}paragraph.push(t);
  }
