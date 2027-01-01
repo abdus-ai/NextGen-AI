@@ -257,7 +257,7 @@ function appendAndroidMessage(role,content){
  bubble.textContent=content;
  bubble.style.cssText=role==="user"
   ?"align-self:flex-end;max-width:88%;padding:11px 15px;border-radius:18px 18px 4px 18px;background:#173b61;color:#f4f8ff;border:1px solid #285780;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5;"
-  :"align-self:flex-start;max-width:100%;padding:5px 2px;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6;";
+  :"align-self:flex-start;max-width:88%;padding:11px 15px;border-radius:18px 18px 18px 4px;background:#102b49;color:#f4f8ff;border:1px solid #234b70;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6;";
  list.appendChild(bubble);list.scrollTop=list.scrollHeight;return bubble;
 }
 async function loadAndroidConversation(client){
