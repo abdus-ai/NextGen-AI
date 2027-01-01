@@ -69,25 +69,35 @@ function attachChatMessageMenu(value,node,role){
   const menu=document.createElement("div");menu.id="ngMessageMenu";
   menu.style.cssText="position:fixed;z-index:1000000;width:250px;max-width:calc(100vw - 24px);padding:12px 8px;background:#fff;color:#111827;border:1px solid #ececec;border-radius:26px;box-shadow:0 10px 36px rgba(0,0,0,.22);font:16px system-ui,-apple-system,sans-serif;touch-action:pan-y;";
   const stamp=document.createElement("div");stamp.textContent="Today, "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});stamp.style.cssText="padding:8px 16px 14px;color:#929292;font-size:15px;";menu.append(stamp);
-  const add=(label,action)=>{
-   const b=document.createElement("button");b.type="button";b.textContent=label;
-   b.style.cssText="display:flex;align-items:center;width:100%;min-height:54px;padding:10px 16px;border:0;border-radius:12px;background:transparent;color:#111827;text-align:left;font:500 16px system-ui,sans-serif;";
+  const icons={
+   copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
+   select:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+   edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/>',
+   share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7.4 6.6 4.4"/>'
+  };
+  const add=(icon,label,action)=>{
+   const b=document.createElement("button");b.type="button";
+   b.style.cssText="display:flex;align-items:center;gap:18px;width:100%;min-height:54px;padding:10px 16px;border:0;border-radius:12px;background:transparent;color:#111827;text-align:left;font:500 16px system-ui,sans-serif;";
+   const svg=document.createElement("span");svg.setAttribute("aria-hidden","true");
+   svg.style.cssText="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:0 0 24px;";
+   svg.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+icons[icon]+'</svg>';
+   const text=document.createElement("span");text.textContent=label;b.append(svg,text);
    b.addEventListener("click",e=>{e.stopPropagation();menu.remove();action();});menu.append(b);
   };
   // One consistent popup for every message; only the Edit action is user-message specific.
-  add("▢   Copy",()=>copyChatMessage(value,node));
-  add("▤   Select text",()=>{
+  add("copy","Copy",()=>copyChatMessage(value,node));
+  add("select","Select text",()=>{
    node.style.userSelect="text";node.style.webkitUserSelect="text";
    const range=document.createRange();range.selectNodeContents(node);
    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
   });
   if(role==="user"){
-   add("✎   Edit message",()=>{
+   add("edit","Edit message",()=>{
     const input=window.innerWidth<=700?document.querySelector("#androidPrompt"):document.querySelector("#prompt");
     if(input){input.value=value;input.focus();input.dispatchEvent(new Event("input",{bubbles:true}));}
    });
   }
-  add("♧   Share",()=>copyChatMessage(value,node));
+  add("share","Share",()=>copyChatMessage(value,node));
   document.body.append(menu);
   const rect=menu.getBoundingClientRect();
   menu.style.left=Math.max(12,Math.min(x,window.innerWidth-rect.width-12))+"px";
