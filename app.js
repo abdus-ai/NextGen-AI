@@ -92,6 +92,18 @@ function attachChatMessageMenu(value,node,role){
   const rect=menu.getBoundingClientRect();
   menu.style.left=Math.max(12,Math.min(x,window.innerWidth-rect.width-12))+"px";
   menu.style.top=Math.max(12,Math.min(y,window.innerHeight-rect.height-12))+"px";
+  // Dismiss when the user taps anywhere outside the popup.
+  const outsideTap=event=>{
+   if(!menu.contains(event.target)){
+    menu.remove();
+    document.removeEventListener("pointerdown",outsideTap,true);
+    document.removeEventListener("touchstart",outsideTap,true);
+   }
+  };
+  setTimeout(()=>{
+   document.addEventListener("pointerdown",outsideTap,true);
+   document.addEventListener("touchstart",outsideTap,true);
+  },0);
  };
  node.addEventListener("contextmenu",event=>{event.preventDefault();event.stopPropagation();openMenu(event.clientX||node.getBoundingClientRect().left,event.clientY||node.getBoundingClientRect().top);});
  node.addEventListener("touchstart",event=>{
