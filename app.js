@@ -288,6 +288,17 @@ function appendAndroidMessage(role,content){
  const list=ensureAndroidMessageList(),bubble=document.createElement('div');
  if(role==='user')bubble.textContent=content;else renderAndroidMarkdown(bubble,content);
  bubble.style.cssText=role==='user'?'align-self:flex-end;max-width:88%;padding:11px 15px;border-radius:18px 18px 4px 18px;background:#173b61;color:#f4f8ff;border:1px solid #285780;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5;':'align-self:flex-start;max-width:88%;padding:11px 15px;border-radius:18px 18px 18px 4px;background:#263449;color:#f4f8ff;border:1px solid #53657a;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6;'
+ bubble.title="Tap to copy message";
+ bubble.style.cursor="pointer";
+ bubble.addEventListener("click",async()=>{
+  try{
+   await navigator.clipboard.writeText(content);
+   const oldTitle=bubble.title;bubble.title="Copied";
+   setTimeout(()=>{bubble.title=oldTitle;},1200);
+  }catch(err){
+   console.warn("Could not copy chat message",err);
+  }
+ });
  list.appendChild(bubble);list.scrollTop=list.scrollHeight;return bubble;
 }
 async function loadAndroidConversation(client){
