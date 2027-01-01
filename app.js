@@ -229,7 +229,7 @@ async function sendDesktopMessage(promptElement,fromHome){
  promptElement.value="";promptElement.style.height="";
  const pending=appendDesktopMessage("assistant","Thinking…");
  try{
-  const {data,error}=await client.functions.invoke("nextgen-ai-chat",{body:{provider:"auto",conversationId:desktopConversationId,messages:[{role:"system",content:"You are NextGen AI, a highly capable, accurate, helpful multilingual assistant. Maintain continuity with the conversation history, respond accurately in the user language, and do not claim capabilities or facts you cannot verify."},...desktopChatHistory.slice(-28)]}});
+  const {data,error}=await client.functions.invoke("nextgen-ai-chat",{body:{provider:"auto",conversationId:desktopConversationId,messages:[{role:"system",content:"You are NextGen AI, a highly capable, accurate, helpful multilingual assistant. Maintain continuity with the conversation history, respond accurately in the user language, and do not claim capabilities or facts you cannot verify. If the user writes in Assamese (including Romanized Assamese), reply in natural, standard Assamese (অসমীয়া), preferably in Assamese script. Do not answer in Bengali or mix Bengali vocabulary, spelling, or grammar into Assamese. Use Romanized Assamese only when the user explicitly requests it. Keep the language consistent throughout the reply."},...desktopChatHistory.slice(-28)]}});
   if(error)throw error;
   if(!data?.answer)throw new Error(data?.error||"The AI service returned no answer.");
   pending.textContent=data.answer;
@@ -337,7 +337,7 @@ async function sendAndroidMessage(){
  try{
   const {data,error}=await client.functions.invoke("nextgen-ai-chat",{body:{
    provider:"auto",conversationId:androidConversationId,
-   messages:[{role:"system",content:"You are NextGen AI, a highly capable, accurate, helpful multilingual assistant. Maintain continuity with the conversation history, respond accurately in the user language, and do not claim capabilities or facts you cannot verify."+(androidThinkEnabled?" Use a deliberate reasoning approach: carefully analyze the problem, check assumptions, and provide a well-structured, accurate answer. Do not reveal hidden chain-of-thought; give a concise explanation of the conclusion.":"")},...androidHistory.slice(-28)]
+   messages:[{role:"system",content:"You are NextGen AI, a highly capable, accurate, helpful multilingual assistant. Maintain continuity with the conversation history, respond accurately in the user language, and do not claim capabilities or facts you cannot verify. If the user writes in Assamese (including Romanized Assamese), reply in natural, standard Assamese (অসমীয়া), preferably in Assamese script. Do not answer in Bengali or mix Bengali vocabulary, spelling, or grammar into Assamese. Use Romanized Assamese only when the user explicitly requests it. Keep the language consistent throughout the reply."+(androidThinkEnabled?" Use a deliberate reasoning approach: carefully analyze the problem, check assumptions, and provide a well-structured, accurate answer. Do not reveal hidden chain-of-thought; give a concise explanation of the conclusion.":"")},...androidHistory.slice(-28)]
   }});
   if(error)throw error;
   if(!data?.answer)throw new Error(data?.error||"The AI service returned no answer.");
