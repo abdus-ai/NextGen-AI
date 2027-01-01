@@ -49,6 +49,15 @@ function appendDesktopMessage(role,text){
  const node=document.createElement("div");
  node.className=role==="user"?"user-message":"assistant-message";
  node.textContent=text;
+ node.title="Click to copy message";
+ node.style.cursor="pointer";
+ node.addEventListener("click",async()=>{
+  try{
+   await navigator.clipboard.writeText(text);
+   const oldTitle=node.title;node.title="Copied";
+   setTimeout(()=>{node.title=oldTitle;},1200);
+  }catch(err){console.warn("Could not copy chat message",err);}
+ });
  if(window.matchMedia("(min-width:701px)").matches){
   node.style.cssText=role==="user"
    ?"display:block;width:fit-content;max-width:min(76%,680px);margin:12px 0 12px auto;padding:12px 16px;background:#173b61;color:#f4f8ff;border:1px solid #285780;border-radius:18px 18px 4px 18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;box-sizing:border-box;"
