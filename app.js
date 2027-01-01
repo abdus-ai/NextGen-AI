@@ -252,13 +252,37 @@ function ensureAndroidMessageList(){
  if(bottom&&androidHomeView)androidHomeView.insertBefore(androidMessageList,bottom);
  return androidMessageList;
 }
+function renderAndroidMarkdown(container,source){
+ container.replaceChildren();
+ const lines=String(source??'').replace(/\\r\\n?/g,'\\n').split('\\n');
+ let list=null,code=null,paragraph=[];
+ const inline=(parent,value)=>{
+  const re=/(`[^`]+`|\\*\\*[^*]+\\*\\*|__[^_]+__|(?<!\\*)\\*[^*\\n]+\\*(?!\\*)|(?<!_)_[^_\\n]+_(?!_)|~~[^~]+~~)/g;
+  let last=0,match;
+  while((match=re.exec(value))){
+   if(match.index>last)parent.append(document.createTextNode(value.slice(last,match.index)));
+   const token=match[0],isCode=token.startsWith('`'),isDel=token.startsWith('~~'),isBold=token.startsWith('**')||token.startsWith('__');
+   const el=document.createElement(isCode?'code':isDel?'del':isBold?'strong':'em');
+   el.textContent=isCode?token.slice(1,-1):isDel?token.slice(2,-2):isBold?token.slice(2,-2):token.slice(1,-1);
+   parent.append(el);last=re.lastIndex;
+  }
+  if(last<value.length)parent.append(document.createTextNode(value.slice(last)));
+ };
+ const flush=()=>{if(paragraph.length){const p=document.createElement('p');p.style.margin='0 0 10px';inline(p,paragraph.join(' '));container.append(p);paragraph=[];}};
+ for(const line of lines){
+  if(line.trim().startsWith('```')){flush();if(code){container.append(code);code=null;}else{code=document.createElement('pre');code.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1d32;border:1px solid #40536b;border-radius:8px;padding:10px;margin:6px 0;';const c=document.createElement('code');code.append(c);code._code=c;}continue;}
+  if(code){code._code.append(document.createTextNode(line+'\\n'));continue;}
+  const t=line.trim(),heading=t.match(/^(#{1,3})\\s+(.+)$/),bullet=t.match(/^[-*+]\\s+(.+)$/),numbered=t.match(/^\\d+[.)]\\s+(.+)$/);
+  if(!t){flush();if(list){container.append(list);list=null;}continue;}
+  if(heading||bullet||numbered){flush();if(heading){if(list){container.append(list);list=null;}const h=document.createElement('h'+heading[1].length);h.style.margin='8px 0';inline(h,heading[2]);container.append(h);}else{const type=numbered?'ol':'ul';if(!list||list.tagName.toLowerCase()!==type){if(list)container.append(list);list=document.createElement(type);list.style.cssText='margin:4px 0 10px;padding-left:22px;';}const li=document.createElement('li');li.style.margin='3px 0';inline(li,(bullet||numbered)[1]);list.append(li);}continue;}
+  if(list){container.append(list);list=null;}paragraph.push(t);
+ }
+ flush();if(list)container.append(list);if(code)container.append(code);
+}
 function appendAndroidMessage(role,content){
- const list=ensureAndroidMessageList(),bubble=document.createElement("div");
- bubble.textContent=content;
- if(role!=="user"){bubble.style.setProperty("background-color","#102b49","important");bubble.style.setProperty("border","1px solid #234b70","important");bubble.style.setProperty("border-radius","18px 18px 18px 4px","important");bubble.style.setProperty("padding","11px 15px","important");bubble.style.setProperty("color","#f4f8ff","important");bubble.style.setProperty("max-width","88%","important");}
- bubble.style.cssText=role==="user"
-  ?"align-self:flex-end;max-width:88%;padding:11px 15px;border-radius:18px 18px 4px 18px;background:#173b61;color:#f4f8ff;border:1px solid #285780;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5;"
-  :"align-self:flex-start;max-width:88%;padding:11px 15px;border-radius:18px 18px 18px 4px;background:#263449;color:#f4f8ff;border:1px solid #53657a;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6;";
+ const list=ensureAndroidMessageList(),bubble=document.createElement('div');
+ if(role==='user')bubble.textContent=content;else renderAndroidMarkdown(bubble,content);
+ bubble.style.cssText=role==='user'?'align-self:flex-end;max-width:88%;padding:11px 15px;border-radius:18px 18px 4px 18px;background:#173b61;color:#f4f8ff;border:1px solid #285780;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5;':'align-self:flex-start;max-width:88%;padding:11px 15px;border-radius:18px 18px 18px 4px;background:#263449;color:#f4f8ff;border:1px solid #53657a;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6;'
  list.appendChild(bubble);list.scrollTop=list.scrollHeight;return bubble;
 }
 async function loadAndroidConversation(client){
@@ -292,7 +316,7 @@ async function sendAndroidMessage(){
   }});
   if(error)throw error;
   if(!data?.answer)throw new Error(data?.error||"The AI service returned no answer.");
-  pending.textContent=data.answer;androidHistory.push({role:"assistant",content:data.answer});
+  renderAndroidMarkdown(pending,data.answer);androidHistory.push({role:"assistant",content:data.answer});
   if(data.conversationId){androidConversationId=data.conversationId;try{localStorage.setItem("nextgen_android_conversation_id",androidConversationId);}catch(_){}}
   if(typeof renderRecentDesktopChats==="function")await renderRecentDesktopChats(client);
  }catch(err){
