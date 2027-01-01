@@ -44,20 +44,28 @@ async function loadDesktopConversation(client){
   try{localStorage.removeItem("nextgen_desktop_conversation_id");}catch(_){}
  }
 }
+function copyChatMessage(value,node){
+ const done=()=>{
+  if(node){const previous=node.title;node.title="Copied";node.dataset.copyState="copied";setTimeout(()=>{node.title=previous;delete node.dataset.copyState;},1400);}
+ };
+ const fallback=()=>{
+  const area=document.createElement("textarea");area.value=value;area.setAttribute("readonly","");
+  area.style.cssText="position:fixed;left:-9999px;top:0;opacity:0;";
+  document.body.appendChild(area);area.focus();area.select();area.setSelectionRange(0,area.value.length);
+  let ok=false;try{ok=document.execCommand("copy");}catch(_){}
+  area.remove();if(ok)done();else console.warn("Copy was blocked by the browser.");
+ };
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(done).catch(fallback);}
+ else fallback();
+}
 function appendDesktopMessage(role,text){
  const host=$("#messages");if(!host)return null;
  const node=document.createElement("div");
  node.className=role==="user"?"user-message":"assistant-message";
  node.textContent=text;
- node.title="Click to copy message";
- node.style.cursor="pointer";
- node.addEventListener("click",async()=>{
-  try{
-   await navigator.clipboard.writeText(text);
-   const oldTitle=node.title;node.title="Copied";
-   setTimeout(()=>{node.title=oldTitle;},1200);
-  }catch(err){console.warn("Could not copy chat message",err);}
- });
+ node.title="Tap to copy";
+ node.style.cursor="copy";
+ node.addEventListener("click",()=>copyChatMessage(text,node));
  if(window.matchMedia("(min-width:701px)").matches){
   node.style.cssText=role==="user"
    ?"display:block;width:fit-content;max-width:min(76%,680px);margin:12px 0 12px auto;padding:12px 16px;background:#173b61;color:#f4f8ff;border:1px solid #285780;border-radius:18px 18px 4px 18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;box-sizing:border-box;"
@@ -297,17 +305,9 @@ function appendAndroidMessage(role,content){
  const list=ensureAndroidMessageList(),bubble=document.createElement('div');
  if(role==='user')bubble.textContent=content;else renderAndroidMarkdown(bubble,content);
  bubble.style.cssText=role==='user'?'align-self:flex-end;max-width:88%;padding:11px 15px;border-radius:18px 18px 4px 18px;background:#173b61;color:#f4f8ff;border:1px solid #285780;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5;':'align-self:flex-start;max-width:88%;padding:11px 15px;border-radius:18px 18px 18px 4px;background:#263449;color:#f4f8ff;border:1px solid #53657a;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6;'
- bubble.title="Tap to copy message";
- bubble.style.cursor="pointer";
- bubble.addEventListener("click",async()=>{
-  try{
-   await navigator.clipboard.writeText(content);
-   const oldTitle=bubble.title;bubble.title="Copied";
-   setTimeout(()=>{bubble.title=oldTitle;},1200);
-  }catch(err){
-   console.warn("Could not copy chat message",err);
-  }
- });
+ bubble.title="Tap to copy";
+ bubble.style.cursor="copy";
+ bubble.addEventListener("click",()=>copyChatMessage(content,bubble));
  list.appendChild(bubble);list.scrollTop=list.scrollHeight;return bubble;
 }
 async function loadAndroidConversation(client){
