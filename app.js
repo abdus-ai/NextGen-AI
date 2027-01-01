@@ -374,6 +374,31 @@ async function loadAndroidConversation(client){
   for(const m of data)appendAndroidMessage(m.role,m.content);
  }catch(err){console.warn("Could not restore Android conversation",err);}
 }
+async function restoreAndroidConversation(){
+ const client=window.nextgenSupabaseClient;if(!client)return;
+ try{
+  const {data:authData,error:authError}=await client.auth.getUser();
+  if(authError||!authData?.user)return;
+  if(!androidConversationId){
+   let explicitlyNew=false;try{explicitlyNew=localStorage.getItem("nextgen_android_new_chat")==="1";}catch(_){}
+   if(explicitlyNew)return;
+   const {data:latest,error}=await client.from("ai_chat_conversations").select("id").eq("owner_id",authData.user.id).order("updated_at",{ascending:false}).limit(1).maybeSingle();
+   if(error)throw error;
+   if(latest?.id){androidConversationId=latest.id;try{localStorage.setItem("nextgen_android_conversation_id",latest.id);}catch(_){}}
+  }
+  if(androidConversationId){
+   const list=ensureAndroidMessageList();
+   await loadAndroidConversation(client);
+   if(androidHistory.length){$("#home")?.classList.remove("hidden");$("#conversation")?.classList.add("hidden");}
+  }
+ }catch(err){console.warn("Could not restore Android chat after refresh",err);}
+}
+function initAndroidConversationRestore(){
+ const client=window.nextgenSupabaseClient;if(client)restoreAndroidConversation();
+}
+window.addEventListener("nextgen-supabase-ready",initAndroidConversationRestore);
+initAndroidConversationRestore();
+window.addEventListener("pageshow",()=>{if(androidMessageList&&!androidMessageList.children.length)initAndroidConversationRestore();});
 async function sendAndroidMessage(){
  const value=androidPrompt?.value.trim();if(!value||androidChatBusy)return;
  const client=window.nextgenSupabaseClient;
@@ -395,7 +420,7 @@ async function sendAndroidMessage(){
   if(error)throw error;
   if(!data?.answer)throw new Error(data?.error||"The AI service returned no answer.");
   renderAndroidMarkdown(pending,data.answer);androidHistory.push({role:"assistant",content:data.answer});
-  if(data.conversationId){androidConversationId=data.conversationId;try{localStorage.setItem("nextgen_android_conversation_id",androidConversationId);}catch(_){}}
+  if(data.conversationId){androidConversationId=data.conversationId;try{localStorage.setItem("nextgen_android_conversation_id",androidConversationId);localStorage.removeItem("nextgen_android_new_chat");}catch(_){}}
   if(typeof renderRecentDesktopChats==="function")await renderRecentDesktopChats(client);
  }catch(err){
   pending.textContent="AI connection issue: "+(err?.message||"Please try again.");
