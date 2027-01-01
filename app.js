@@ -72,44 +72,26 @@ function attachChatMessageMenu(value,node,role){
   const add=(label,action)=>{
    const b=document.createElement("button");b.type="button";b.textContent=label;
    b.style.cssText="display:flex;align-items:center;width:100%;min-height:54px;padding:10px 16px;border:0;border-radius:12px;background:transparent;color:#111827;text-align:left;font:500 16px system-ui,sans-serif;";
-   b.addEventListener("click",e=>{e.stopPropagation();action();menu.remove();});menu.append(b);
+   b.addEventListener("click",e=>{e.stopPropagation();menu.remove();action();});menu.append(b);
   };
+  // One consistent popup for every message; only the Edit action is user-message specific.
+  add("▢   Copy",()=>copyChatMessage(value,node));
+  add("▤   Select text",()=>{
+   node.style.userSelect="text";node.style.webkitUserSelect="text";
+   const range=document.createRange();range.selectNodeContents(node);
+   const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+  });
   if(role==="user"){
-   add("▢   Copy",()=>copyChatMessage(value,node));
-   add("▤   Select text",()=>{
-    node.style.userSelect="text";node.style.webkitUserSelect="text";
-    const range=document.createRange();range.selectNodeContents(node);
-    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
-   });
    add("✎   Edit message",()=>{
     const input=window.innerWidth<=700?document.querySelector("#androidPrompt"):document.querySelector("#prompt");
     if(input){input.value=value;input.focus();input.dispatchEvent(new Event("input",{bubbles:true}));}
    });
-   add("♧   Share prompt",()=>{
-    if(navigator.share)navigator.share({text:value}).catch(()=>{});
-    else copyChatMessage(value,node);
-   });
-  }else{
-   add("▢   Copy",()=>copyChatMessage(value,node));
-   add("▤   Select text",()=>{
-    node.style.userSelect="text";node.style.webkitUserSelect="text";
-    const range=document.createRange();range.selectNodeContents(node);
-    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
-   });
-   add("♧   Share response",()=>{
-    if(navigator.share)navigator.share({text:value}).catch(()=>{});
-    else copyChatMessage(value,node);
-   });
   }
-  const close=document.createElement("button");close.type="button";close.textContent="Close";
-  close.style.cssText="display:block;width:100%;padding:11px 16px;border:0;border-radius:12px;background:#f2f2f2;color:#333;text-align:center;font:500 15px system-ui,sans-serif;";
-  close.addEventListener("click",()=>menu.remove());menu.append(close);
+  add("♧   Share",()=>copyChatMessage(value,node));
   document.body.append(menu);
   const rect=menu.getBoundingClientRect();
-  const left=Math.max(12,Math.min(x,window.innerWidth-rect.width-12));
-  const top=Math.max(12,Math.min(y,window.innerHeight-rect.height-12));
-  menu.style.left=left+"px";menu.style.top=top+"px";
-  // Intentionally keep the menu open on outside touches so screenshot gestures do not dismiss it.
+  menu.style.left=Math.max(12,Math.min(x,window.innerWidth-rect.width-12))+"px";
+  menu.style.top=Math.max(12,Math.min(y,window.innerHeight-rect.height-12))+"px";
  };
  node.addEventListener("contextmenu",event=>{event.preventDefault();event.stopPropagation();openMenu(event.clientX||node.getBoundingClientRect().left,event.clientY||node.getBoundingClientRect().top);});
  node.addEventListener("touchstart",event=>{
