@@ -67,20 +67,20 @@ function attachChatMessageMenu(value,node,role){
  const openMenu=(x,y)=>{
   document.querySelector("#ngMessageMenu")?.remove();
   const menu=document.createElement("div");menu.id="ngMessageMenu";
-  menu.style.cssText="position:fixed;z-index:1000000;width:248px;max-width:calc(100vw - 24px);padding:12px 8px;background:#fff;color:#111827;border:1px solid #ececec;border-radius:26px;box-shadow:0 10px 36px rgba(0,0,0,.22);font:16px system-ui,-apple-system,sans-serif;";
-  const stamp=document.createElement("div");stamp.textContent="Today, "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});stamp.style.cssText="padding:8px 16px 16px;color:#929292;font-size:15px;";menu.append(stamp);
+  menu.style.cssText="position:fixed;z-index:1000000;width:250px;max-width:calc(100vw - 24px);padding:12px 8px;background:#fff;color:#111827;border:1px solid #ececec;border-radius:26px;box-shadow:0 10px 36px rgba(0,0,0,.22);font:16px system-ui,-apple-system,sans-serif;touch-action:pan-y;";
+  const stamp=document.createElement("div");stamp.textContent="Today, "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});stamp.style.cssText="padding:8px 16px 14px;color:#929292;font-size:15px;";menu.append(stamp);
   const add=(label,action)=>{
    const b=document.createElement("button");b.type="button";b.textContent=label;
    b.style.cssText="display:flex;align-items:center;width:100%;min-height:54px;padding:10px 16px;border:0;border-radius:12px;background:transparent;color:#111827;text-align:left;font:500 16px system-ui,sans-serif;";
-   b.addEventListener("click",e=>{e.stopPropagation();menu.remove();action();});menu.append(b);
+   b.addEventListener("click",e=>{e.stopPropagation();action();menu.remove();});menu.append(b);
   };
-  add("▢   Copy",()=>copyChatMessage(value,node));
-  add("▤   Select text",()=>{
-   node.style.userSelect="text";node.style.webkitUserSelect="text";
-   const range=document.createRange();range.selectNodeContents(node);
-   const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
-  });
   if(role==="user"){
+   add("▢   Copy",()=>copyChatMessage(value,node));
+   add("▤   Select text",()=>{
+    node.style.userSelect="text";node.style.webkitUserSelect="text";
+    const range=document.createRange();range.selectNodeContents(node);
+    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+   });
    add("✎   Edit message",()=>{
     const input=window.innerWidth<=700?document.querySelector("#androidPrompt"):document.querySelector("#prompt");
     if(input){input.value=value;input.focus();input.dispatchEvent(new Event("input",{bubbles:true}));}
@@ -89,28 +89,38 @@ function attachChatMessageMenu(value,node,role){
     if(navigator.share)navigator.share({text:value}).catch(()=>{});
     else copyChatMessage(value,node);
    });
+  }else{
+   add("▢   Copy",()=>copyChatMessage(value,node));
+   add("▤   Select text",()=>{
+    node.style.userSelect="text";node.style.webkitUserSelect="text";
+    const range=document.createRange();range.selectNodeContents(node);
+    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+   });
+   add("♧   Share response",()=>{
+    if(navigator.share)navigator.share({text:value}).catch(()=>{});
+    else copyChatMessage(value,node);
+   });
   }
-  const left=Math.max(12,Math.min(x,window.innerWidth-260));
-  const top=Math.max(12,Math.min(y,window.innerHeight-menu.offsetHeight-12));
-  menu.style.left=left+"px";menu.style.top=top+"px";document.body.append(menu);
-  const close=e=>{if(!menu.contains(e.target)){menu.remove();document.removeEventListener("pointerdown",close);}};
-  setTimeout(()=>document.addEventListener("pointerdown",close),0);
+  const close=document.createElement("button");close.type="button";close.textContent="Close";
+  close.style.cssText="display:block;width:100%;padding:11px 16px;border:0;border-radius:12px;background:#f2f2f2;color:#333;text-align:center;font:500 15px system-ui,sans-serif;";
+  close.addEventListener("click",()=>menu.remove());menu.append(close);
+  document.body.append(menu);
+  const rect=menu.getBoundingClientRect();
+  const left=Math.max(12,Math.min(x,window.innerWidth-rect.width-12));
+  const top=Math.max(12,Math.min(y,window.innerHeight-rect.height-12));
+  menu.style.left=left+"px";menu.style.top=top+"px";
+  // Intentionally keep the menu open on outside touches so screenshot gestures do not dismiss it.
  };
  node.addEventListener("contextmenu",event=>{event.preventDefault();event.stopPropagation();openMenu(event.clientX||node.getBoundingClientRect().left,event.clientY||node.getBoundingClientRect().top);});
  node.addEventListener("touchstart",event=>{
   if(event.touches.length!==1)return;
   const t=event.touches[0];pressStart={x:t.clientX,y:t.clientY};
-  pressTimer=setTimeout(()=>{
-   pressTimer=null;
-   if(navigator.vibrate)navigator.vibrate(20);
-   openMenu(pressStart.x,pressStart.y);
-  },550);
+  pressTimer=setTimeout(()=>{pressTimer=null;if(navigator.vibrate)navigator.vibrate(20);openMenu(pressStart.x,pressStart.y);},550);
  },{passive:true});
  const cancelPress=()=>{if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}};
  node.addEventListener("touchmove",event=>{
   if(!pressStart||!event.touches.length)return;
-  const t=event.touches[0];
-  if(Math.abs(t.clientX-pressStart.x)>12||Math.abs(t.clientY-pressStart.y)>12)cancelPress();
+  const t=event.touches[0];if(Math.abs(t.clientX-pressStart.x)>12||Math.abs(t.clientY-pressStart.y)>12)cancelPress();
  },{passive:true});
  node.addEventListener("touchend",cancelPress,{passive:true});
  node.addEventListener("touchcancel",cancelPress,{passive:true});
