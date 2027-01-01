@@ -58,14 +58,38 @@ function copyChatMessage(value,node){
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(done).catch(fallback);}
  else fallback();
 }
+function attachChatMessageMenu(value,node){
+ node.title="Long-press or right-click for message options";
+ node.style.cursor="text";
+ node.addEventListener("contextmenu",event=>{
+  event.preventDefault();event.stopPropagation();
+  document.querySelector("#ngMessageMenu")?.remove();
+  const menu=document.createElement("div");menu.id="ngMessageMenu";
+  menu.style.cssText="position:fixed;z-index:1000000;min-width:190px;padding:8px;background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.24);font:16px system-ui,sans-serif;";
+  const add=(label,action)=>{
+   const b=document.createElement("button");b.type="button";b.textContent=label;
+   b.style.cssText="display:block;width:100%;padding:13px 16px;border:0;border-radius:10px;background:transparent;color:#111827;text-align:left;font:inherit;";
+   b.addEventListener("click",()=>{menu.remove();action();});menu.append(b);
+  };
+  add("Copy",()=>copyChatMessage(value,node));
+  add("Select text",()=>{
+   node.style.userSelect="text";node.style.webkitUserSelect="text";
+   const range=document.createRange();range.selectNodeContents(node);
+   const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+  });
+  const x=Math.max(8,Math.min(event.clientX||20,window.innerWidth-210));
+  const y=Math.max(8,Math.min(event.clientY||80,window.innerHeight-130));
+  menu.style.left=x+"px";menu.style.top=y+"px";document.body.append(menu);
+  const close=e=>{if(!menu.contains(e.target)){menu.remove();document.removeEventListener("pointerdown",close);}};
+  setTimeout(()=>document.addEventListener("pointerdown",close),0);
+ });
+}
 function appendDesktopMessage(role,text){
  const host=$("#messages");if(!host)return null;
  const node=document.createElement("div");
  node.className=role==="user"?"user-message":"assistant-message";
  node.textContent=text;
- node.title="Tap to copy";
- node.style.cursor="copy";
- node.addEventListener("click",()=>copyChatMessage(text,node));
+ attachChatMessageMenu(text,node);
  if(window.matchMedia("(min-width:701px)").matches){
   node.style.cssText=role==="user"
    ?"display:block;width:fit-content;max-width:min(76%,680px);margin:12px 0 12px auto;padding:12px 16px;background:#173b61;color:#f4f8ff;border:1px solid #285780;border-radius:18px 18px 4px 18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;box-sizing:border-box;"
@@ -305,9 +329,7 @@ function appendAndroidMessage(role,content){
  const list=ensureAndroidMessageList(),bubble=document.createElement('div');
  if(role==='user')bubble.textContent=content;else renderAndroidMarkdown(bubble,content);
  bubble.style.cssText=role==='user'?'align-self:flex-end;max-width:88%;padding:11px 15px;border-radius:18px 18px 4px 18px;background:#173b61;color:#f4f8ff;border:1px solid #285780;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5;':'align-self:flex-start;max-width:88%;padding:11px 15px;border-radius:18px 18px 18px 4px;background:#263449;color:#f4f8ff;border:1px solid #53657a;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6;'
- bubble.title="Tap to copy";
- bubble.style.cursor="copy";
- bubble.addEventListener("click",()=>copyChatMessage(content,bubble));
+ attachChatMessageMenu(content,bubble);
  list.appendChild(bubble);list.scrollTop=list.scrollHeight;return bubble;
 }
 async function loadAndroidConversation(client){
