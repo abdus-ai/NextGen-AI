@@ -534,7 +534,7 @@ $("#androidMore")?.addEventListener("click",e=>{
   toolsMenu.style.bottom="auto";toolsMenu.style.zIndex="99999";
  }
 });
-function resetAndroidChat(){androidConversationId=null;androidHistory=[];androidChatBusy=false;try{localStorage.removeItem("nextgen_android_conversation_id");}catch(_){}ensureAndroidMessageList().replaceChildren();androidPrompt&&(androidPrompt.value="");updateAndroidSendButton();setChatTitle("New chat");toggleAndroidDrawer(false);androidPrompt?.focus();}
+function resetAndroidChat(){androidConversationId=null;androidHistory=[];androidChatBusy=false;try{localStorage.removeItem("nextgen_android_conversation_id");localStorage.setItem("nextgen_android_new_chat","1");}catch(_){}ensureAndroidMessageList().replaceChildren();androidPrompt&&(androidPrompt.value="");updateAndroidSendButton();setChatTitle("New chat");toggleAndroidDrawer(false);androidPrompt?.focus();}
 $("#androidNewChat")?.addEventListener("click",resetAndroidChat);
 $("#androidCompose")?.addEventListener("click",resetAndroidChat);
 $("#androidProfile")?.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();window.location.href="settings.html";});
