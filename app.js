@@ -255,6 +255,7 @@ function ensureAndroidMessageList(){
 function appendAndroidMessage(role,content){
  const list=ensureAndroidMessageList(),bubble=document.createElement("div");
  bubble.textContent=content;
+ if(role!=="user"){bubble.style.setProperty("background-color","#102b49","important");bubble.style.setProperty("border","1px solid #234b70","important");bubble.style.setProperty("border-radius","18px 18px 18px 4px","important");bubble.style.setProperty("padding","11px 15px","important");bubble.style.setProperty("color","#f4f8ff","important");bubble.style.setProperty("max-width","88%","important");}
  bubble.style.cssText=role==="user"
   ?"align-self:flex-end;max-width:88%;padding:11px 15px;border-radius:18px 18px 4px 18px;background:#173b61;color:#f4f8ff;border:1px solid #285780;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5;"
   :"align-self:flex-start;max-width:88%;padding:11px 15px;border-radius:18px 18px 18px 4px;background:#102b49;color:#f4f8ff;border:1px solid #234b70;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6;";
