@@ -494,7 +494,7 @@ async function sendAndroidMessage(){
   const message=err?.message||"Please check your internet connection and try again.";
   appendAndroidMessage("assistant","AI connection issue: "+message+" Your message is still in the input box. Please try Send again.");
  }finally{
-  androidChatBusy=false;if(sendButton)sendButton.disabled=false;androidPrompt?.focus();list.scrollTop=list.scrollHeight;
+  androidChatBusy=false;if(sendButton)sendButton.disabled=false;list.scrollTop=list.scrollHeight;
  }
 }
 androidForm?.addEventListener("submit",e=>{e.preventDefault();sendAndroidMessage();});
