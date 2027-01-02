@@ -551,7 +551,7 @@ androidMicButton?.addEventListener("click",()=>{
 androidPrompt?.addEventListener("input",updateAndroidSendButton);
 updateAndroidSendButton();
 androidPrompt?.addEventListener("keydown",e=>{
- if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();androidForm?.requestSubmit();}
+ if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.stopPropagation();}
 });
 
 const toolsMenu=$("#toolsMenu"),moreNav=$("#moreNav"),moreTop=$("#more");
