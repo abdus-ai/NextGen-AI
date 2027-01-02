@@ -548,7 +548,15 @@ androidMicButton?.addEventListener("click",()=>{
  androidRecognition.onend=()=>{androidMicButton.removeAttribute("aria-pressed");androidRecognition=null;androidPrompt?.focus();};
  try{androidRecognition.start();}catch(_){androidMicButton.removeAttribute("aria-pressed");androidRecognition=null;}
 });
-androidPrompt?.addEventListener("input",updateAndroidSendButton);
+function autosizeAndroidComposer(){
+ if(!androidPrompt)return;
+ androidPrompt.style.height="auto";
+ const maxHeight=144;
+ androidPrompt.style.height=Math.min(androidPrompt.scrollHeight,maxHeight)+"px";
+ androidPrompt.style.overflowY=androidPrompt.scrollHeight>maxHeight?"auto":"hidden";
+}
+androidPrompt?.addEventListener("input",()=>{autosizeAndroidComposer();updateAndroidSendButton();});
+autosizeAndroidComposer();
 updateAndroidSendButton();
 androidPrompt?.addEventListener("keydown",e=>{
  if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.stopPropagation();}
