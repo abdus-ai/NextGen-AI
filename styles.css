@@ -575,6 +575,8 @@
   background:#0D2342!important;border:0!important;box-shadow:none!important;
  }
  [data-theme="dark"] .android-composer input{color:#F4F8FF!important}
+ [data-theme="dark"] .android-composer textarea{color:#F4F8FF!important;-webkit-text-fill-color:#F4F8FF!important;caret-color:#F4F8FF!important}
+ [data-theme="dark"] .android-composer textarea::placeholder{color:#9CB2CF!important;-webkit-text-fill-color:#9CB2CF!important;opacity:1!important}
  [data-theme="dark"] .android-composer input::placeholder{color:#9CB2CF!important}
  [data-theme="dark"] .android-drawer{
   background:#091B35!important;color:#F4F8FF!important;
