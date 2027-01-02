@@ -1281,3 +1281,14 @@
  #androidForm.android-composer #androidMic{grid-column:3!important;grid-row:2!important;width:36px!important;height:36px!important;}
  #androidForm.android-composer #androidSend{grid-column:4!important;grid-row:2!important;width:42px!important;height:42px!important;}
 }
+
+
+/* Desktop ChatGPT-style multiline composer: input above the action row. Android is unaffected. */
+@media screen and (min-width:701px){
+ #home #form.composer,#conversation #form2.bottomComposer{display:grid!important;grid-template-columns:44px minmax(0,1fr) auto!important;grid-template-rows:auto 42px!important;align-items:end!important;column-gap:10px!important;row-gap:5px!important;width:100%!important;height:auto!important;min-height:108px!important;max-height:240px!important;padding:12px 14px 8px!important;}
+ #home #form.composer>textarea,#conversation #form2.bottomComposer>textarea{grid-column:1/-1!important;grid-row:1!important;display:block!important;width:100%!important;min-width:0!important;height:28px;min-height:28px!important;max-height:180px!important;align-self:stretch!important;resize:none!important;overflow-y:hidden!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;line-height:22px!important;font-size:16px!important;margin:0!important;padding:3px 2px 5px!important;}
+ #home #form.composer>.controls,#conversation #form2.bottomComposer>.controls{display:contents!important;}
+ #home #form.composer .control-left,#conversation #form2.bottomComposer .control-left{grid-column:1!important;grid-row:2!important;align-self:end!important;transform:none!important;}
+ #home #form.composer .control-right,#conversation #form2.bottomComposer .control-right{grid-column:2/-1!important;grid-row:2!important;align-self:end!important;justify-self:end!important;transform:none!important;}
+ #conversation #form2.bottomComposer{margin-top:auto!important;}
+}
