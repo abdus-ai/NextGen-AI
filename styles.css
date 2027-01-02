@@ -1263,3 +1263,11 @@
  #conversation #form2:not(.has-message) .voice-mode{display:grid!important;}
  #conversation #form2.has-message .mic-control{display:grid!important;}
 }
+
+
+/* Android composer: grow vertically as the user types multiple lines. */
+@media screen and (max-width:700px){
+ #androidForm.android-composer{height:auto!important;min-height:54px!important;max-height:160px!important;flex:0 0 auto!important;align-items:flex-end!important;padding-top:8px!important;padding-bottom:8px!important;}
+ #androidForm.android-composer textarea#androidPrompt{display:block!important;height:28px;min-height:28px!important;max-height:144px!important;flex:1 1 0!important;align-self:stretch!important;overflow-y:hidden!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;line-height:22px!important;padding:3px 0 5px!important;}
+ #androidForm.android-composer .android-plus,#androidForm.android-composer .android-think,#androidForm.android-composer .android-mic,#androidForm.android-composer .android-voice{align-self:flex-end!important;margin-bottom:0!important;}
+}
