@@ -454,11 +454,12 @@ async function restoreAndroidConversation(){
    if(error)throw error;
    if(latest?.id){androidConversationId=latest.id;try{localStorage.setItem("nextgen_android_conversation_id",latest.id);}catch(_){}}
   }
+  const hadStoredConversationId=!!androidConversationId;
   let restored=false;
   if(androidConversationId)restored=await loadAndroidConversation(client,authData.user.id);
   if(!restored){
    let explicitlyNew=false;try{explicitlyNew=localStorage.getItem("nextgen_android_new_chat")==="1";}catch(_){}
-   if(explicitlyNew)return;
+   if(explicitlyNew&&!hadStoredConversationId)return;
    const {data:latest,error:latestError}=await client.from("ai_chat_conversations").select("id").eq("owner_id",authData.user.id).order("updated_at",{ascending:false}).limit(1).maybeSingle();
    if(latestError)throw latestError;
    if(latest?.id){
