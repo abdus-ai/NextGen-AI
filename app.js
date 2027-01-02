@@ -139,7 +139,7 @@ function attachChatMessageMenu(value,node,role){
   if(role==="user"){
    add("edit","Edit message",()=>{
     const input=window.innerWidth<=700?document.querySelector("#androidPrompt"):document.querySelector("#prompt");
-    if(input){input.value=value;input.focus();input.dispatchEvent(new Event("input",{bubbles:true}));}
+    if(input){const index=Number(node.dataset.historyIndex);androidEditMessage={id:node.dataset.messageId||null,created_at:node.dataset.messageCreatedAt||null,index};input.value=value;input.focus();input.dispatchEvent(new Event("input",{bubbles:true}));}
    });
   }
   add("share","Share",()=>copyChatMessage(value,node));
@@ -416,23 +416,27 @@ function renderAndroidMarkdown(container,source){
  }
  flush();if(list)container.append(list);if(code)container.append(code);
 }
-function appendAndroidMessage(role,content){
+let androidEditMessage=null;
+function appendAndroidMessage(role,content,meta={}){
  androidHomeView?.classList.add('android-has-messages');
  const list=ensureAndroidMessageList(),bubble=document.createElement('div');
  if(role==='user')bubble.textContent=content;else renderAndroidMarkdown(bubble,content);
- bubble.style.cssText=role==='user'?'align-self:flex-end;max-width:88%;padding:11px 15px;border-radius:18px 18px 4px 18px;background:#173b61;color:#f4f8ff;border:1px solid #285780;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5;':'align-self:flex-start;max-width:88%;padding:11px 15px;border-radius:18px 18px 18px 4px;background:#263449;color:#f4f8ff;border:1px solid #53657a;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6;'
+ bubble.style.cssText=role==='user'?'align-self:flex-end;max-width:88%;padding:11px 15px;border-radius:18px 18px 4px 18px;background:#173b61;color:#f4f8ff;border:1px solid #285780;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5;':'align-self:flex-start;max-width:88%;padding:11px 15px;border-radius:18px 18px 18px 4px;background:#263449;color:#f4f8ff;border:1px solid #53657a;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6;';
+ bubble.dataset.historyIndex=String(androidHistory.length);
+ if(meta.id)bubble.dataset.messageId=meta.id;
+ if(meta.created_at)bubble.dataset.messageCreatedAt=meta.created_at;
  attachChatMessageMenu(content,bubble,role);
  list.appendChild(bubble);list.scrollTop=list.scrollHeight;return bubble;
 }
 async function loadAndroidConversation(client){
  if(!androidConversationId)return;
  try{
-  const {data,error}=await client.from("ai_chat_messages").select("role,content").eq("conversation_id",androidConversationId).order("created_at",{ascending:true}).limit(60);
+  const {data,error}=await client.from("ai_chat_messages").select("id,role,content,created_at").eq("conversation_id",androidConversationId).order("created_at",{ascending:true}).limit(60);
   if(error)throw error;
   if(!data?.length){androidConversationId=null;localStorage.removeItem("nextgen_android_conversation_id");return;}
   androidHistory=data.map(m=>({role:m.role,content:m.content}));
   const list=ensureAndroidMessageList();list.replaceChildren();
-  for(const m of data)appendAndroidMessage(m.role,m.content);
+  for(const m of data)appendAndroidMessage(m.role,m.content,m);
  }catch(err){console.warn("Could not restore Android conversation",err);}
 }
 async function restoreAndroidConversation(){
@@ -473,6 +477,17 @@ async function sendAndroidMessage(){
   if(authError)throw authError;
   if(!authData?.user)throw new Error("Please sign in again to use NextGen AI.");
   if(androidHistory.length===0&&androidConversationId)await loadAndroidConversation(client);
+  if(androidEditMessage){
+   const edit=androidEditMessage;
+   if(edit.index<0||edit.index>=androidHistory.length)throw new Error("Could not locate the original message to edit. Please reopen the chat and try again.");
+   if(androidConversationId&&edit.created_at){
+    const {error:deleteError}=await client.from("ai_chat_messages").delete().eq("conversation_id",androidConversationId).eq("owner_id",authData.user.id).gte("created_at",edit.created_at);
+    if(deleteError)throw deleteError;
+   }
+   androidHistory=androidHistory.slice(0,edit.index);
+   const bubbles=[...list.children];for(let i=edit.index;i<bubbles.length;i++)bubbles[i].remove();
+   androidEditMessage=null;
+  }
   userBubble=appendAndroidMessage("user",value);
   androidHistory.push({role:"user",content:value});addedUser=true;
   androidPrompt.value="";updateAndroidSendButton();
