@@ -1292,3 +1292,18 @@
  #home #form.composer .control-right,#conversation #form2.bottomComposer .control-right{grid-column:2/-1!important;grid-row:2!important;align-self:end!important;justify-self:end!important;transform:none!important;}
  #conversation #form2.bottomComposer{margin-top:auto!important;}
 }
+/* Android composer: compact single-row default, expand only for multiline text. */
+@media screen and (max-width:700px){
+ #androidForm.android-composer{display:grid!important;grid-template-columns:36px minmax(0,1fr) auto 36px 42px!important;grid-template-rows:42px!important;column-gap:7px!important;row-gap:5px!important;align-items:center!important;width:100%!important;height:auto!important;min-height:54px!important;max-height:190px!important;flex:0 0 auto!important;padding:5px 10px!important;border:1px solid #29496c!important;border-radius:27px!important;background:#102b4e!important;box-shadow:0 3px 12px #0002!important;}
+ #androidForm.android-composer textarea#androidPrompt{grid-column:2!important;grid-row:1!important;display:block!important;width:100%!important;min-width:0!important;height:28px;min-height:28px!important;max-height:144px!important;flex:none!important;align-self:center!important;overflow-y:hidden!important;resize:none!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;line-height:22px!important;font-size:16px!important;padding:3px 2px 5px!important;margin:0!important;}
+ #androidForm.android-composer #androidAttach{grid-column:1!important;grid-row:1!important;width:36px!important;height:36px!important;}
+ #androidForm.android-composer #androidThink{grid-column:3!important;grid-row:1!important;justify-self:end!important;height:36px!important;}
+ #androidForm.android-composer #androidMic{grid-column:4!important;grid-row:1!important;width:36px!important;height:36px!important;}
+ #androidForm.android-composer #androidSend{grid-column:5!important;grid-row:1!important;width:42px!important;height:42px!important;}
+ #androidForm.android-composer.is-multiline{grid-template-rows:auto 38px!important;align-items:end!important;padding-top:9px!important;padding-bottom:7px!important;}
+ #androidForm.android-composer.is-multiline textarea#androidPrompt{grid-column:1/-1!important;grid-row:1!important;align-self:stretch!important;}
+ #androidForm.android-composer.is-multiline #androidAttach{grid-column:1!important;grid-row:2!important;}
+ #androidForm.android-composer.is-multiline #androidThink{grid-column:3!important;grid-row:2!important;}
+ #androidForm.android-composer.is-multiline #androidMic{grid-column:4!important;grid-row:2!important;}
+ #androidForm.android-composer.is-multiline #androidSend{grid-column:5!important;grid-row:2!important;}
+}
