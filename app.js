@@ -549,11 +549,13 @@ androidMicButton?.addEventListener("click",()=>{
  try{androidRecognition.start();}catch(_){androidMicButton.removeAttribute("aria-pressed");androidRecognition=null;}
 });
 function autosizeAndroidComposer(){
- if(!androidPrompt)return;
+ if(!androidPrompt||!androidForm)return;
  androidPrompt.style.height="auto";
  const maxHeight=144;
- androidPrompt.style.height=Math.min(androidPrompt.scrollHeight,maxHeight)+"px";
- androidPrompt.style.overflowY=androidPrompt.scrollHeight>maxHeight?"auto":"hidden";
+ const contentHeight=androidPrompt.scrollHeight;
+ androidForm.classList.toggle("is-multiline",contentHeight>32);
+ androidPrompt.style.height=Math.min(contentHeight,maxHeight)+"px";
+ androidPrompt.style.overflowY=contentHeight>maxHeight?"auto":"hidden";
 }
 androidPrompt?.addEventListener("input",()=>{autosizeAndroidComposer();updateAndroidSendButton();});
 autosizeAndroidComposer();
