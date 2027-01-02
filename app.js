@@ -422,7 +422,7 @@ function appendAndroidMessage(role,content,meta={}){
  const list=ensureAndroidMessageList(),bubble=document.createElement('div');
  if(role==='user')bubble.textContent=content;else renderAndroidMarkdown(bubble,content);
  bubble.style.cssText=role==='user'?'align-self:flex-end;max-width:88%;padding:11px 15px;border-radius:18px 18px 4px 18px;background:#173b61;color:#f4f8ff;border:1px solid #285780;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5;':'align-self:flex-start;max-width:88%;padding:11px 15px;border-radius:18px 18px 18px 4px;background:#263449;color:#f4f8ff;border:1px solid #53657a;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6;';
- bubble.dataset.historyIndex=String(androidHistory.length);
+ bubble.dataset.historyIndex=String(Number.isInteger(meta.historyIndex)?meta.historyIndex:androidHistory.length);
  if(meta.id)bubble.dataset.messageId=meta.id;
  if(meta.created_at)bubble.dataset.messageCreatedAt=meta.created_at;
  attachChatMessageMenu(content,bubble,role);
@@ -436,7 +436,7 @@ async function loadAndroidConversation(client){
   if(!data?.length){androidConversationId=null;localStorage.removeItem("nextgen_android_conversation_id");return;}
   androidHistory=data.map(m=>({role:m.role,content:m.content}));
   const list=ensureAndroidMessageList();list.replaceChildren();
-  for(const m of data)appendAndroidMessage(m.role,m.content,m);
+  for(let i=0;i<data.length;i++)appendAndroidMessage(data[i].role,data[i].content,{...data[i],historyIndex:i});
  }catch(err){console.warn("Could not restore Android conversation",err);}
 }
 async function restoreAndroidConversation(){
