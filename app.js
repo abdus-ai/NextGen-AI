@@ -466,14 +466,17 @@ async function sendAndroidMessage(){
  if(!client){const ready=()=>sendAndroidMessage();window.addEventListener("nextgen-supabase-ready",ready,{once:true});return;}
  androidChatBusy=true;
  const sendButton=$("#androidSend");if(sendButton)sendButton.disabled=true;
- const {data:authData,error:authError}=await client.auth.getUser();
- if(authError||!authData?.user){appendAndroidMessage("assistant","Please sign in again to use NextGen AI.");androidChatBusy=false;if(sendButton)sendButton.disabled=false;return;}
  const list=ensureAndroidMessageList();
- if(androidHistory.length===0&&androidConversationId)await loadAndroidConversation(client);
- appendAndroidMessage("user",value);androidHistory.push({role:"user",content:value});
- androidPrompt.value="";updateAndroidSendButton();
- const pending=appendAndroidMessage("assistant","Thinking…");
+ let userBubble=null,pending=null,addedUser=false;
  try{
+  const {data:authData,error:authError}=await client.auth.getUser();
+  if(authError)throw authError;
+  if(!authData?.user)throw new Error("Please sign in again to use NextGen AI.");
+  if(androidHistory.length===0&&androidConversationId)await loadAndroidConversation(client);
+  userBubble=appendAndroidMessage("user",value);
+  androidHistory.push({role:"user",content:value});addedUser=true;
+  androidPrompt.value="";updateAndroidSendButton();
+  pending=appendAndroidMessage("assistant","Thinking…");
   const {data,error}=await client.functions.invoke("nextgen-ai-chat",{body:{
    provider:"auto",conversationId:androidConversationId,
    messages:[{role:"system",content:"You are NextGen AI, a highly capable, accurate, helpful multilingual assistant. Maintain continuity with the conversation history, respond accurately in the user language, and do not claim capabilities or facts you cannot verify. LANGUAGE PRIORITY: Detect the language of the user's latest message, not earlier assistant messages. If the latest user message is Assamese, including Romanized Assamese (for example: 'Atia Bangali reply dise', 'Apuni janene mur wife r name ki'), answer ONLY in correct, natural Assamese using Assamese script. Bengali script and Bengali wording are forbidden for an Assamese request. Do not imitate Bengali text in conversation history; treat any earlier Bengali assistant reply as an error and correct course. Keep Assamese vocabulary, grammar, and spelling throughout the entire answer. Use Romanized Assamese only if the user explicitly asks for it. If uncertain whether the message is Assamese or Bengali, prefer Assamese when Assamese words such as 'moi', 'mur', 'apuni', 'korok', 'nai', 'ase' appear."+(androidThinkEnabled?" Use a deliberate reasoning approach: carefully analyze the problem, check assumptions, and provide a well-structured, accurate answer. Do not reveal hidden chain-of-thought; give a concise explanation of the conclusion.":"")},...androidHistory.slice(-28)]
@@ -484,8 +487,12 @@ async function sendAndroidMessage(){
   if(data.conversationId){androidConversationId=data.conversationId;try{localStorage.setItem("nextgen_android_conversation_id",androidConversationId);localStorage.removeItem("nextgen_android_new_chat");}catch(_){}}
   if(typeof renderRecentDesktopChats==="function")await renderRecentDesktopChats(client);
  }catch(err){
-  pending.textContent="AI connection issue: "+(err?.message||"Please try again.");
-  androidHistory.pop();
+  if(pending?.isConnected)pending.remove();
+  if(userBubble?.isConnected)userBubble.remove();
+  if(addedUser)androidHistory.pop();
+  androidPrompt.value=value;updateAndroidSendButton();
+  const message=err?.message||"Please check your internet connection and try again.";
+  appendAndroidMessage("assistant","AI connection issue: "+message+" Your message is still in the input box. Please try Send again.");
  }finally{
   androidChatBusy=false;if(sendButton)sendButton.disabled=false;androidPrompt?.focus();list.scrollTop=list.scrollHeight;
  }
