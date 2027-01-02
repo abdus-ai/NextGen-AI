@@ -417,6 +417,7 @@ function renderAndroidMarkdown(container,source){
  flush();if(list)container.append(list);if(code)container.append(code);
 }
 function appendAndroidMessage(role,content){
+ androidHomeView?.classList.add('android-has-messages');
  const list=ensureAndroidMessageList(),bubble=document.createElement('div');
  if(role==='user')bubble.textContent=content;else renderAndroidMarkdown(bubble,content);
  bubble.style.cssText=role==='user'?'align-self:flex-end;max-width:88%;padding:11px 15px;border-radius:18px 18px 4px 18px;background:#173b61;color:#f4f8ff;border:1px solid #285780;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5;':'align-self:flex-start;max-width:88%;padding:11px 15px;border-radius:18px 18px 18px 4px;background:#263449;color:#f4f8ff;border:1px solid #53657a;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6;'
@@ -594,7 +595,7 @@ $("#androidMore")?.addEventListener("click",e=>{
   toolsMenu.style.bottom="auto";toolsMenu.style.zIndex="99999";
  }
 });
-function resetAndroidChat(){androidConversationId=null;androidHistory=[];androidChatBusy=false;try{localStorage.removeItem("nextgen_android_conversation_id");localStorage.setItem("nextgen_android_new_chat","1");}catch(_){}ensureAndroidMessageList().replaceChildren();androidPrompt&&(androidPrompt.value="");updateAndroidSendButton();setChatTitle("New chat");toggleAndroidDrawer(false);androidPrompt?.focus();}
+function resetAndroidChat(){androidConversationId=null;androidHistory=[];androidChatBusy=false;try{localStorage.removeItem("nextgen_android_conversation_id");localStorage.setItem("nextgen_android_new_chat","1");}catch(_){}ensureAndroidMessageList().replaceChildren();androidHomeView?.classList.remove('android-has-messages');androidPrompt&&(androidPrompt.value="");updateAndroidSendButton();setChatTitle("New chat");toggleAndroidDrawer(false);androidPrompt?.focus();}
 $("#androidNewChat")?.addEventListener("click",resetAndroidChat);
 $("#androidCompose")?.addEventListener("click",resetAndroidChat);
 $("#androidProfile")?.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();window.location.href="settings.html";});
