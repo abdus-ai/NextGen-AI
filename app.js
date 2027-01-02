@@ -58,6 +58,17 @@ function copyChatMessage(value,node){
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(done).catch(fallback);}
  else fallback();
 }
+function enableComposerFocus(){
+ const fields=[document.querySelector("#androidPrompt"),document.querySelector("#prompt")].filter(Boolean);
+ for(const field of fields){
+  field.style.pointerEvents="auto";
+  field.style.touchAction="manipulation";
+  field.addEventListener("pointerdown",()=>document.querySelector("#ngMessageMenu")?.remove(),true);
+  field.addEventListener("touchstart",()=>document.querySelector("#ngMessageMenu")?.remove(),{capture:true,passive:true});
+ }
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",enableComposerFocus,{once:true});
+else enableComposerFocus();
 function attachChatMessageMenu(value,node,role){
  node.title="Long-press for message options";
  node.style.cursor="text";
