@@ -1271,3 +1271,13 @@
  #androidForm.android-composer textarea#androidPrompt{display:block!important;height:28px;min-height:28px!important;max-height:144px!important;flex:1 1 0!important;align-self:stretch!important;overflow-y:hidden!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;line-height:22px!important;padding:3px 0 5px!important;}
  #androidForm.android-composer .android-plus,#androidForm.android-composer .android-think,#androidForm.android-composer .android-mic,#androidForm.android-composer .android-voice{align-self:flex-end!important;margin-bottom:0!important;}
 }
+
+/* Android ChatGPT-style composer: expanding text area above a fixed action row. */
+@media screen and (max-width:700px){
+ #androidForm.android-composer{display:grid!important;grid-template-columns:36px minmax(0,1fr) 36px 42px!important;grid-template-rows:auto 38px!important;column-gap:7px!important;row-gap:5px!important;align-items:end!important;width:100%!important;height:auto!important;min-height:92px!important;max-height:190px!important;flex:0 0 auto!important;padding:10px 10px 8px!important;border:1px solid #29496c!important;border-radius:27px!important;background:#102b4e!important;box-shadow:0 3px 12px #0002!important;}
+ #androidForm.android-composer textarea#androidPrompt{grid-column:1/-1!important;grid-row:1!important;display:block!important;width:100%!important;min-width:0!important;height:28px;min-height:28px!important;max-height:138px!important;flex:none!important;align-self:stretch!important;overflow-y:hidden!important;resize:none!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;line-height:22px!important;font-size:16px!important;padding:3px 2px 5px!important;margin:0!important;}
+ #androidForm.android-composer #androidAttach{grid-column:1!important;grid-row:2!important;width:36px!important;height:36px!important;}
+ #androidForm.android-composer #androidThink{grid-column:2!important;grid-row:2!important;justify-self:start!important;height:36px!important;}
+ #androidForm.android-composer #androidMic{grid-column:3!important;grid-row:2!important;width:36px!important;height:36px!important;}
+ #androidForm.android-composer #androidSend{grid-column:4!important;grid-row:2!important;width:42px!important;height:42px!important;}
+}
