@@ -428,16 +428,19 @@ function appendAndroidMessage(role,content,meta={}){
  attachChatMessageMenu(content,bubble,role);
  list.appendChild(bubble);list.scrollTop=list.scrollHeight;return bubble;
 }
-async function loadAndroidConversation(client){
- if(!androidConversationId)return;
+async function loadAndroidConversation(client,ownerId){
+ if(!androidConversationId)return false;
  try{
-  const {data,error}=await client.from("ai_chat_messages").select("id,role,content,created_at").eq("conversation_id",androidConversationId).order("created_at",{ascending:true}).limit(60);
+  let query=client.from("ai_chat_messages").select("id,role,content,created_at").eq("conversation_id",androidConversationId);
+  if(ownerId)query=query.eq("owner_id",ownerId);
+  const {data,error}=await query.order("created_at",{ascending:true}).limit(60);
   if(error)throw error;
-  if(!data?.length){androidConversationId=null;localStorage.removeItem("nextgen_android_conversation_id");return;}
+  if(!data?.length){androidConversationId=null;androidHistory=[];try{localStorage.removeItem("nextgen_android_conversation_id");}catch(_){}return false;}
   androidHistory=data.map(m=>({role:m.role,content:m.content}));
   const list=ensureAndroidMessageList();list.replaceChildren();
   for(let i=0;i<data.length;i++)appendAndroidMessage(data[i].role,data[i].content,{...data[i],historyIndex:i});
- }catch(err){console.warn("Could not restore Android conversation",err);}
+  return true;
+ }catch(err){console.warn("Could not restore Android conversation",err);return false;}
 }
 async function restoreAndroidConversation(){
  const client=window.nextgenSupabaseClient;if(!client)return;
@@ -451,11 +454,20 @@ async function restoreAndroidConversation(){
    if(error)throw error;
    if(latest?.id){androidConversationId=latest.id;try{localStorage.setItem("nextgen_android_conversation_id",latest.id);}catch(_){}}
   }
-  if(androidConversationId){
-   const list=ensureAndroidMessageList();
-   await loadAndroidConversation(client);
-   if(androidHistory.length){$("#home")?.classList.remove("hidden");$("#conversation")?.classList.add("hidden");}
+  let restored=false;
+  if(androidConversationId)restored=await loadAndroidConversation(client,authData.user.id);
+  if(!restored){
+   let explicitlyNew=false;try{explicitlyNew=localStorage.getItem("nextgen_android_new_chat")==="1";}catch(_){}
+   if(explicitlyNew)return;
+   const {data:latest,error:latestError}=await client.from("ai_chat_conversations").select("id").eq("owner_id",authData.user.id).order("updated_at",{ascending:false}).limit(1).maybeSingle();
+   if(latestError)throw latestError;
+   if(latest?.id){
+    androidConversationId=latest.id;
+    try{localStorage.setItem("nextgen_android_conversation_id",latest.id);}catch(_){}
+    restored=await loadAndroidConversation(client,authData.user.id);
+   }
   }
+  if(restored&&androidHistory.length){$("#home")?.classList.remove("hidden");$("#conversation")?.classList.add("hidden");}
  }catch(err){console.warn("Could not restore Android chat after refresh",err);}
 }
 function initAndroidConversationRestore(){
